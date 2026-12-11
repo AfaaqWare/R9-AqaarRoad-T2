@@ -52,6 +52,28 @@
     "subscribe": "Subscribe",
     "copyright": "© 2026 All rights reserved Aqar Road."
   },
+  "auth": {
+    "signIn": {
+      "title": "Welcome back",
+      "subtitle": "Sign in to access your account and continue your journey to your ideal home",
+      "brand": "Aqar Road",
+      "close": "Close",
+      "tabsLabel": "Account type",
+      "tabs": {
+        "signIn": "Sign In",
+        "signUp": "Create account"
+      },
+      "phone": "Phone number",
+      "password": "Password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "forgotPassword": "Forgot your password?",
+      "submit": "Sign in",
+      "noAccount": "Don't have an account?",
+      "createAccount": "Create a new account",
+      "missingFields": "Please enter your phone number and password"
+    }
+  },
   "guest": {
     "terms": {
       "hero": {
