@@ -15,13 +15,13 @@ export default function PasswordField({ label, value, onChange }: Props) {
   return (
     <div>
       <FieldLabel htmlFor="password">{label}</FieldLabel>
-      <div className="flex h-[58px] items-center rounded-lg bg-field px-7 " dir="ltr">
+      <div className="flex flex-row-reverse h-[58px] items-center rounded-lg bg-field px-7">
         <button
           type="button"
           onClick={() => setVisible((v) => !v)}
           aria-label={visible ? t('hidePassword') : t('showPassword')}
           aria-pressed={visible}
-          className="focus-ring flex size-[22px] cursor-pointer items-center justify-center text-field-text"
+          className="focus-ring flex size-[22px] shrink-0 cursor-pointer items-center justify-center text-field-text"
         >
           <Icon size={22} aria-hidden />
         </button>
@@ -32,7 +32,7 @@ export default function PasswordField({ label, value, onChange }: Props) {
           autoComplete="current-password"
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="h-full min-w-0 flex-1 bg-field text-right text-base text-field-text outline-none"
+          className="h-full min-w-0 flex-1 bg-field text-start text-base text-field-text outline-none"
         />
       </div>
     </div>
