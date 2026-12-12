@@ -1,1 +1,5 @@
-// Register Form Page
+export default function RegisterPage() {
+  return (
+    <></>
+  );
+}
