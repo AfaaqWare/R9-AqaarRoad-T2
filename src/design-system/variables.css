@@ -41,19 +41,19 @@
 
   --color-blue-dark: var(--blue-dark);
   --color-blue-light: var(--blue-light);
-  
+
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  
+
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  
+
   --color-destructive: var(--destructive);
   --color-border: var(--border);
   --color-tab-active: var(--blue-dark-hover);
   --color-field: var(--color-field);
   --color-field-text: var(--color-field-text);
-  --color-panel: var(--color-bg); 
+  --color-panel: var(--color-bg);
   --color-input: var(--input);
   --color-ring: var(--ring);
 
@@ -86,8 +86,6 @@
   --color-gold-dark-active: var(--gold-dark-active);
   --color-bg-gold: var(--gold-light-hover);
 
-
-
   /* Radius */
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);
@@ -119,6 +117,9 @@
     --blue-dark-hover: #1c2638;
     --blue-dark-active: #151c2a;
     --blue-darker: #101621;
+    --bg-blue: #2f456a;
+    --blue-text: #17243d;
+    --blue-primary: #667085;
 
     /* Gold */
     --gold-light: #f8f6f0;
@@ -145,7 +146,7 @@
     /* UI Backgrounds */
     --color-field: #ebebeb;
     --color-line: #d9d2bd;
-    --color-bg: #F5F2E8;
+    --color-bg: #f5f2e8;
     --color-bg-alt: #f9f9fb;
     --color-bg-card: #ffffff;
     --color-badge: #318ced;
@@ -157,7 +158,10 @@
     --color-text-panel: #ffffff;
     --color-bg-disabled: #eff0f3;
     --color-bg-table: #f8f9fb;
-    --color-bg-blue-dark:#1C2638;
+    --color-bg-blue-dark: #1c2638;
+    --color-bg-gold-icon: #b99a55;
+    --color-bg-icon: #f5edd6;
+    --color-bg-dev: #ded9c9;
 
     /* Status Colors */
     --color-success: #16a34a;
@@ -174,7 +178,7 @@
     --color-text-faqcard: #1e1f24;
     --color-text-dash: #000;
     --color-text-dash-secondary: #000;
-    --color-text-primary-500:#5E5D5D;
+    --color-text-primary-500: #5e5d5d;
     --color-error: #ef4444;
 
     /* Dashboard */
@@ -194,11 +198,11 @@
     --color-stats-gray: #454d56;
     --color-stats-gray-bg: #f4f5f7;
 
-/* Privacy / legal pages (no match in the palette) */
---color-hero-badge-bg: #353329;
---color-chip-bg: #f4efe6;
---color-chip-border: #e4d6a8;
---color-commitment-bg: #f1efea;
+    /* Privacy / legal pages (no match in the palette) */
+    --color-hero-badge-bg: #353329;
+    --color-chip-bg: #f4efe6;
+    --color-chip-border: #e4d6a8;
+    --color-commitment-bg: #f1efea;
 
     /* Border Radius */
     --border-width-sm: 1px;
@@ -219,13 +223,13 @@
     --radius-3xl: 28px;
     --radius-4xl: 32px;
 
-
     /* Shadows */
     --shadow-sm: 0 1px 3px rgba(233, 227, 227, 0.31);
     --shadow-md: 0 4px 6px rgba(175, 169, 169, 0.722);
     --shadow-lg: 0 10px 20px rgba(188, 179, 179, 0.84);
     --shadow-faq-card: 0 var(--space-sm) var(--space-sm) rgba(0, 0, 8, 0.08);
     --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.15), 0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-card-otp: 0 18px 40px rgba(23, 36, 61, 0.1);
 
     /* Interaction States */
     --state-hover-opacity: 0.9;
