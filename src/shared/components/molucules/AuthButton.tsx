@@ -12,7 +12,7 @@ type Props = {
 
 export default function AuthButton({
   className = "",
-  loginHref = "/login",
+  loginHref = "/signin",
   onClick,
 }: Props) {
   const { status } = useSession();

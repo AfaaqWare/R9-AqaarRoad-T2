@@ -16,7 +16,7 @@ export const Button = forwardRef<HTMLButtonElement, Props>(
   ({ variant = "solid", className = "", ...props }, ref) => (
     <button
       ref={ref}
-      className={`relative flex h-14 w-full items-center justify-center rounded-2xl px-14 text-base font-semibold transition-all duration-200 ease-out active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-60 ${variants[variant]} ${className}`}
+      className={`relative flex h-14 w-full items-center justify-center ds-rounded-xl px-14 ds-text-base ds-font-bold ds-transition active:scale-[0.98] focus-visible:ds-focus-ring disabled:pointer-events-none disabled:opacity-60 ${variants[variant]} ${className}`}
       {...props}
     />
   )
