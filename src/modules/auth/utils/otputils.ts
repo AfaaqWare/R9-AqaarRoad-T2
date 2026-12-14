@@ -1,6 +1,8 @@
 
 import type { OtpFormValues } from "../types/otptypes";
 
+export const OTP_LENGTH = 5;
+export const RESEND_COOLDOWN_SECONDS = 59;
 // Update OTP value
 export const handleTokenChange = (
     value: string,
@@ -41,13 +43,13 @@ export const handlePaste = (
     const pastedValue = e.clipboardData
       .getData("text")
       .replace(/\D/g, "")
-      .slice(0, 5);
+      .slice(0, OTP_LENGTH);
 
-    updateToken(pastedValue);
+      updateToken(pastedValue);
 
-    inputRefs.current[
-      Math.min(pastedValue.length, 4)
-    ]?.focus();
+      inputRefs.current[
+        Math.min(pastedValue.length, OTP_LENGTH - 1)
+      ]?.focus();
 };
 
 // Submit OTP
@@ -81,7 +83,7 @@ export const handleOtpInputChange = (
     const digit = value.replace(/\D/g, "").slice(-1);
 
     const updated = Array.from(
-      { length: 5 },
+      { length: OTP_LENGTH },
       (_, i) => token[i] || ""
     );
 
@@ -89,7 +91,7 @@ export const handleOtpInputChange = (
 
     onTokenChange(updated.join(""));
 
-    if (digit && index < 4) {
+    if (digit && index < OTP_LENGTH - 1) {
       inputRefs.current[index + 1]?.focus();
 }};
 
@@ -98,10 +100,10 @@ export const formatTime = (time: number): string => {
     return `00:${String(time).padStart(2, "0")}`;
   };
 
-  export const handleResend = (
+export const handleResend = (
     setSeconds: (seconds: number) => void,
     onResend?: () => void
   ) => {
-    setSeconds(59);
+    setSeconds(RESEND_COOLDOWN_SECONDS);
     onResend?.();
 };

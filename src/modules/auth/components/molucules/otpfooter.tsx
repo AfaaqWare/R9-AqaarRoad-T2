@@ -8,13 +8,13 @@ import { Button } from "@/shared/components/ui/button";
 import { useTranslations } from "next-intl";
 
 import type { OtpfooterProps } from "../../types/otptypes";
-import { formatTime } from "../../utils/otputils";
+import { formatTime,RESEND_COOLDOWN_SECONDS, } from "../../utils/otputils";
 import { useForgetPassword } from "../../hooks/useForgetPassword";
 
 export default function Otpfooter({ email }: OtpfooterProps) {
   const t = useTranslations("auth.otp");
 
-  const [seconds, setSeconds] = useState(59);
+  const [seconds, setSeconds] = useState(RESEND_COOLDOWN_SECONDS);
 
   const { mutateAsync, isPending } = useForgetPassword();
 
@@ -34,10 +34,9 @@ export default function Otpfooter({ email }: OtpfooterProps) {
        console.log("Sending request...");
       await mutateAsync({ email });
        console.log("OTP sent successfully");
-      setSeconds(59);
+      setSeconds(RESEND_COOLDOWN_SECONDS);
     } catch (error) {
       console.error("Failed to resend OTP:", error);
-       console.error("Failed to resend OTP:", error);
     }
   };
 

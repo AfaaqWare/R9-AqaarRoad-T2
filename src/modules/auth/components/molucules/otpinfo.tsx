@@ -2,9 +2,9 @@
 import Text from "@/shared/components/atoms/Text";
 import Title from "@/shared/components/atoms/Title";
 import { useTranslations } from "next-intl";
-
+import { OTP_LENGTH, handleOtpInputChange } from "../../utils/otputils";
 import type { OtpinfoProps } from "../../types/otptypes";
-import { handleOtpInputChange } from "../../utils/otputils";
+
 
 export default function Otpinfo({ token, onTokenChange, onKeyDown, onPaste,inputRefs,}: OtpinfoProps) {
     
@@ -22,7 +22,7 @@ export default function Otpinfo({ token, onTokenChange, onKeyDown, onPaste,input
 
       <div className="flex justify-center gap-2 sm:gap-3 mt-3 w-full">
 
-            {[0, 1, 2, 3, 4].map((index) => (
+            {Array.from({ length: OTP_LENGTH }, (_, index) => (
                 <input key={index} ref={(el) => {inputRefs.current[index] = el; }}
                     type="text" inputMode="numeric" maxLength={1} value={token[index] ?? ""}
                     onChange={(e) => handleOtpInputChange(  e.target.value, index, token,onTokenChange,inputRefs)
