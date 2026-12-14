@@ -2,7 +2,7 @@
 
 import { useQueryClient } from "@tanstack/react-query";
 import { useApiMutation } from "@/shared/hooks/useApiMutation";
-import { ApiRemoveFavorite } from "../api/favoriteapi";
+import { ApiRemoveFavorite } from "../api/favorite-api";
 
 export function useRemoveFavorite() {
   const queryClient = useQueryClient();
@@ -14,6 +14,9 @@ export function useRemoveFavorite() {
         queryClient.invalidateQueries({
           queryKey: ["favorites"],
         });
+      },
+      onError: error => {
+        console.error("Failed to remove favorite:", error);
       },
     },
   });

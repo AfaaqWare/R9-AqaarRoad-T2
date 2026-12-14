@@ -12,7 +12,7 @@ import { useRemoveFavorite } from "@/modules/favorite/hooks/useRemoveFavorite";
 import { useTranslations } from "next-intl";
 
 function FavoritesPage() {
-  const t = useTranslations("favorites.property-filters");
+  const t = useTranslations("user.favorites.property-filters");
 
   const [selectedFilter, setSelectedFilter] = useState<PropertyFilterType>("all");
 
@@ -56,6 +56,7 @@ function FavoritesPage() {
         onFilterChange={setSelectedFilter}
         resultsCount={filteredProperties.length}
       />
+      {removeFavorite.isError && <Text color="error">{t("removeFavoriteError")}</Text>}
 
       <PropertiesGrid properties={filteredProperties} onRemoveFavorite={handleRemoveFavorite} />
     </div>
