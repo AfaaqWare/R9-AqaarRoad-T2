@@ -4,19 +4,25 @@ import { useState, type FormEvent } from 'react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import AuthButton from '../../atoms/signin/AuthButton';
+import EmailField from '../../molucules/signin/EmailField';
 import PasswordField from '../../molucules/signin/PasswordField';
-import PhoneField from '../../molucules/signin/PhoneField';
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function SignInForm() {
   const t = useTranslations('auth.signIn');
-  const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
-    if (!phone.trim() || !password) {
+    if (!email.trim() || !password) {
       setError(t('missingFields'));
+      return;
+    }
+    if (!EMAIL_REGEX.test(email.trim())) {
+      setError(t('invalidEmail'));
       return;
     }
     setError('');
@@ -25,7 +31,7 @@ export default function SignInForm() {
 
   return (
     <form onSubmit={onSubmit} noValidate className="mx-auto mt-7 flex w-full max-w-[881px] flex-col gap-7">
-      <PhoneField label={t('phone')} value={phone} onChange={setPhone} />
+      <EmailField label={t('email')} value={email} onChange={setEmail} />
       <PasswordField label={t('password')} value={password} onChange={setPassword} />
 
       <Link href="/forgot-password" className="-mt-3 text-sm text-secondary hover:underline">

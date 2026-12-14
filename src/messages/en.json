@@ -63,6 +63,7 @@
         "signIn": "Sign In",
         "signUp": "Create account"
       },
+      "email": "Email address",
       "phone": "Phone number",
       "password": "Password",
       "showPassword": "Show password",
@@ -71,7 +72,7 @@
       "submit": "Sign in",
       "noAccount": "Don't have an account?",
       "createAccount": "Create a new account",
-      "missingFields": "Please enter your phone number and password"
+      "missingFields": "Please enter your email address and password"
     }
   },
   "guest": {
