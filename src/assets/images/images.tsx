@@ -36,6 +36,9 @@ import azza from "@/assets/images/azza.png";
 import aboutHero from "@/assets/images/about-hero.jpg";
 import favairte1 from "@/assets/images/favairte1.png";
 import projectCard from "@/assets/images/project.jpg";
+// Contact us Page
+import contactHero from "./Rectangle 4210.png";
+import contactMap from "./Rectangle 4212.png";
 
 // Projects page
 import projectHero from "@/assets/images/Projects-Hero.jpg";
@@ -71,4 +74,6 @@ export {
   favairte1,
   projectHero,
   projectCard,
+  contactHero,
+  contactMap, 
 };

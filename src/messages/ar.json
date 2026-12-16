@@ -245,6 +245,53 @@
         "underConstruction": "تحت الإنشاء",
         "ready": "جاهز للسكن"
       }
+    },
+    "contact": {
+      "form": {
+        "title": "أرسل لنا رسالة",
+        "name": "الاسم بالكامل",
+        "phone": "رقم الهاتف",
+        "email": "البريد الإلكتروني",
+        "messageType": "نوع الرسالة",
+        "suggestion": "اقتراح",
+        "advertisement": "إعلان",
+        "technicalIssue": "مشكلة تقنية",
+        "generalInquiry": "استفسار عام",
+        "partnership": "شراكة",
+        "complaint": "شكوى",
+        "message": "الرسالة",
+        "messagePlaceholder": "اكتب رسالتك هنا، سنرد عليك في أقرب وقت ممكن",
+        "namePlaceholder": "محمد أحمد",
+        "phonePlaceholder": "٠١**********",
+        "emailPlaceholder": "email@example.com",
+        "submit": "إرسال الرسالة",
+        "sending": "جارٍ الإرسال...",
+        "success": "تم إرسال رسالتك بنجاح.",
+        "error": "حدث خطأ، برجاء المحاولة مرة أخرى.",
+        "queued": "تم حفظ رسالتك، وهتتبعت تلقائياً لما الإنترنت يرجع."
+      },
+      "info": {
+        "phone": "اتصل بنا",
+        "phoneNumber": "19XXX",
+        "workingHours": "السبت - الخميس: 9 ص - 6 م",
+        "address": "العنوان",
+        "city": "القاهرة الجديدة، مصر",
+        "area": "التجمع الخامس، القاهرة",
+        "whatsapp": "واتساب",
+        "whatsappNumber": "01xxxxxxxxx",
+        "whatsappAvailability": "متاح 24/7",
+        "email": "البريد الإلكتروني",
+        "emailAddress": "info@aqarroad.com",
+        "emailResponse": "نرد خلال 24 ساعة"
+      },
+      "location": {
+        "title": "التجمع الخامس، القاهرة الجديدة",
+        "country": "جمهورية مصر العربية",
+        "mapAlt": "خريطة موقع عقار رود"
+      },
+      "hero": {
+        "imageAlt": "موظفون يعملون على أجهزة الكمبيوتر في مكتب حديث"
+      }
     }
   },
   "navbar": {
