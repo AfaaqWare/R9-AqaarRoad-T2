@@ -12,7 +12,7 @@ export default function NavActions({ className = "", onLinkClick }: Props) {
 
   return (
     <div className={className}>
-      <Link href="/login" onClick={onLinkClick} className="font-medium">
+      <Link href="/signin" onClick={onLinkClick} className="font-medium">
         {t("login")}
       </Link>
 
