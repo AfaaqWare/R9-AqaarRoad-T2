@@ -1,7 +1,7 @@
 // config/env.ts
 
 export const ENV = {
-  API_URL: process.env.NEXT_PUBLIC_API_URL ?? "https://afaqrealestate-api.runasp.net",
+  API_URL: process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000",
 
   API_TIMEOUT: 10000,
 
