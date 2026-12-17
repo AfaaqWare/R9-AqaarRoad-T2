@@ -56,13 +56,6 @@
     "signIn": {
       "title": "Welcome back",
       "subtitle": "Sign in to access your account and continue your journey to your ideal home",
-      "brand": "Aqar Road",
-      "close": "Close",
-      "tabsLabel": "Account type",
-      "tabs": {
-        "signIn": "Sign In",
-        "signUp": "Create account"
-      },
       "email": "Email address",
       "phone": "Phone number",
       "password": "Password",
