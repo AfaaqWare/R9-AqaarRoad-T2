@@ -272,6 +272,31 @@
         "contactUs": "Contact Us"
       }
     },
+    "projects": {
+      "hero": {
+        "title": "Real Estate Projects",
+        "description": "Discover the latest and most important real estate investment and residential projects in Egypt. We gather the best real estate developers in one place for you to find your next destination."
+      },
+      "selectPanel": {
+        "city": "City / Region",
+        "allCities": "All Cities",
+        "priceRange": "Price Range",
+        "anyPrice": "Any Price",
+        "developer": "Real Estate Developer",
+        "allDevelopers": "All Developers",
+        "projectStatus": "Project Status",
+        "all": "All",
+        "search": "Search"
+      },
+      "projectCard": {
+        "viewDetails": "View Details",
+        "rooms": "Rooms",
+        "bathrooms": "Bathrooms",
+        "m2": "m²",
+        "underConstruction": "Under Construction",
+        "ready": "Ready for Occupancy"
+      }
+    },
     "contact": {
       "form": {
         "title": "Send Us a Message",

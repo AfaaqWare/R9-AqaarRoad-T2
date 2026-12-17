@@ -75,6 +75,7 @@
   /* Custom color */
 
   --color-blue: var(--blue-normal);
+  --color-blue-light: var(--blue-light);
   --color-blue-hover: var(--blue-normal-hover);
   --color-gold: var(--gold-normal);
   --color-gold-hover: var(--gold-normal-hover);
@@ -85,6 +86,8 @@
   --color-gold-dark: var(--gold-dark-hover);
   --color-gold-dark-active: var(--gold-dark-active);
   --color-bg-gold: var(--gold-light-hover);
+  --color-field: var(--color-field);
+  --color-field-text: var(--color-field-text);
 
 
 

@@ -241,6 +241,31 @@
         "contactUs": "تواصل معنا"
       }
     },
+    "projects": {
+      "hero": {
+        "title": "المشاريع العقارية",
+        "description": "اكتشف أحدث وأهم المشاريع الاستثمارية والسكنية الكبرى في مصر . نحن نجمع لك نخبة المطورين العقاريين في مكان واحد لتجد وجهتك القادمة."
+      },
+      "selectPanel": {
+        "city": "المدينة / المنطقة",
+        "allCities": "كل المدن",
+        "priceRange": "نطاق السعر",
+        "anyPrice": "أي سعر",
+        "developer": "المطور العقاري",
+        "allDevelopers": "كل المطورين",
+        "projectStatus": "حالة المشروع",
+        "all": "الكل",
+        "search": "بحث"
+      },
+      "projectCard": {
+        "viewDetails": "عرض التفاصيل",
+        "rooms": "غرف",
+        "bathrooms": "حمامات",
+        "m2": "م²",
+        "underConstruction": "تحت الإنشاء",
+        "ready": "جاهز للسكن"
+      }
+    },
     "contact": {
       "form": {
         "title": "أرسل لنا رسالة",

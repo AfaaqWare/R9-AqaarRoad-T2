@@ -13,9 +13,9 @@ export default function Home() {
 				<SearchPanel />
 				<StatsSection />
 			</div>
-      <MapSection/>
+			<MapSection />
 			<PartnersSection />
-      <TestimonialsSection />
+			<TestimonialsSection />
 		</div>
 	)
 }
