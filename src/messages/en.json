@@ -75,6 +75,15 @@
       "invalidCredentials": "Incorrect email or password",
       "serverError": "Something went wrong, please try again later",
       "invalidEmail": "Please enter a valid email address"
+    },
+    "layout": {
+      "signInTitle": "Welcome back",
+      "signInSubtitle": "Sign in to access your account and continue your journey to your ideal home",
+      "registerTitle": "Start your journey with us",
+      "registerSubtitle": "Create your account now and explore a wide variety of properties easily and safely",
+      "signInTab": "Sign in",
+      "registerTab": "Create account",
+      "close": "Close and return to home"
     }
   },
   "guest": {
