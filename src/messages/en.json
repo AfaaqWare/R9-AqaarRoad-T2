@@ -452,7 +452,10 @@
         "apartments": "apartments",
         "villas": "villas",
         "offices": "offices",
-        "resultsCount": "resultsCount"
+        "resultsCount": "resultsCount",
+        "loading": "Loading favorite properties...",
+        "error": "An error occurred while loading favorite properties",
+        "removeFavoriteError": "Failed to remove property from favorites. Please try again."
       },
       "empty-properties": {
         "title": "No results found"

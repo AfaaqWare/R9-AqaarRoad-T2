@@ -452,7 +452,10 @@
         "apartments": "شقق",
         "villas": "فلل",
         "offices": "مكاتب",
-        "resultsCount": " من نتائج البحث"
+        "resultsCount": " من نتائج البحث",
+        "loading": "جاري تحميل العقارات المفضلة...",
+        "error": "حدث خطأ أثناء تحميل العقارات المفضلة",
+        "removeFavoriteError": "تعذر إزالة العقار من المفضلة، حاول مرة أخرى"
       },
       "empty-properties": {
         "title": "لا توجد نتائج"
