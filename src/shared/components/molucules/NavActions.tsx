@@ -13,7 +13,7 @@ export default function NavActions({ className = "", onLinkClick }: Props) {
 
   return (
     <div className={className}>
-<AuthButton className="ds-font-medium ds-text-base hover:ds-text-primary-brand" loginHref="/signin"/>
+      <AuthButton className="ds-font-medium ds-text-base hover:ds-text-primary-brand" loginHref="/signin"/>
       <Link
         href="/properties/add"
         onClick={onLinkClick}

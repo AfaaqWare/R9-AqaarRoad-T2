@@ -56,6 +56,26 @@
     "subscribe": "Subscribe",
     "copyright": "© 2026 All rights reserved Aqar Road."
   },
+  "auth": {
+    "signIn": {
+      "title": "Welcome back",
+      "subtitle": "Sign in to access your account and continue your journey to your ideal home",
+      "email": "Email address",
+      "phone": "Phone number",
+      "password": "Password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "forgotPassword": "Forgot your password?",
+      "submit": "Sign in",
+      "noAccount": "Don't have an account?",
+      "createAccount": "Create a new account",
+      "missingFields": "Please enter your email address and password",
+      "submitting": "Signing in...",
+      "invalidCredentials": "Incorrect email or password",
+      "serverError": "Something went wrong, please try again later",
+      "invalidEmail": "Please enter a valid email address"
+    }
+  },
   "guest": {
     "terms": {
       "hero": {
@@ -215,6 +235,24 @@
             "comment": "I liked the recommendations section—I saved a list and followed up until the property viewing."
           }
         }
+      },
+      "user-path": {
+        "title": "User Path",
+        "description": "Smart solutions for all your real estate needs under one roof",
+        "path-card": {
+          "card1": {
+            "title": "Choose the Right Property",
+            "description": "Browse and filter the best available options to find the property that precisely meets your needs."
+          },
+          "card2": {
+            "title": "View and direct communication",
+            "description": "Schedule appointments to view the property in person, and communicate directly with the owner to finalize the agreement."
+          },
+          "card3": {
+            "title": "Review documents and signing contracts",
+            "description": "A comprehensive legal review of official documents and records to ensure the validity and successful completion of the purchase process."
+          }
+        }
       }
     },
     "about": {
@@ -254,6 +292,31 @@
         "description": "Join thousands of property seekers and advertisers on Aqar Road today",
         "addProperty": "List Your Property for Free",
         "contactUs": "Contact Us"
+      }
+    },
+    "projects": {
+      "hero": {
+        "title": "Real Estate Projects",
+        "description": "Discover the latest and most important real estate investment and residential projects in Egypt. We gather the best real estate developers in one place for you to find your next destination."
+      },
+      "selectPanel": {
+        "city": "City / Region",
+        "allCities": "All Cities",
+        "priceRange": "Price Range",
+        "anyPrice": "Any Price",
+        "developer": "Real Estate Developer",
+        "allDevelopers": "All Developers",
+        "projectStatus": "Project Status",
+        "all": "All",
+        "search": "Search"
+      },
+      "projectCard": {
+        "viewDetails": "View Details",
+        "rooms": "Rooms",
+        "bathrooms": "Bathrooms",
+        "m2": "m²",
+        "underConstruction": "Under Construction",
+        "ready": "Ready for Occupancy"
       }
     },
     "contact": {
@@ -393,7 +456,10 @@
         "apartments": "apartments",
         "villas": "villas",
         "offices": "offices",
-        "resultsCount": "resultsCount"
+        "resultsCount": "resultsCount",
+        "loading": "Loading favorite properties...",
+        "error": "An error occurred while loading favorite properties",
+        "removeFavoriteError": "Failed to remove property from favorites. Please try again."
       },
       "empty-properties": {
         "title": "No results found"

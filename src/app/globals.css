@@ -593,6 +593,12 @@
 }
 
 
+@utility flexSection {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
 @keyframes marquee {
   from {
     transform: translateX(0);
