@@ -52,6 +52,26 @@
     "subscribe": "Subscribe",
     "copyright": "© 2026 All rights reserved Aqar Road."
   },
+  "auth": {
+    "signIn": {
+      "title": "Welcome back",
+      "subtitle": "Sign in to access your account and continue your journey to your ideal home",
+      "email": "Email address",
+      "phone": "Phone number",
+      "password": "Password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "forgotPassword": "Forgot your password?",
+      "submit": "Sign in",
+      "noAccount": "Don't have an account?",
+      "createAccount": "Create a new account",
+      "missingFields": "Please enter your email address and password",
+      "submitting": "Signing in...",
+      "invalidCredentials": "Incorrect email or password",
+      "serverError": "Something went wrong, please try again later",
+      "invalidEmail": "Please enter a valid email address"
+    }
+  },
   "guest": {
     "terms": {
       "hero": {
