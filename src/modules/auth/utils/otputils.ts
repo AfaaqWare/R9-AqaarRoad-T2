@@ -1,4 +1,5 @@
 
+import { TokenService } from "@/services/tokenService";
 import type { OtpFormValues } from "../types/otptypes";
 
 export const OTP_LENGTH = 5;
@@ -53,20 +54,14 @@ export const handlePaste = (
 };
 
 // Submit OTP
-export const onSubmit = (
+export const handleOtpSubmit = (
     data: OtpFormValues,
-    email: string,
+    email: string | undefined,
     router: { push: (url: string) => void }
   ) => {
-    if (!email) return;
+    if ( !email || !data.token) return;
 
-    sessionStorage.setItem(
-      "resetPasswordData",
-      JSON.stringify({
-        email,
-        token: data.token,
-      })
-    );
+   TokenService.setResetToken(data.token);
 
     router.push("/new-password");
 };

@@ -400,11 +400,11 @@
     "otp": {
       "step": "Step 2 of 3",
       "title": "Enter Verification Code",
-      "description": "We've sent a 6-digit verification code to your registered contact information.",
+      "description": "We've sent a 5-digit verification code to your registered contact information.",
       "resendQuestion": "Didn't receive the code?",
       "resendCountdown": "Resend in",
       "resend": "Resend Code",
-      "confirm": "Verify Code",
+      "confirm": "Continue",
       "changeContact": "Change Email or Phone Number",
       "required": "OTP is required",
       "message": "OTP must contain 5 digits"

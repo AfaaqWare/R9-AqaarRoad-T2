@@ -6,12 +6,11 @@ import Link from "@/shared/components/atoms/Link";
 import Text from "@/shared/components/atoms/Text";
 import { Button } from "@/shared/components/ui/button";
 import { useTranslations } from "next-intl";
-
-import type { OtpfooterProps } from "../../types/otptypes";
 import { formatTime,RESEND_COOLDOWN_SECONDS, } from "../../utils/otputils";
 import { useForgetPassword } from "../../hooks/useForgetPassword";
+import { TokenService } from "@/services/tokenService";
 
-export default function Otpfooter({ email }: OtpfooterProps) {
+export default function Otpfooter() {
   const t = useTranslations("auth.otp");
 
   const [seconds, setSeconds] = useState(RESEND_COOLDOWN_SECONDS);
@@ -29,13 +28,13 @@ export default function Otpfooter({ email }: OtpfooterProps) {
   }, [seconds]);
 
   const handleResend = async () => {
-    console.log("Resend button clicked");
+    const email = TokenService.getResetEmail();
+    if (!email) return;
     try {
-       console.log("Sending request...");
       await mutateAsync({ email });
-       console.log("OTP sent successfully");
       setSeconds(RESEND_COOLDOWN_SECONDS);
-    } catch (error) {
+
+    } catch (error) { 
       console.error("Failed to resend OTP:", error);
     }
   };

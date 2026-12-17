@@ -15,15 +15,13 @@ import {
   handleTokenChange,
   handleKeyDown,
   handlePaste,
-  onSubmit,
+  handleOtpSubmit,
 } from "../../utils/otputils";
 import { useTranslations } from "next-intl";
+import { TokenService } from "@/services/tokenService";
 
-interface OtpVerifyProps {
-  email: string;
-}
 
-export default function OtpVerify({ email }: OtpVerifyProps) {
+export default function OtpVerify() {
 
   const t =useTranslations("auth.otp")
   const router = useRouter();
@@ -47,10 +45,11 @@ export default function OtpVerify({ email }: OtpVerifyProps) {
   const updateToken = (value: string) => {
     handleTokenChange(value, setValue);
   };
+  const email = TokenService.getResetEmail();
 
  return (
   <div className="min-h-screen w-full flex justify-center items-center px-4 py-8 sm:px-6 lg:px-8">
-    <form onSubmit={handleSubmit((data) => onSubmit(data, email, router))} 
+    <form onSubmit={handleSubmit((data) => handleOtpSubmit(data, email,router))} 
       className="w-full max-w-[560px] ds-bg-card p-5 sm:p-8 md:p-10 lg:p-12 flex flex-col items-center gap-5 sm:gap-6 ds-radius-xl ds-shadow-card-otp"
     >
       <Otpheader />
@@ -70,7 +69,7 @@ export default function OtpVerify({ email }: OtpVerifyProps) {
         </p>
       )}
 
-      <Otpfooter email={email} />
+      <Otpfooter  />
     </form>
   </div>
 

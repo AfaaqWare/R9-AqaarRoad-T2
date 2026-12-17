@@ -22,7 +22,3 @@ export interface OtpinfoProps {
   >;
 }
 
-// otpfooter
-export interface OtpfooterProps {
-  email: string;
-}
