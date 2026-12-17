@@ -231,6 +231,24 @@
             "comment": "I liked the recommendations section—I saved a list and followed up until the property viewing."
           }
         }
+      },
+      "user-path": {
+        "title": "User Path",
+        "description": "Smart solutions for all your real estate needs under one roof",
+        "path-card": {
+          "card1": {
+            "title": "Choose the Right Property",
+            "description": "Browse and filter the best available options to find the property that precisely meets your needs."
+          },
+          "card2": {
+            "title": "View and direct communication",
+            "description": "Schedule appointments to view the property in person, and communicate directly with the owner to finalize the agreement."
+          },
+          "card3": {
+            "title": "Review documents and signing contracts",
+            "description": "A comprehensive legal review of official documents and records to ensure the validity and successful completion of the purchase process."
+          }
+        }
       }
     },
     "about": {
