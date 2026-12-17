@@ -1,6 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
 import { useTranslations } from "next-intl";
-import termsHeroImage from "@/assets/images/TermsHero.jpg";
+import { termsHeroImage } from "@/assets/images/images";
 import { cn } from "@/lib/utils";
 
 interface TermsHeroProps {
