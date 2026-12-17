@@ -7,6 +7,7 @@ import "./globals.css";
 import Navbar from "@/shared/components/organisms/Navbar";
 import Footer from "@/shared/components/organisms/Footer";
 import ReactQueryProvider from "@/providers/ReactQueryProvider";
+import NextAuthProvider from "@/providers/NextAuthProvider";
 
 const cairo = Cairo({
   variable: "--font-cairo",
@@ -41,11 +42,19 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <ReactQueryProvider>
+         <NextAuthProvider>
+
+     <ReactQueryProvider>
             <Navbar />
             <DirectionProvider direction={direction}>{children}</DirectionProvider>
             <Footer />
           </ReactQueryProvider>
+
+
+
+
+         </NextAuthProvider>
+
         </NextIntlClientProvider>
       </body>
     </html>

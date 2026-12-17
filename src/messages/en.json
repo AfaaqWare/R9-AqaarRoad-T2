@@ -30,7 +30,11 @@
     "about": "About Us",
     "appointments": "Book an Appointment",
     "login": "Log In",
-    "addProperty": "Add Property"
+    "addProperty": "Add Property",
+    "logout": "Log Out"
+  },
+  "socialLogin": {
+    "signUpWith": "Sign up with {provider}"
   },
   "footer": {
     "logoAlt": "Aqaar Road logo",

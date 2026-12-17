@@ -341,8 +341,14 @@
     "about": "تعرف علينا",
     "appointments": "حجز موعد",
     "login": "تسجيل الدخول",
-    "addProperty": "أضف عقار"
+    "addProperty": "أضف عقار",
+    "logout": "تسجيل الخروج"
   },
+
+  "socialLogin": {
+    "signUpWith": "إنشاء حساب بإستخدام {provider}"
+  },
+
   "footer": {
     "logoAlt": "شعار عقار رود",
     "brandName": "عقار رود",

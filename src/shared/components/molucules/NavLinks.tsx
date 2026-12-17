@@ -11,11 +11,11 @@ export default function NavLinks({ className = "", onLinkClick }: Props) {
   const t = useTranslations("navbar");
 
   const linkStyle = `
-    relative pb-1 text-[#B9A666] font-medium
-    after:content-[''] after:absolute after:bottom-0 after:right-0
-    after:w-0 after:h-[2px] after:bg-[#B9A666]
-    after:transition-all after:duration-300
-    hover:after:w-full
+    relative pb-1 ds-text-primary-brand ds-font-medium
+after:content-[''] after:absolute after:bottom-0 after:right-0
+after:w-0 after:h-[2px] after:ds-bg-primary
+after:transition-all after:duration-300
+hover:after:w-full
   `;
 
   return (
