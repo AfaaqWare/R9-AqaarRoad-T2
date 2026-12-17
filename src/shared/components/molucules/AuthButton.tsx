@@ -1,6 +1,6 @@
 "use client";
 
-import { useSession, signOut } from "next-auth/react";
+import { UserRound } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 
@@ -8,28 +8,28 @@ type Props = {
   className?: string;
   loginHref?: string;
   onClick?: () => void; // e.g. close the mobile menu
+  isAuthenticated: boolean;
 };
 
 export default function AuthButton({
   className = "",
   loginHref = "/signin",
   onClick,
+  isAuthenticated,
 }: Props) {
-  const { status } = useSession();
   const t = useTranslations("navbar");
 
-  if (status === "authenticated") {
+  if (isAuthenticated) {
     return (
-      <button
-        type="button"
-        className="text-base font-medium hover:text-red-500"
-        onClick={() => {
-          onClick?.();
-          signOut({ callbackUrl: "/" });
-        }}
+      <Link
+        href="/profile"
+        aria-label={t("profile")}
+        title={t("profile")}
+        className="inline-flex items-center justify-center text-[#B9A666] transition-colors hover:text-[#9b8748]"
+        onClick={onClick}
       >
-        {t("logout")}
-      </button>
+        <UserRound size={22} aria-hidden="true" />
+      </Link>
     );
   }
 

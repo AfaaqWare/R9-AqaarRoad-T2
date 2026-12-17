@@ -2,10 +2,7 @@ import type { Metadata } from "next";
 import { Cairo, Geist_Mono } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
-import { DirectionProvider } from "@/shared/components/ui/direction";
 import "./globals.css";
-import Navbar from "@/shared/components/organisms/Navbar";
-import Footer from "@/shared/components/organisms/Footer";
 import ReactQueryProvider from "@/providers/ReactQueryProvider";
 import NextAuthProvider from "@/providers/NextAuthProvider";
 
@@ -42,19 +39,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider locale={locale} messages={messages}>
-         <NextAuthProvider>
-
-     <ReactQueryProvider>
-            <Navbar />
-            <DirectionProvider direction={direction}>{children}</DirectionProvider>
-            <Footer />
-          </ReactQueryProvider>
-
-
-
-
-         </NextAuthProvider>
-
+          <NextAuthProvider>
+            <ReactQueryProvider>{children}</ReactQueryProvider>
+          </NextAuthProvider>
         </NextIntlClientProvider>
       </body>
     </html>

@@ -6,14 +6,24 @@ import AuthButton from "./AuthButton";
 type Props = {
   className?: string;
   onLinkClick?: () => void;
+  isAuthenticated: boolean;
 };
 
-export default function NavActions({ className = "", onLinkClick }: Props) {
+export default function NavActions({
+  className = "",
+  onLinkClick,
+  isAuthenticated,
+}: Props) {
   const t = useTranslations("navbar");
 
   return (
     <div className={className}>
-      <AuthButton className="ds-font-medium ds-text-base hover:ds-text-primary-brand" loginHref="/signin"/>
+      <AuthButton
+        className="ds-font-medium ds-text-base hover:ds-text-primary-brand"
+        loginHref="/signin"
+        onClick={onLinkClick}
+        isAuthenticated={isAuthenticated}
+      />
       <Link
         href="/properties/add"
         onClick={onLinkClick}
