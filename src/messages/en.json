@@ -31,8 +31,11 @@
     "appointments": "Book an Appointment",
     "login": "Log In",
     "profile": "Profile",
+    "favorites": "Favorites",
+    "notifications": "Notifications",
     "addProperty": "Add Property",
-    "logout": "Log Out"
+    "logout": "Log Out",
+    "logoutSuccess": "You have been logged out."
   },
   "socialLogin": {
     "signUpWith": "Sign up with {provider}"
@@ -74,7 +77,19 @@
       "submitting": "Signing in...",
       "invalidCredentials": "Incorrect email or password",
       "serverError": "Something went wrong, please try again later",
-      "invalidEmail": "Please enter a valid email address"
+      "invalidEmail": "Please enter a valid email address",
+      "otp": {
+        "step": "Step 2 of 3",
+        "title": "Enter Verification Code",
+        "description": "We've sent a 5-digit verification code to your registered contact information.",
+        "resendQuestion": "Didn't receive the code?",
+        "resendCountdown": "Resend in",
+        "resend": "Resend Code",
+        "confirm": "Continue",
+        "changeContact": "Change Email or Phone Number",
+        "required": "OTP is required",
+        "message": "OTP must contain 5 digits"
+      }
     },
     "layout": {
       "signInTitle": "Welcome back",

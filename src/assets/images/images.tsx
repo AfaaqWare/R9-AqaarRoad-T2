@@ -42,9 +42,11 @@ import projectCard from "@/assets/images/project.jpg";
 // Contact us Page
 import contactHero from "./Rectangle 4210.png";
 import contactMap from "./Rectangle 4212.png";
-
 // Projects page
 import projectHero from "@/assets/images/Projects-Hero.jpg";
+// Terms page
+import termsHeroImage from "@/assets/images/Terms-Hero.png";
+
 export {
   team1,
   team2,
@@ -81,5 +83,6 @@ export {
   projectHero,
   projectCard,
   contactHero,
-  contactMap, 
+	contactMap,
+  termsHeroImage,
 };

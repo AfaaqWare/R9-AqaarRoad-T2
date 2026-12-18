@@ -1,6 +1,26 @@
 // Import and export shared icon components from this module.
-import { BadgeCheck ,Dot} from 'lucide-react';
-export {BadgeCheck ,Dot}
+
+import {
+  BadgeCheck,
+  Bell,
+  Dot,
+  Heart,
+  LogOut,
+  Pentagon,
+  Plus,
+  UserRound,
+} from "lucide-react";
+export {
+  BadgeCheck,
+  Bell,
+  Dot,
+  Heart,
+  LogOut,
+  Pentagon,
+  Plus,
+  UserRound,
+};
+
 const iconClass = "size-10 shrink-0 self-center text-gold-dark";
 export function PhoneIcon() {
   return (

@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+import { Plus } from "@/assets/icons/icons"
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import AuthButton from "./AuthButton";
