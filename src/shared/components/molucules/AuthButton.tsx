@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
-import { LogOut, UserRound } from "@/assets/icons/icons";
+import { Bell, Heart, LogOut, UserRound } from "@/assets/icons/icons";
 import { logout } from "@/shared/utils/logout";
 
 type Props = {
@@ -68,13 +68,40 @@ export default function AuthButton({
             href="/profile"
             role="menuitem"
             tabIndex={isMenuOpen ? 0 : -1}
-            className="flex cursor-pointer items-center rounded-sm px-3 py-2 text-sm transition-colors hover:bg-primary-300 hover:text-gold-dark focus-visible:bg-primary-300 focus-visible:outline-none"
+            className="flex cursor-pointer items-center gap-2 rounded-sm px-3 py-2 text-sm transition-colors hover:bg-primary-300 hover:text-gold-dark focus-visible:bg-primary-300 focus-visible:outline-none"
             onClick={() => {
               setIsMenuOpen(false);
               onClick?.();
             }}
           >
+            <UserRound size={16} aria-hidden="true" />
             {t("profile")}
+          </Link>
+          <Link
+            href="/favorites"
+            role="menuitem"
+            tabIndex={isMenuOpen ? 0 : -1}
+            className="flex cursor-pointer items-center gap-2 rounded-sm px-3 py-2 text-sm transition-colors hover:bg-primary-300 hover:text-gold-dark focus-visible:bg-primary-300 focus-visible:outline-none"
+            onClick={() => {
+              setIsMenuOpen(false);
+              onClick?.();
+            }}
+          >
+            <Heart size={16} aria-hidden="true" />
+            {t("favorites")}
+          </Link>
+          <Link
+            href="/notification"
+            role="menuitem"
+            tabIndex={isMenuOpen ? 0 : -1}
+            className="flex cursor-pointer items-center gap-2 rounded-sm px-3 py-2 text-sm transition-colors hover:bg-primary-300 hover:text-gold-dark focus-visible:bg-primary-300 focus-visible:outline-none"
+            onClick={() => {
+              setIsMenuOpen(false);
+              onClick?.();
+            }}
+          >
+            <Bell size={16} aria-hidden="true" />
+            {t("notifications")}
           </Link>
           <button
             type="button"

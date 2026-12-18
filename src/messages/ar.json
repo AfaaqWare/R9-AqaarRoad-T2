@@ -354,6 +354,8 @@
     "appointments": "حجز موعد",
     "login": "تسجيل الدخول",
     "profile": "الملف الشخصي",
+    "favorites": "المفضلة",
+    "notifications": "الإشعارات",
     "addProperty": "أضف عقار",
     "logout": "تسجيل الخروج",
     "logoutSuccess": "تم تسجيل خروجك بنجاح."

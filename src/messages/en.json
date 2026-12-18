@@ -31,6 +31,8 @@
     "appointments": "Book an Appointment",
     "login": "Log In",
     "profile": "Profile",
+    "favorites": "Favorites",
+    "notifications": "Notifications",
     "addProperty": "Add Property",
     "logout": "Log Out",
     "logoutSuccess": "You have been logged out."

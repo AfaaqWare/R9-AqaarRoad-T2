@@ -1,9 +1,20 @@
 // Import and export shared icon components from this module.
 
-import { BadgeCheck, Dot, LogOut, Pentagon, Plus, UserRound } from "lucide-react";
+import {
+  BadgeCheck,
+  Bell,
+  Dot,
+  Heart,
+  LogOut,
+  Pentagon,
+  Plus,
+  UserRound,
+} from "lucide-react";
 export {
   BadgeCheck,
+  Bell,
   Dot,
+  Heart,
   LogOut,
   Pentagon,
   Plus,
