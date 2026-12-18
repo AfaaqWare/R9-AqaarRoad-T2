@@ -8,7 +8,7 @@ import type { OtpinfoProps } from "../../types/otptypes";
 
 export default function Otpinfo({ token, onTokenChange, onKeyDown, onPaste,inputRefs,}: OtpinfoProps) {
     
-  const t = useTranslations("auth.otp");
+  const t = useTranslations("auth.signIn.otp");
 
   return (
     <div className="flex flex-col gap-6 items-center">

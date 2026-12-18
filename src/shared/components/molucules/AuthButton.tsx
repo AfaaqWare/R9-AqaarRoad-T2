@@ -1,8 +1,10 @@
 "use client";
 
-import { UserRound } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
+import { LogOut, UserRound } from "@/assets/icons/icons";
+import { logout } from "@/shared/utils/logout";
 
 type Props = {
   className?: string;
@@ -18,18 +20,82 @@ export default function AuthButton({
   isAuthenticated,
 }: Props) {
   const t = useTranslations("navbar");
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    const closeOnOutsideClick = (event: MouseEvent) => {
+      if (!menuRef.current?.contains(event.target as Node)) setIsMenuOpen(false);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsMenuOpen(false);
+    };
+
+    document.addEventListener("mousedown", closeOnOutsideClick);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("mousedown", closeOnOutsideClick);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [isMenuOpen]);
 
   if (isAuthenticated) {
     return (
-      <Link
-        href="/profile"
-        aria-label={t("profile")}
-        title={t("profile")}
-        className="inline-flex items-center justify-center text-[#B9A666] transition-colors hover:text-[#9b8748]"
-        onClick={onClick}
-      >
-        <UserRound size={22} aria-hidden="true" />
-      </Link>
+      <div className="relative" ref={menuRef}>
+        <button
+          type="button"
+          aria-label={t("profile")}
+          title={t("profile")}
+          aria-haspopup="menu"
+          aria-expanded={isMenuOpen}
+          onClick={() => setIsMenuOpen((open) => !open)}
+          className="inline-flex cursor-pointer items-center justify-center text-primary transition-colors hover:text-gold-normal-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-focus"
+        >
+          <UserRound size={22} className="cursor-pointer" aria-hidden="true" />
+        </button>
+        <div
+          role="menu"
+          aria-hidden={!isMenuOpen}
+          className={`absolute end-0 top-full z-50 mt-2 min-w-44 origin-top rounded-md border border-primary-200 bg-card p-1 text-foreground shadow-md transition-[opacity,transform,visibility] ease-out motion-reduce:transition-none ${
+            isMenuOpen
+              ? "visible translate-y-0 scale-100 opacity-100 duration-200"
+              : "invisible pointer-events-none translate-y-1 scale-[0.98] opacity-0 duration-150"
+          }`}
+        >
+          <Link
+            href="/profile"
+            role="menuitem"
+            tabIndex={isMenuOpen ? 0 : -1}
+            className="flex cursor-pointer items-center rounded-sm px-3 py-2 text-sm transition-colors hover:bg-primary-300 hover:text-gold-dark focus-visible:bg-primary-300 focus-visible:outline-none"
+            onClick={() => {
+              setIsMenuOpen(false);
+              onClick?.();
+            }}
+          >
+            {t("profile")}
+          </Link>
+          <button
+            type="button"
+            role="menuitem"
+            tabIndex={isMenuOpen ? 0 : -1}
+            className="flex w-full cursor-pointer items-center gap-2 rounded-sm px-3 py-2 text-start text-sm text-destructive transition-colors hover:bg-primary-300 focus-visible:bg-primary-300 focus-visible:outline-none"
+            onClick={() =>
+              logout({
+                successMessage: t("logoutSuccess"),
+                onComplete: () => {
+                  setIsMenuOpen(false);
+                  onClick?.();
+                },
+              })
+            }
+          >
+            <LogOut size={16} aria-hidden="true" />
+            {t("logout")}
+          </button>
+        </div>
+      </div>
     );
   }
 

@@ -23,7 +23,7 @@ import { TokenService } from "@/services/tokenService";
 
 export default function OtpVerify() {
 
-  const t =useTranslations("auth.otp")
+  const t = useTranslations("auth.signIn.otp");
   const router = useRouter();
 
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);

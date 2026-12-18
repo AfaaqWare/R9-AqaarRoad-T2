@@ -11,7 +11,7 @@ import { useForgetPassword } from "../../hooks/useForgetPassword";
 import { TokenService } from "@/services/tokenService";
 
 export default function Otpfooter() {
-  const t = useTranslations("auth.otp");
+  const t = useTranslations("auth.signIn.otp");
 
   const [seconds, setSeconds] = useState(RESEND_COOLDOWN_SECONDS);
 

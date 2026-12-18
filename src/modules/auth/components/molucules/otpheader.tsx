@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 
 export default function Otpheader() {
 
-    const t= useTranslations("auth.otp")
+    const t= useTranslations("auth.signIn.otp")
   return (
     <div className="flex flex-col gap-6 items-center">
         <div className="ds-color-bg-icon p-5 rounded-full ">
