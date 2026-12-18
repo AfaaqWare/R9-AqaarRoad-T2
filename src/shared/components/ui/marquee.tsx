@@ -18,6 +18,7 @@ export function Marquee({
     children,
     vertical = false,
     repeat = 2,
+    dir="ltr",
     ...props
 }: MarqueeProps) {
     return (
