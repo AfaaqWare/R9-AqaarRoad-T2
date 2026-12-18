@@ -3,6 +3,7 @@ import { signIn } from "../api/signIn";
 import type { SignInRequest, SignInResponse } from "../types/signin.types";
 import { useRouter } from "next/navigation";
 import { TokenService } from "@/services/tokenService";
+import { getCallbackUrlFromLocation } from "../utils/callbackUrl";
 
 export function useSignIn() {
     const router = useRouter();
@@ -12,7 +13,7 @@ export function useSignIn() {
         options: {
             onSuccess: (response) => {
                 TokenService.setToken(response.accessToken)
-                router.push("/")
+                router.push(getCallbackUrlFromLocation())
             },
         }
     })
