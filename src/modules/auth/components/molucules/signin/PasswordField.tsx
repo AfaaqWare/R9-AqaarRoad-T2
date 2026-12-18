@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { Eye, EyeOff } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { Eye, EyeOff } from '@/assets/icons/icons';
 import FieldLabel from '../../atoms/signin/FieldLabel';
 
 type Props = { label: string; value: string; onChange: (value: string) => void };
@@ -30,6 +30,7 @@ export default function PasswordField({ label, value, onChange }: Props) {
           name="password"
           type={visible ? 'text' : 'password'}
           autoComplete="current-password"
+          placeholder={t('passwordPlaceholder')}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           className="h-full min-w-0 flex-1 bg-field text-start text-base text-field-text outline-none"
