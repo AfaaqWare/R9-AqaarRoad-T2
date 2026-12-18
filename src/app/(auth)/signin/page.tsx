@@ -2,6 +2,8 @@ import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import SignInForm from '@/modules/auth/components/organisms/signin/SignInForm';
 
+export const instant = false;
+
 export default async function SignInPage() {
   const t = await getTranslations('auth.signIn');
   return (
