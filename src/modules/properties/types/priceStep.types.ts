@@ -8,3 +8,9 @@ export interface PriceStepValues {
   includesMaintenance: boolean;
   paymentOption: PaymentOption | null;
 }
+
+// Step-4 payload
+export interface PricePayload {
+  price: string;
+  currency: string;
+}
