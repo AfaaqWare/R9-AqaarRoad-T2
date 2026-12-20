@@ -371,11 +371,9 @@
     "logout": "تسجيل الخروج",
     "logoutSuccess": "تم تسجيل خروجك بنجاح."
   },
-
   "socialLogin": {
     "signUpWith": "إنشاء حساب بإستخدام {provider}"
   },
-
   "footer": {
     "logoAlt": "شعار عقار رود",
     "brandName": "عقار رود",
@@ -493,6 +491,25 @@
       "empty-properties": {
         "title": "لا توجد نتائج"
       }
+    }
+  },
+  "property": {
+    "price": {
+      "title": "السعر",
+      "total": "السعر الإجمالي (ج.م)",
+      "currency": "ج.م",
+      "inWords": "القيمة كتابة",
+      "negotiable": "السعر قابل للتفاوض البسيط",
+      "includesMaintenance": "شامل وديعة الصيانة",
+      "paymentTitle": "خيارات السداد (اختياري)",
+      "payment": {
+        "bank": "بنكي",
+        "installment": "تقسيط",
+        "cash": "كاش"
+      },
+      "previous": "السابق",
+      "publish": "نشر الإعلان",
+      "priceRequired": "يرجى إدخال السعر"
     }
   }
 }

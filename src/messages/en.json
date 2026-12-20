@@ -492,5 +492,24 @@
         "title": "No results found"
       }
     }
+  },
+  "property": {
+    "price": {
+      "title": "Price",
+      "total": "Total price (EGP)",
+      "currency": "EGP",
+      "inWords": "Value in words",
+      "negotiable": "Price is slightly negotiable",
+      "includesMaintenance": "Includes maintenance deposit",
+      "paymentTitle": "Payment options (optional)",
+      "payment": {
+        "bank": "Bank",
+        "installment": "Installments",
+        "cash": "Cash"
+      },
+      "previous": "Previous",
+      "publish": "Publish listing",
+      "priceRequired": "Please enter the price"
+    }
   }
 }
