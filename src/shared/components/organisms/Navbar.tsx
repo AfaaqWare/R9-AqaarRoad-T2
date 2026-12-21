@@ -9,7 +9,7 @@ import NavActions from "../molucules/NavActions";
 import MobileMenu from "../molucules/MobileMenu";
 import LocaleSwitcher from "../molucules/LocaleSwitcher";
 
-export default function Navbar() {
+export default function Navbar({ isAuthenticated }: { isAuthenticated: boolean }) {
   const [isOpen, setIsOpen] = useState(false);
   const locale = useLocale();
 
@@ -27,7 +27,7 @@ export default function Navbar() {
 
         {/* Desktop Actions */}
         <div className="hidden lg:flex items-center gap-5">
-          <NavActions className="flex gap-5 items-center" />
+          <NavActions className="flex gap-5 items-center" isAuthenticated={isAuthenticated} />
           <LocaleSwitcher />
         </div>
 
@@ -45,7 +45,12 @@ export default function Navbar() {
 
       </div>
 
-      {isOpen && <MobileMenu onClose={() => setIsOpen(false)} />}
+      {isOpen && (
+        <MobileMenu
+          onClose={() => setIsOpen(false)}
+          isAuthenticated={isAuthenticated}
+        />
+      )}
     </nav>
   );
 }

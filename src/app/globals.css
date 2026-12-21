@@ -19,23 +19,22 @@
   body {
     @apply bg-background text-foreground;
   }
-}                                            
+}
 /* ================== Layout =========================== */
-  .ds-container {
-    width: 100%;
-    margin-inline: auto;
-    padding-inline: 16px;
-    max-width: 1320px;
-  }
+.ds-container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 16px;
+  max-width: 1320px;
+}
 
-  @media (min-width: 1024px) {
-    .ds-container {
-      width: 92%;
-    }
+@media (min-width: 1024px) {
+  .ds-container {
+    width: 92%;
   }
+}
 /* ========== @utility tokens (variant-capable) ========== */
 @layer utilities {
-
   /* ================= Brand ================= */
   .ds-bg-primary {
     background-color: var(--color-primary);
@@ -92,6 +91,24 @@
   .ds-bg-main {
     background-color: var(--gold-light);
   }
+  .ds-bg-gold-icon {
+    background-color: var(--color-bg-gold-icon);
+  }
+  .ds-bg-blue-dark {
+    background-color: var(--color-bg-blue-dark);
+  }
+  .ds-bg-blue-light {
+    background-color: #e0e2e7;
+  }
+  .ds-color-bg-icon {
+    background-color: var(--color-bg-icon);
+  }
+  .ds-bg-blue {
+    background-color: var(--bg-blue);
+  }
+  .ds-bg-dev {
+    background-color: var(--color-bg-dev);
+  }
 }
 /* ========== Custom utilities ========== */
 /* Defined with `@utility` (not `@layer utilities`) so Tailwind IntelliSense
@@ -111,29 +128,22 @@
   background-color: var(--color-secondary);
 }
 
-  .ds-bg-blue-dark{
-    background-color: var(--color-bg-blue-dark);
-  }
-  .ds-bg-blue-light{
-    background-color: #E0E2E7;
-  }
+/* ================= Status ================= */
+.ds-bg-success {
+  background-color: var(--color-success);
+}
 
-  /* ================= Status ================= */
-  .ds-bg-success {
-    background-color: var(--color-success);
-  }
+.ds-bg-success-soft {
+  background-color: var(--color-success-bg);
+}
 
-  .ds-bg-success-soft {
-    background-color: var(--color-success-bg);
-  }
+.ds-bg-danger-soft {
+  background-color: var(--color-danger-bg);
+}
 
-  .ds-bg-danger-soft {
-    background-color: var(--color-danger-bg);
-  }
-
-  .ds-bg-role-soft {
-    background-color: var(--color-role-bg);
-  }
+.ds-bg-role-soft {
+  background-color: var(--color-role-bg);
+}
 /* ================= Background ================= */
 @utility ds-bg {
   background-color: var(--color-bg);
@@ -163,123 +173,128 @@
   background-color: var(--color-primary-300);
 }
 
-  /* ================= Dashboard stats ================= */
-  .ds-bg-stats-teal {
-    background-color: var(--color-stats-teal);
-  }
+/* ================= Dashboard stats ================= */
+.ds-bg-stats-teal {
+  background-color: var(--color-stats-teal);
+}
 
-  .ds-bg-stats-teal-soft {
-    background-color: var(--color-stats-teal-bg);
-  }
+.ds-bg-stats-teal-soft {
+  background-color: var(--color-stats-teal-bg);
+}
 
-  .ds-bg-stats-orange {
-    background-color: var(--color-stats-orange);
-  }
+.ds-bg-stats-orange {
+  background-color: var(--color-stats-orange);
+}
 
-  .ds-bg-stats-orange-soft {
-    background-color: var(--color-stats-orange-bg);
-  }
+.ds-bg-stats-orange-soft {
+  background-color: var(--color-stats-orange-bg);
+}
 
-  .ds-bg-stats-green {
-    background-color: var(--color-stats-green);
-  }
+.ds-bg-stats-green {
+  background-color: var(--color-stats-green);
+}
 
-  .ds-bg-stats-green-soft {
-    background-color: var(--color-stats-green-bg);
-  }
+.ds-bg-stats-green-soft {
+  background-color: var(--color-stats-green-bg);
+}
 
-  .ds-bg-stats-purple {
-    background-color: var(--color-stats-purple);
-  }
+.ds-bg-stats-purple {
+  background-color: var(--color-stats-purple);
+}
 
-  .ds-bg-stats-purple-soft {
-    background-color: var(--color-stats-purple-bg);
-  }
+.ds-bg-stats-purple-soft {
+  background-color: var(--color-stats-purple-bg);
+}
 
-  .ds-bg-stats-blue {
-    background-color: var(--color-stats-blue);
-  }
+.ds-bg-stats-blue {
+  background-color: var(--color-stats-blue);
+}
 
-  .ds-bg-stats-blue-soft {
-    background-color: var(--color-stats-blue-bg);
-  }
+.ds-bg-stats-blue-soft {
+  background-color: var(--color-stats-blue-bg);
+}
 
-  .ds-bg-stats-gray {
-    background-color: var(--color-stats-gray);
-  }
+.ds-bg-stats-gray {
+  background-color: var(--color-stats-gray);
+}
 
-  .ds-bg-stats-gray-soft {
-    background-color: var(--color-stats-gray-bg);
-  }
-  .ds-bg-icon{
-    background-color: var(--blue-light-hover);
-  }
+.ds-bg-stats-gray-soft {
+  background-color: var(--color-stats-gray-bg);
+}
+.ds-bg-icon {
+  background-color: var(--blue-light-hover);
+}
 
+/* ================= Survey status ================= */
+.ds-bg-status-draft {
+  background-color: var(--color-status-draft);
+}
 
-  /* ================= Survey status ================= */
-  .ds-bg-status-draft {
-    background-color: var(--color-status-draft);
-  }
+.ds-bg-status-published {
+  background-color: var(--color-status-published);
+}
 
-  .ds-bg-status-published {
-    background-color: var(--color-status-published);
-  }
+.ds-bg-status-closed {
+  background-color: var(--color-status-closed);
+}
 
-  .ds-bg-status-closed {
-    background-color: var(--color-status-closed);
-  }
+/* ================= Text ================= */
+.ds-text-primary {
+  color: var(--color-text-primary);
+}
 
-  /* ================= Text ================= */
-  .ds-text-primary {
-    color: var(--color-text-primary);
-  }
+.ds-text-secondary {
+  color: var(--color-text-secondary);
+}
 
-  .ds-text-secondary {
-    color: var(--color-text-secondary);
-  }
+.ds-text-disabled {
+  color: var(--color-text-disabled);
+}
 
-  .ds-text-disabled {
-    color: var(--color-text-disabled);
-  }
+.ds-text-faqcard {
+  color: var(--color-text-faqcard);
+}
 
-  .ds-text-faqcard {
-    color: var(--color-text-faqcard);
-  }
+.ds-text-dash {
+  color: var(--color-text-dash);
+}
 
-  .ds-text-dash {
-    color: var(--color-text-dash);
-  }
+.ds-text-dash-secondary {
+  color: var(--color-text-dash-secondary);
+}
 
-  .ds-text-dash-secondary {
-    color: var(--color-text-dash-secondary);
-  }
+.ds-text-panel {
+  color: var(--color-text-panel);
+}
 
-  .ds-text-panel {
-    color: var(--color-text-panel);
-  }
+.ds-text-primary-brand {
+  color: var(--color-primary);
+}
 
-  .ds-text-primary-brand {
-    color: var(--color-primary);
-  }
+.ds-text-secondary-brand {
+  color: var(--color-secondary);
+}
 
-  .ds-text-secondary-brand {
-    color: var(--color-secondary);
-  }
+.ds-text-success {
+  color: var(--color-success);
+}
 
-  .ds-text-success {
-    color: var(--color-success);
-  }
+.ds-text-error {
+  color: var(--color-error);
+}
 
-  .ds-text-error {
-    color: var(--color-error);
-  }
-
-  .ds-text-role {
-    color: var(--color-role);
-  }
-  .ds-text-primary-500{
-    color:var(--color-text-primary-500)
-  }
+.ds-text-role {
+  color: var(--color-role);
+}
+.ds-text-primary-500 {
+  color: var(--color-text-primary-500);
+}
+.ds-gold-icon {
+  color: var(--color-bg-gold-icon);
+}
+.ds-color-blue-text {
+  color: var(--blue-text);
+}
 /* ================= Status ================= */
 @utility ds-bg-success {
   background-color: var(--color-success);
@@ -343,121 +358,135 @@
   background-color: var(--color-status-closed);
 }
 
-   /* ================= Text Size ================= */
+/* ================= Text Size ================= */
 
-  .ds-text-2xs {
-    font-size: var(--text-2xs);  
-  }
-  .ds-text-xs {
-    font-size: var(--text-xs);  
-  }
-  .ds-text-sm {
-    font-size: var(--text-sm);  
-  }
-  .ds-text-base {
-    font-size: var(--text-base);  
-  }
-  .ds-text-md {
-    font-size: var(--text-md);  
-  }
-  .ds-text-lg {
-    font-size: var(--text-lg);  
-  }
-  .ds-text-xl {
-    font-size: var(--text-xl);  
-  }
+.ds-text-2xs {
+  font-size: var(--text-2xs);
+}
+.ds-text-xs {
+  font-size: var(--text-xs);
+}
+.ds-text-sm {
+  font-size: var(--text-sm);
+}
+.ds-text-base {
+  font-size: var(--text-base);
+}
+.ds-text-md {
+  font-size: var(--text-md);
+}
+.ds-text-lg {
+  font-size: var(--text-lg);
+}
+.ds-text-xl {
+  font-size: var(--text-xl);
+}
 
-  /* ================= Text weight ================= */
+/* ================= Text weight ================= */
 
-  .ds-text-regular {
-    font-weight: var(--font-regular);
-  }
-  .ds-text-medium {
-    font-weight: var(--font-medium);
-  }
-  .ds-text-bold {
-    font-weight: var(--font-bold);
-  }
-  .ds-text-extrabold {
-    font-weight: var(--font-extrabold);
-  }
-  .ds-text-blue-dark{
-    color:var(--blue-dark-hover)
-  }
-  .ds-text-gold-dark{
-    color:var(--gold-dark-hover)
-  }
-  /* ================= Borders ================= */
-  .ds-border {
-    border-color: var(--border-color);
-  }
+.ds-text-regular {
+  font-weight: var(--font-regular);
+}
+.ds-text-medium {
+  font-weight: var(--font-medium);
+}
+.ds-text-bold {
+  font-weight: var(--font-bold);
+}
+.ds-text-extrabold {
+  font-weight: var(--font-extrabold);
+}
+.ds-text-blue-dark {
+  color: var(--blue-dark-hover);
+}
+.ds-text-gold-dark {
+  color: var(--gold-dark-hover);
+}
+.ds-text-primary-light {
+  color: var(--blue-primary);
+}
+/* ================= Borders ================= */
+.ds-border {
+  border-color: var(--border-color);
+}
 
-  .ds-border-alt {
-    border-color: var(--border-color-alt);
-  }
+.ds-border-alt {
+  border-color: var(--border-color-alt);
+}
 
-  .ds-border-card {
-    border-color: var(--border-color-card);
-  }
+.ds-border-card {
+  border-color: var(--border-color-card);
+}
 
-  .ds-border-muted {
-    border-color: var(--border-color-muted);
-  }
+.ds-border-muted {
+  border-color: var(--border-color-muted);
+}
 
-  .ds-border-focus {
-    border-color: var(--border-color-focus);
-  }
+.ds-border-focus {
+  border-color: var(--border-color-focus);
+}
 
-  .ds-border-primary {
-    border-color: var(--color-primary);
-  }
+.ds-border-primary {
+  border-color: var(--color-primary);
+}
 
-  .ds-border-secondary {
-    border-color: var(--color-secondary);
-  }
+.ds-border-secondary {
+  border-color: var(--color-secondary);
+}
 
-  .ds-border-error {
-    border-color: var(--color-error);
-  }
-  
+.ds-border-error {
+  border-color: var(--color-error);
+}
+.ds-border-gold {
+  border-color: var(--color-bg-dev);
+}
+/* ================= Borders width ================= */
+.ds-border-width-sm {
+  border-width: var(--border-width-sm);
+}
+.ds-border-width-md {
+  border-width: var(--border-width-md);
+}
 
-  /* ================= Borders ================= */
+/* ================= Borders ================= */
 
-  .ds-radius-sm {
-    border-radius: var(--radius-sm);
-  }
-  .ds-radius-md {
-    border-radius: var(--radius-md);
-  }
-  .ds-radius-lg {
-    border-radius: var(--radius-lg);
-  }
-  .ds-radius-xl {
-    border-radius: var(--radius-xl);
-  }
-  
+.ds-radius-sm {
+  border-radius: var(--radius-sm);
+}
+.ds-radius-md {
+  border-radius: var(--radius-md);
+}
+.ds-radius-lg {
+  border-radius: var(--radius-lg);
+}
+.ds-radius-xl {
+  border-radius: var(--radius-xl);
+}
 
+/* ================= Shadows ================= */
+.ds-shadow-sm {
+  box-shadow: var(--shadow-sm);
+}
 
-  /* ================= Shadows ================= */
-  .ds-shadow-sm {
-    box-shadow: var(--shadow-sm);
-  }
+.ds-shadow-md {
+  box-shadow: var(--shadow-md);
+}
 
-  .ds-shadow-md {
-    box-shadow: var(--shadow-md);
-  }
+.ds-shadow-lg {
+  box-shadow: var(--shadow-lg);
+}
 
-  .ds-shadow-lg {
-    box-shadow: var(--shadow-lg);
-  }
+.ds-shadow-card {
+  box-shadow: var(--shadow-card);
+}
 
-  .ds-shadow-card {
-    box-shadow: var(--shadow-card);
-  }
+.ds-shadow-faq-card {
+  box-shadow: var(--shadow-faq-card);
+}
+.ds-shadow-card-otp {
+  box-shadow: var(--shadow-card-otp);
+}
 
-  .ds-shadow-faq-card {
-    box-shadow: var(--shadow-faq-card);
-  }
 /* ================= Text ================= */
 @utility ds-text-primary {
   color: var(--color-text-primary);
@@ -496,23 +525,23 @@
   color: var(--color-role);
 }
 
-  /* ================= Focus & motion ================= */
-  .ds-focus-ring {
-    outline: var(--focus-ring-width) solid var(--focus-ring-color);
-    outline-offset: 2px;
-  }
+/* ================= Focus & motion ================= */
+.ds-focus-ring {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: 2px;
+}
 
-  .ds-transition {
-    transition-property: color, background-color, border-color, box-shadow, opacity, transform;
-    transition-duration: var(--motion-normal);
-    transition-timing-function: var(--ease-out);
-  }
+.ds-transition {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: var(--motion-normal);
+  transition-timing-function: var(--ease-out);
+}
 
-  .ds-transition-fast {
-    transition-property: color, background-color, border-color, box-shadow, opacity, transform;
-    transition-duration: var(--motion-fast);
-    transition-timing-function: var(--ease-out);
-  }
+.ds-transition-fast {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: var(--motion-fast);
+  transition-timing-function: var(--ease-out);
+}
 /* ================= Borders ================= */
 @utility ds-border {
   border-color: var(--border-color);
@@ -572,7 +601,6 @@
   transition-timing-function: var(--ease-out);
 }
 
-
 /* Container */
 @utility container {
   margin-inline: auto;
@@ -593,6 +621,12 @@
 }
 
 
+@utility flexSection {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
 @keyframes marquee {
   from {
     transform: translateX(0);
@@ -603,33 +637,33 @@
   }
 }
 
- /* ================= font-weight ================= */
-  .ds-font-regular{
-    font-weight: var(--font-regular);
-  }
-  .ds-font-medium{
-    font-weight: var(--font-medium);
-  }
-  .ds-font-bold{
-    font-weight: var(--font-bold);
-  }
-  .ds-font-extrabold{
-    font-weight: var(--font-extrabold);
-  }
+/* ================= font-weight ================= */
+.ds-font-regular {
+  font-weight: var(--font-regular);
+}
+.ds-font-medium {
+  font-weight: var(--font-medium);
+}
+.ds-font-bold {
+  font-weight: var(--font-bold);
+}
+.ds-font-extrabold {
+  font-weight: var(--font-extrabold);
+}
 
-  /* ================= RADIUS ================= */
-  .ds-rounded-sm {
-    border-radius: var(--radius-sm);
-  }
-  .ds-rounded-md {
-    border-radius: var(--radius-md);
-  }
-  .ds-rounded-lg {
-    border-radius: var(--radius-lg);
-  }
-  .ds-rounded-xl {
-    border-radius: var(--radius-xl);
-  }
+/* ================= RADIUS ================= */
+.ds-rounded-sm {
+  border-radius: var(--radius-sm);
+}
+.ds-rounded-md {
+  border-radius: var(--radius-md);
+}
+.ds-rounded-lg {
+  border-radius: var(--radius-lg);
+}
+.ds-rounded-xl {
+  border-radius: var(--radius-xl);
+}
 
 .animate-marquee {
   animation: marquee var(--duration, 30s) linear infinite;
