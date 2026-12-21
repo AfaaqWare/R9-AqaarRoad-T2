@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { useTranslations } from "next-intl";
 import ListingTypeSelector from "../molecules/ListingTypeSelector";
@@ -21,14 +21,12 @@ export default function PropertyTypeStep() {
     return savedValues ?? DEFAULT_PROPERTY_TYPE_VALUES;
   });
 
-  useEffect(() => {
-    storage.set(STORAGE_KEY, values);
-  }, [values]);
-
   const canContinue = values.listingType !== null && values.propertyType !== null;
 
   const handleNext = () => {
     if (!canContinue) return;
+
+    storage.set(STORAGE_KEY, values);
 
     console.log("Selected property type step values:", values);
   };
