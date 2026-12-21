@@ -5,7 +5,7 @@ import type {
   RegisterRequest,
   RegisterResponse,
 } from "../types/register.types";
-import registerApi from "../registerApi/registerApi";
+import registerApi from "../api/registerApi";
 
 export default function useRegister() {
   return useApiMutation<

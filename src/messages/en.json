@@ -22,7 +22,70 @@
     }
   },
 
+  "navbar": {
+    "logoAlt": "Aqar Road",
+    "home": "Home",
+    "properties": "Properties",
+    "projects": "Projects",
+    "contact": "Contact Us",
+    "about": "About Us",
+    "appointments": "Book an Appointment",
+    "login": "Log In",
+    "addProperty": "Add Property"
+  },
+  "footer": {
+    "logoAlt": "Aqaar Road logo",
+    "brandName": "Aqaar Road",
+    "description": "The most trusted real estate platform in Egypt and the Middle East, offering integrated residential and investment solutions with a modern technical touch.",
+    "quickLinks": "Quick Links",
+    "about": "About Us",
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Conditions",
+    "contact": "Contact Us",
+    "projects": "Projects",
+    "newCapital": "New Administrative Capital Projects",
+    "newAlamein": "New Alamein Projects",
+    "villasForSale": "Villas for Sale",
+    "apartmentsForSale": "Apartments for Sale",
+    "newsletter": "Newsletter",
+    "newsletterText": "Subscribe to get the latest projects and exclusive real estate offers.",
+    "emailPlaceholder": "Your email",
+    "subscribe": "Subscribe",
+    "copyright": "© 2026 All rights reserved Aqar Road."
+  },
   "auth": {
+    "signIn": {
+      "title": "Welcome back",
+      "subtitle": "Sign in to access your account and continue your journey to your ideal home",
+      "email": "Email address",
+      "emailPlaceholder": "Enter your email address",
+      "phone": "Phone number",
+      "password": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "forgotPassword": "Forgot your password?",
+      "submit": "Sign in",
+      "noAccount": "Don't have an account?",
+      "createAccount": "Create a new account",
+      "missingFields": "Please enter your email address and password",
+      "submitting": "Signing in...",
+      "invalidCredentials": "Incorrect email or password",
+      "serverError": "Something went wrong, please try again later",
+      "invalidEmail": "Please enter a valid email address",
+      "otp": {
+        "step": "Step 2 of 3",
+        "title": "Enter Verification Code",
+        "description": "We've sent a 5-digit verification code to your registered contact information.",
+        "resendQuestion": "Didn't receive the code?",
+        "resendCountdown": "Resend in",
+        "resend": "Resend Code",
+        "confirm": "Continue",
+        "changeContact": "Change Email or Phone Number",
+        "required": "OTP is required",
+        "message": "OTP must contain 5 digits"
+      }
+    },
     "register": {
       "title": "Start Your Journey With Us",
       "description": "Create your account now and explore a wide variety of properties easily and securely",
@@ -34,14 +97,15 @@
       "lastName": "Last Name",
       "lastNamePlaceholder": "Enter your last name",
       "lastNameRequired": "Last name is required",
-
+      "nameMinLength": "Name must be at least 2 characters",
+      "nameMaxLength": "Name must not exceed 30 characters",
       "role": "Account Type",
       "rolePlaceholder": "Select account type",
       "buyer": "Buyer",
       "seller": "Seller",
       "roleRequired": "Please select an account type",
 
-      "username": "Username",
+      "username": "Create a new account",
       "usernamePlaceholder": "Username",
       "usernameRequired": "Username is required",
       "usernameMinLength": "Username must be at least 3 characters",
@@ -97,39 +161,16 @@
       "hidePassword": "Hide Password",
       "showConfirmPassword": "Show Password Confirmation",
       "hideConfirmPassword": "Hide Password Confirmation"
+    },
+    "layout": {
+      "signInTitle": "Welcome back",
+      "signInSubtitle": "Sign in to access your account and continue your journey to your ideal home",
+      "registerTitle": "Start your journey with us",
+      "registerSubtitle": "Create your account now and explore a wide variety of properties easily and safely",
+      "signInTab": "Sign in",
+      "registerTab": "Create account",
+      "close": "Close and return to home"
     }
-  },
-
-  "navbar": {
-    "logoAlt": "Aqar Road",
-    "home": "Home",
-    "properties": "Properties",
-    "projects": "Projects",
-    "contact": "Contact Us",
-    "about": "About Us",
-    "appointments": "Book an Appointment",
-    "login": "Log In",
-    "addProperty": "Add Property"
-  },
-  "footer": {
-    "logoAlt": "Aqaar Road logo",
-    "brandName": "Aqaar Road",
-    "description": "The most trusted real estate platform in Egypt and the Middle East, offering integrated residential and investment solutions with a modern technical touch.",
-    "quickLinks": "Quick Links",
-    "about": "About Us",
-    "privacy": "Privacy Policy",
-    "terms": "Terms & Conditions",
-    "contact": "Contact Us",
-    "projects": "Projects",
-    "newCapital": "New Administrative Capital Projects",
-    "newAlamein": "New Alamein Projects",
-    "villasForSale": "Villas for Sale",
-    "apartmentsForSale": "Apartments for Sale",
-    "newsletter": "Newsletter",
-    "newsletterText": "Subscribe to get the latest projects and exclusive real estate offers.",
-    "emailPlaceholder": "Your email",
-    "subscribe": "Subscribe",
-    "copyright": "© 2026 All rights reserved Aqar Road."
   },
   "guest": {
     "terms": {
