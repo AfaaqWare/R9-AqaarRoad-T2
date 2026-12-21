@@ -1,19 +1,29 @@
 "use client";
-
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
-
+import { useTranslations } from "next-intl";
 import ListingTypeSelector from "../molecules/ListingTypeSelector";
 import PropertyTypeSelector from "../molecules/PropertyTypeSelector";
 
 import { DEFAULT_PROPERTY_TYPE_VALUES } from "../../utils/property-type-step";
+import storage from "../../utils/storage";
 
 import type { PropertyTypeStepValues } from "../../types/property-type-step.types";
-import { useTranslations } from "next-intl";
+
+const STORAGE_KEY = "property-creation-step-1";
 
 export default function PropertyTypeStep() {
   const t = useTranslations("property.typeStep");
-  const [values, setValues] = useState<PropertyTypeStepValues>(DEFAULT_PROPERTY_TYPE_VALUES);
+
+  const [values, setValues] = useState<PropertyTypeStepValues>(() => {
+    const savedValues = storage.get<PropertyTypeStepValues>(STORAGE_KEY);
+
+    return savedValues ?? DEFAULT_PROPERTY_TYPE_VALUES;
+  });
+
+  useEffect(() => {
+    storage.set(STORAGE_KEY, values);
+  }, [values]);
 
   const canContinue = values.listingType !== null && values.propertyType !== null;
 
@@ -25,7 +35,6 @@ export default function PropertyTypeStep() {
 
   return (
     <div className="flex w-full flex-col gap-8">
-      {/* Listing Type */}
       <ListingTypeSelector
         value={values.listingType}
         onChange={listingType =>
@@ -36,7 +45,6 @@ export default function PropertyTypeStep() {
         }
       />
 
-      {/* Property Type */}
       <PropertyTypeSelector
         value={values.propertyType}
         onChange={propertyType =>
@@ -47,7 +55,6 @@ export default function PropertyTypeStep() {
         }
       />
 
-      {/* Next Button */}
       <div className="flex justify-start pt-2">
         <button
           type="button"
