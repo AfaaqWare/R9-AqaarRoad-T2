@@ -494,6 +494,22 @@
     }
   },
   "property": {
+    "typeStep": {
+      "listingType": "Listing Type?",
+      "listingTypeDescription": "Do you want to sell or rent?",
+      "newProjects": "New Projects",
+      "rent": "Rent",
+      "sale": "Sale",
+      "propertyType": "Property Type",
+      "propertyTypeDescription": "Choose the type of property you want to add",
+      "apartment": "Apartment",
+      "villa": "Villa",
+      "office": "Office",
+      "commercialShop": "Commercial Shop",
+      "land": "Land",
+      "compound": "Compound",
+      "next": "Next"
+    },
     "price": {
       "title": "Price",
       "total": "Total price (EGP)",
