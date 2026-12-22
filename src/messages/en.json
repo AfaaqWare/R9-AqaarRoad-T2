@@ -280,6 +280,13 @@
             "description": "A comprehensive legal review of official documents and records to ensure the validity and successful completion of the purchase process."
           }
         }
+      },
+      "list-Properties": {
+        "title": "Featured properties for this week",
+        "price": "EGP / Year ",
+        "bathroom": "Bath",
+        "bedroom": "Room",
+        "measure": "m2"
       }
     },
     "about": {
