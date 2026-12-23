@@ -18,6 +18,19 @@ export const TokenService = {
   removeToken() {
     Cookies.remove(ENV.ACCESS_TOKEN_KEY);
   },
+  setRefreshToken(token: string, expiresDays = 30) {
+    Cookies.set(ENV.REFRESH_TOKEN_KEY, token, {
+      expires: expiresDays,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "strict",
+    });
+  },
+  getRefreshToken() {
+    return Cookies.get(ENV.REFRESH_TOKEN_KEY);
+  },
+  removeRefreshToken() {
+    Cookies.remove(ENV.REFRESH_TOKEN_KEY);
+  },
   hasToken() {
     return Boolean(Cookies.get(ENV.ACCESS_TOKEN_KEY));
   },
