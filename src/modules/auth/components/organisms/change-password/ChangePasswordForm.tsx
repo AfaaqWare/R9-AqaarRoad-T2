@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
+import { toast } from "sonner";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { Eye, EyeOff } from "@/assets/icons/icons";
@@ -19,8 +20,6 @@ export default function ChangePasswordForm() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
 
   function getPasswordStrength(password: string) {
     if (!password) return 0;
@@ -84,48 +83,37 @@ export default function ChangePasswordForm() {
   const currentStrength = strengthLevels[strength - 1];
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setError("");
-    setSuccess("");
+  event.preventDefault();
 
-    if (!newPassword || !confirmPassword) {
-      setError(t("required"));
-      return;
-    }
-
-    if (newPassword.length < 8) {
-      setError(t("minLengthError"));
-      return;
-    }
-
-    if (newPassword !== confirmPassword) {
-      setError(t("passwordMismatch"));
-      return;
-    }
-
-    changePassword.mutate(
-      { newPassword },
-      {
-        onSuccess: response => {
-          setSuccess(response.message || t("success"));
-          setNewPassword("");
-          setConfirmPassword("");
-        },
-        onError: () => {
-          setError(t("serverError"));
-        },
-      }
-    );
+  if (!newPassword || !confirmPassword) {
+    toast.error(t("required"));
+    return;
   }
-  useEffect(() => {
-    if (!error) return;
 
-    const timeout = setTimeout(() => {
-      setError("");
-    }, 3000);
+  if (newPassword.length < 8) {
+    toast.error(t("minLengthError"));
+    return;
+  }
 
-    return () => clearTimeout(timeout);
-  }, [error]);
+  if (newPassword !== confirmPassword) {
+    toast.error(t("passwordMismatch"));
+    return;
+  }
+
+  changePassword.mutate(
+    { newPassword },
+    {
+      onSuccess: (response) => {
+        toast.success(response.message || t("success"));
+        setNewPassword("");
+        setConfirmPassword("");
+      },
+      onError: () => {
+        toast.error(t("serverError"));
+      },
+    }
+  );
+}
 
   function renderPasswordField(
     id: string,
@@ -231,18 +219,6 @@ export default function ChangePasswordForm() {
         setConfirmPassword,
         showConfirmPassword,
         () => setShowConfirmPassword(value => !value)
-      )}
-
-      {error && (
-        <p role="alert" className="ds-text-error text-center text-sm font-medium">
-          {error}
-        </p>
-      )}
-
-      {success && (
-        <p role="status" className="ds-text-success text-center text-sm font-medium">
-          {success}
-        </p>
       )}
 
       <AuthButton
