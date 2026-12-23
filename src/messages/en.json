@@ -491,6 +491,67 @@
       "empty-properties": {
         "title": "No results found"
       }
+    },
+    "add-property": {
+      "propertyDetails": {
+        "title": "Property Details",
+        "adTitle": "Listing Title",
+        "adTitlePlaceholder": "Example: Luxury 3-bedroom apartment in New Cairo",
+        "country": "Country",
+        "countryPlaceholder": "Egypt",
+        "city": "City",
+        "cityPlaceholder": "example: Cairo",
+        "state": "Governorate",
+        "statePlaceholder": "Select a governorate",
+        "address": "Address",
+        "addressPlaceholder": "Example: 123 Main Street",
+        "postalCode": "Postal Code",
+        "postalCodePlaceholder": "Example: 12345",
+        "size": "Area (m²)",
+        "bedrooms": "Bedrooms",
+        "bathrooms": "Bathrooms",
+        "description": "Property Description",
+        "descriptionPlaceholder": "Write a detailed description of the property to help buyers make their decision...",
+        "previous": "Previous",
+        "next": "Next",
+        "governorates": {
+          "cairo": "Cairo",
+          "giza": "Giza",
+          "alexandria": "Alexandria",
+          "qalyubia": "Qalyubia",
+          "beheira": "Beheira",
+          "kafrElSheikh": "Kafr El Sheikh",
+          "gharbia": "Gharbia",
+          "monufia": "Monufia",
+          "dakahlia": "Dakahlia",
+          "sharqia": "Sharqia",
+          "damietta": "Damietta",
+          "portSaid": "Port Said",
+          "ismailia": "Ismailia",
+          "suez": "Suez",
+          "northSinai": "North Sinai",
+          "southSinai": "South Sinai",
+          "fayoum": "Fayoum",
+          "beniSuef": "Beni Suef",
+          "minya": "Minya",
+          "assiut": "Assiut",
+          "sohag": "Sohag",
+          "qena": "Qena",
+          "luxor": "Luxor",
+          "aswan": "Aswan",
+          "redSea": "Red Sea",
+          "newValley": "New Valley",
+          "matrouh": "Matrouh"
+        },
+        "validation": {
+          "titleRequired": "Title is required",
+          "descriptionRequired": "Description is required",
+          "cityRequired": "City is required",
+          "addressRequired": "Address is required",
+          "stateRequired": "Governorate is required",
+          "areaSizeRequired": "Area size is required"
+        }
+      }
     }
   }
 }

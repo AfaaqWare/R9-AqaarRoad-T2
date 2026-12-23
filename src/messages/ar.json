@@ -493,6 +493,67 @@
       "empty-properties": {
         "title": "لا توجد نتائج"
       }
+    },
+    "add-property": {
+      "propertyDetails": {
+        "title": "تفاصيل العقار",
+        "adTitle": "عنوان الإعلان",
+        "adTitlePlaceholder": "مثال: شقة 3 غرف فاخرة في التجمع الخامس",
+        "country": "الدولة",
+        "countryPlaceholder": "مصر",
+        "city": "المدينة",
+        "cityPlaceholder": "مثال: القاهرة",
+        "state": "المحافظه",
+        "statePlaceholder": "اختر المحافظه",
+        "address": "العنوان",
+        "addressPlaceholder": "مثال: 123 شارع الرئيسي",
+        "postalCode": "الرمز البريدي",
+        "postalCodePlaceholder": "مثال: 12345",
+        "size": "المساحة (م²)",
+        "bedrooms": "غرف النوم",
+        "bathrooms": "الحمامات",
+        "description": "وصف العقار",
+        "descriptionPlaceholder": "اكتب وصفاً تفصيلياً للعقار يساعد المشترين على اتخاذ قرارهم...",
+        "previous": "السابق",
+        "next": "التالي",
+        "governorates": {
+          "cairo": "القاهرة",
+          "giza": "الجيزة",
+          "alexandria": "الإسكندرية",
+          "qalyubia": "القليوبية",
+          "beheira": "البحيرة",
+          "kafrElSheikh": "كفر الشيخ",
+          "gharbia": "الغربية",
+          "monufia": "المنوفية",
+          "dakahlia": "الدقهلية",
+          "sharqia": "الشرقية",
+          "damietta": "دمياط",
+          "portSaid": "بورسعيد",
+          "ismailia": "الإسماعيلية",
+          "suez": "السويس",
+          "northSinai": "شمال سيناء",
+          "southSinai": "جنوب سيناء",
+          "fayoum": "الفيوم",
+          "beniSuef": "بني سويف",
+          "minya": "المنيا",
+          "assiut": "أسيوط",
+          "sohag": "سوهاج",
+          "qena": "قنا",
+          "luxor": "الأقصر",
+          "aswan": "أسوان",
+          "redSea": "البحر الأحمر",
+          "newValley": "الوادي الجديد",
+          "matrouh": "مطروح"
+        },
+        "validation": {
+          "titleRequired": "العنوان مطلوب",
+          "descriptionRequired": "الوصف مطلوب",
+          "cityRequired": "المدينة مطلوبة",
+          "addressRequired": "العنوان مطلوب",
+          "stateRequired": "المحافظة مطلوبة",
+          "areaSizeRequired": "المساحة مطلوبة"
+        }
+      }
     }
   }
 }
