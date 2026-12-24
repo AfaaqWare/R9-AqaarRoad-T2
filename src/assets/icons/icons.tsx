@@ -11,7 +11,6 @@ import {
   Pentagon,
   Plus,
   UserRound,
-  MapPin, 
 } from "lucide-react";
 export {
   BadgeCheck,
@@ -24,7 +23,6 @@ export {
   Pentagon,
   Plus,
   UserRound,
-  MapPin,
 };
 
 const iconClass = "size-10 shrink-0 self-center text-gold-dark";

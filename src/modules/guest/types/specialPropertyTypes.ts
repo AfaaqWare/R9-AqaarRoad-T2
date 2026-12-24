@@ -44,3 +44,13 @@ export interface CarouselPropertyProps {
 export interface SpecialPropertyCardProps {
   property: PropertiesResponse;
 }
+
+export interface HeartButtonProps {
+  propertyId: number | string;
+  isFavorited: boolean | null; 
+}
+
+export interface HeartResponse {
+    propertyId:     string;
+    favoritedAtUtc: Date;
+}

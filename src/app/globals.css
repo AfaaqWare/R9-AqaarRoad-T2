@@ -301,7 +301,7 @@
   color: var(--blue-text);
 }
 .ds-color-property-card {
-  color: var(--color-text-card);
+  color: var(--blue-dark-hover);
 }
 .ds-color-header-section {
   color: var(--color-text-header);
