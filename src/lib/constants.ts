@@ -30,10 +30,10 @@ export const CITY_LABELS: Record<string, string> = {
 export const CURRENCY_LABELS: Record<string, string> = { EGP: "ج.م", SAR: "ر.س" };
 
 export const SORT_OPTIONS = [
-  { value: "newest", label: "الأحدث" },
-  { value: "price-asc", label: "السعر: من الأقل" },
-  { value: "price-desc", label: "السعر: من الأعلى" },
-  { value: "area-desc", label: "المساحة: الأكبر" },
+  { value: "newest" },
+  { value: "price-asc" },
+  { value: "price-desc" },
+  { value: "area-desc" },
 ];
 
 export const PAGE_SIZE = 6;

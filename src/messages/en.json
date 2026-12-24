@@ -514,13 +514,15 @@
       "noLimit": "No limit",
       "searching": "Searching...",
       "search": "Search",
-      "clear": "Clear"
+      "clear": "Clear",
+      "priceCurrencyRequired": "Choose a currency before setting a price range."
     },
     "results": {
       "rent": "for rent",
       "sale": "for sale",
       "available": "Available",
-      "count": "properties"
+      "count": "{count, plural, one {# property} other {# properties}}",
+      "error": "Property listings are temporarily unavailable."
     },
     "empty": "No properties match your search. Try changing the filters.",
     "sort": "Sort by",
@@ -531,14 +533,17 @@
     "previous": "Previous page",
     "next": "Next page",
     "pages": "Pagination",
-    "bathrooms": "bathrooms",
-    "bedroomsUnit": "bedrooms",
+    "bathrooms": "{count, plural, =0 {# bathrooms} one {# bathroom} other {# bathrooms}}",
+    "bedroomsUnit": "{count, plural, =0 {# bedrooms} one {# bedroom} other {# bedrooms}}",
     "monthly": "monthly",
     "yearly": "yearly",
     "daily": "daily",
     "weekly": "weekly",
     "forRent": "For rent",
-    "forSale": "For sale"
+    "forSale": "For sale",
+    "metadataTitle": "Properties for sale and rent",
+    "metadataDescription": "Browse property listings for sale and rent on Aqar Road.",
+    "areaUnit": "m²"
   },
   "property": {
     "price": {

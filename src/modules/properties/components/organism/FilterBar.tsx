@@ -1,9 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useTransition } from "react";
-import Button from "../atoms/Button";
-import Input from "../atoms/Input";
+import { useState, useTransition } from "react";
+import { Button } from "@/shared/components/ui/button";
+import { Input } from "@/shared/components/ui/input";
 import Select from "../atoms/Select";
 import FormField from "../molecules/FormField";
 import { Filters, parseFilters, toHref } from "@/lib/filters";
@@ -15,6 +15,7 @@ const BEDROOMS = [1, 2, 3, 4, 5].map((n) => ({ value: n, label: `${n}+` }));
 export default function FilterBar({ filters, cities }: { filters: Filters; cities: string[] }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
+  const [validationError, setValidationError] = useState(false);
   const t = useTranslations("propertiesPage");
   const locale = useLocale() === "en" ? "en" : "ar";
 
@@ -24,6 +25,9 @@ export default function FilterBar({ filters, cities }: { filters: Filters; citie
     e.preventDefault();
     const values: Record<string, string> = {};
     new FormData(e.currentTarget).forEach((value, key) => (values[key] = String(value)));
+    // Price ranges must be tied to a currency.
+    if ((values.minPrice || values.maxPrice) && !values.currency) { setValidationError(true); return; }
+    setValidationError(false);
     // A new search always starts from page 1.
     navigate(toHref(parseFilters({ ...values, sort: filters.sort })));
   }
@@ -53,6 +57,8 @@ export default function FilterBar({ filters, cities }: { filters: Filters; citie
         <Select name="currency" defaultValue={filters.currency} placeholder={t("filter.allCurrencies")} options={[{ value: "EGP", label: t("filter.egp") }, { value: "SAR", label: t("filter.sar") }]} />
       </FormField>
 
+      {validationError && <p role="alert" className="text-sm text-destructive sm:col-span-2 lg:col-span-4">{t("filter.priceCurrencyRequired")}</p>}
+
       <FormField label={t("filter.minPrice")}>
         <Input name="minPrice" type="number" min={0} defaultValue={filters.minPrice} placeholder="0" />
       </FormField>
@@ -62,7 +68,7 @@ export default function FilterBar({ filters, cities }: { filters: Filters; citie
       </FormField>
 
       <div className="flex items-end gap-2">
-        <Button disabled={pending}>{pending ? t("filter.searching") : t("filter.search")}</Button>
+        <Button type="submit" size="lg" disabled={pending}>{pending ? t("filter.searching") : t("filter.search")}</Button>
         <Button type="button" variant="outline" onClick={() => navigate(toHref(parseFilters({})))}>
           {t("filter.clear")}
         </Button>

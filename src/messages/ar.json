@@ -514,9 +514,16 @@
       "noLimit": "بدون حد",
       "searching": "جاري البحث...",
       "search": "بحث",
-      "clear": "مسح"
+      "clear": "مسح",
+      "priceCurrencyRequired": "اختر العملة قبل تحديد نطاق السعر."
     },
-    "results": { "rent": "للإيجار", "sale": "للبيع", "available": "متاح", "count": "عقار" },
+    "results": {
+      "rent": "للإيجار",
+      "sale": "للبيع",
+      "available": "متاح",
+      "count": "{count, plural, zero {لا توجد عقارات} one {عقار واحد} two {عقاران} few {# عقارات} many {# عقاراً} other {# عقار}}",
+      "error": "تعذّر تحميل العقارات حالياً."
+    },
     "empty": "لا توجد عقارات مطابقة لبحثك. جرّب تغيير الفلاتر.",
     "sort": "ترتيب حسب",
     "sortNewest": "الأحدث",
@@ -526,14 +533,17 @@
     "previous": "الصفحة السابقة",
     "next": "الصفحة التالية",
     "pages": "الصفحات",
-    "bathrooms": "حمام",
-    "bedroomsUnit": "غرف",
+    "bathrooms": "{count, plural, zero {لا توجد حمّامات} one {حمّام واحد} two {حمّامان} few {# حمّامات} many {# حمّاماً} other {# حمّام}}",
+    "bedroomsUnit": "{count, plural, zero {لا توجد غرف} one {غرفة واحدة} two {غرفتان} few {# غرف} many {# غرفة} other {# غرفة}}",
     "monthly": "شهري",
     "yearly": "سنوي",
     "daily": "يومي",
     "weekly": "أسبوعي",
     "forRent": "للإيجار",
-    "forSale": "للبيع"
+    "forSale": "للبيع",
+    "metadataTitle": "عقارات للبيع والإيجار",
+    "metadataDescription": "تصفّح العقارات المعروضة للبيع والإيجار على عقار رود.",
+    "areaUnit": "م²"
   },
   "property": {
     "price": {

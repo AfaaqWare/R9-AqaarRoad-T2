@@ -4,8 +4,6 @@ export interface Property {
   id: string;
   sellerId: string;
   title: string;
-  /** Optional English title supplied by the API for English listings. */
-  titleEn?: string;
   purpose: Purpose;
   status: string;
   propertyType: string;

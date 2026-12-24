@@ -26,10 +26,10 @@ export function parseFilters(sp: SearchParams): Filters {
   return {
     city: one(sp.city),
     purpose: one(sp.purpose),
-    type: one(sp.type),
+    type: PROPERTY_TYPES.some((item) => item.id === one(sp.type)) ? one(sp.type) : "",
     bedrooms: positive(one(sp.bedrooms)),
     // A price range only makes sense in one currency.
-    currency: one(sp.currency) || (minPrice || maxPrice ? "EGP" : ""),
+    currency: one(sp.currency),
     minPrice,
     maxPrice,
     sort: SORT_OPTIONS.some((o) => o.value === sort) ? sort : "newest",
@@ -64,8 +64,8 @@ export function applyFilters(items: Property[], f: Filters) {
       (!f.type || p.propertyType === typeName) &&
       (!f.bedrooms || p.bedroomsCount >= Number(f.bedrooms)) &&
       (!f.currency || p.currency === f.currency) &&
-      (!f.minPrice || p.price >= Number(f.minPrice)) &&
-      (!f.maxPrice || p.price <= Number(f.maxPrice))
+      (!f.minPrice || !f.currency || p.price >= Number(f.minPrice)) &&
+      (!f.maxPrice || !f.currency || p.price <= Number(f.maxPrice))
   );
 
   filtered.sort((a, b) => {

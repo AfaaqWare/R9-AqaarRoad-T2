@@ -10,7 +10,7 @@ interface Props {
 }
 
 export default function PageButton({ href, active, label, children }: Props) {
-  if (!href) return <span aria-disabled className={`${box} opacity-40`}>{children}</span>;
+  if (!href) return <span aria-disabled aria-label={label ?? (typeof children === "string" ? children : undefined)} className={`${box} opacity-40`}>{children}</span>;
 
   return (
     <Link href={href} aria-label={label} aria-current={active ? "page" : undefined}
