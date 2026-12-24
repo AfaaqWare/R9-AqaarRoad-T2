@@ -493,6 +493,48 @@
       }
     }
   },
+  "propertiesPage": {
+    "filter": {
+      "location": "المدينة / المنطقة",
+      "allAreas": "كل المناطق",
+      "purpose": "الغرض",
+      "anyPurpose": "بيع وإيجار",
+      "sale": "للبيع",
+      "rent": "للإيجار",
+      "type": "نوع العقار",
+      "allTypes": "كل الأنواع",
+      "bedrooms": "غرف النوم",
+      "anyBedrooms": "أي عدد",
+      "currency": "العملة",
+      "allCurrencies": "كل العملات",
+      "egp": "جنيه مصري",
+      "sar": "ريال سعودي",
+      "minPrice": "أقل سعر",
+      "maxPrice": "أعلى سعر",
+      "noLimit": "بدون حد",
+      "searching": "جاري البحث...",
+      "search": "بحث",
+      "clear": "مسح"
+    },
+    "results": { "rent": "للإيجار", "sale": "للبيع", "available": "متاح", "count": "عقار" },
+    "empty": "لا توجد عقارات مطابقة لبحثك. جرّب تغيير الفلاتر.",
+    "sort": "ترتيب حسب",
+    "sortNewest": "الأحدث",
+    "sortPriceAsc": "السعر: من الأقل",
+    "sortPriceDesc": "السعر: من الأعلى",
+    "sortAreaDesc": "المساحة: الأكبر",
+    "previous": "الصفحة السابقة",
+    "next": "الصفحة التالية",
+    "pages": "الصفحات",
+    "bathrooms": "حمام",
+    "bedroomsUnit": "غرف",
+    "monthly": "شهري",
+    "yearly": "سنوي",
+    "daily": "يومي",
+    "weekly": "أسبوعي",
+    "forRent": "للإيجار",
+    "forSale": "للبيع"
+  },
   "property": {
     "price": {
       "title": "السعر",

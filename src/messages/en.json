@@ -493,6 +493,53 @@
       }
     }
   },
+  "propertiesPage": {
+    "filter": {
+      "location": "City / Area",
+      "allAreas": "All areas",
+      "purpose": "Purpose",
+      "anyPurpose": "Buy or rent",
+      "sale": "For sale",
+      "rent": "For rent",
+      "type": "Property type",
+      "allTypes": "All types",
+      "bedrooms": "Bedrooms",
+      "anyBedrooms": "Any number",
+      "currency": "Currency",
+      "allCurrencies": "All currencies",
+      "egp": "Egyptian pound",
+      "sar": "Saudi riyal",
+      "minPrice": "Minimum price",
+      "maxPrice": "Maximum price",
+      "noLimit": "No limit",
+      "searching": "Searching...",
+      "search": "Search",
+      "clear": "Clear"
+    },
+    "results": {
+      "rent": "for rent",
+      "sale": "for sale",
+      "available": "Available",
+      "count": "properties"
+    },
+    "empty": "No properties match your search. Try changing the filters.",
+    "sort": "Sort by",
+    "sortNewest": "Newest",
+    "sortPriceAsc": "Price: low to high",
+    "sortPriceDesc": "Price: high to low",
+    "sortAreaDesc": "Area: largest first",
+    "previous": "Previous page",
+    "next": "Next page",
+    "pages": "Pagination",
+    "bathrooms": "bathrooms",
+    "bedroomsUnit": "bedrooms",
+    "monthly": "monthly",
+    "yearly": "yearly",
+    "daily": "daily",
+    "weekly": "weekly",
+    "forRent": "For rent",
+    "forSale": "For sale"
+  },
   "property": {
     "price": {
       "title": "Price",
