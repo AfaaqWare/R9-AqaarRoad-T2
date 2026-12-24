@@ -10,6 +10,7 @@ import FieldLabel from "../../atoms/signin/FieldLabel";
 import AuthButton from "../../atoms/signin/AuthButton";
 import { useChangePassword } from "@/modules/auth/hooks/useChangePassword";
 import { getApiErrorMessage } from "@/shared/utils/getApiErrorMessage";
+import { cn } from "@/lib/utils";
 
 export default function ChangePasswordForm() {
   const t = useTranslations("auth.changePassword");
@@ -25,36 +26,14 @@ export default function ChangePasswordForm() {
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-  function getPasswordStrength(password: string) {
-    if (!password) return 0;
+  const passwordRules = {
+    minLength: newPassword.length >= 6,
+    uppercase: /[A-Z]/.test(newPassword),
+    lowercase: /[a-z]/.test(newPassword),
+    number: /[0-9]/.test(newPassword),
+  };
 
-    let score = 1;
-
-    const characterTypes = [
-      /[a-z]/.test(password),
-      /[A-Z]/.test(password),
-      /[0-9]/.test(password),
-      /[^A-Za-z0-9]/.test(password),
-    ].filter(Boolean).length;
-
-    if (password.length >= 8) score++;
-    if (password.length >= 12) score++;
-    if (password.length >= 16) score++;
-
-    if (characterTypes >= 2) score++;
-    if (characterTypes >= 3) score++;
-    if (characterTypes === 4) score++;
-
-    if (/(.)\1{2,}/.test(password)) score--;
-
-    if (/(0123|1234|2345|3456|4567|5678|6789|abcd|bcde|cdef|qwer|asdf)/i.test(password)) {
-      score--;
-    }
-
-    return Math.max(1, Math.min(5, score));
-  }
-
-  const strength = getPasswordStrength(newPassword);
+  const strength = newPassword ? Object.values(passwordRules).filter(Boolean).length : 0;
 
   const strengthLevels = [
     {
@@ -73,11 +52,6 @@ export default function ChangePasswordForm() {
       label: t("strengthMedium"),
     },
     {
-      color: "bg-(--color-stats-green)",
-      textColor: "text-(--color-stats-green)",
-      label: t("strengthGood"),
-    },
-    {
       color: "bg-(--color-success)",
       textColor: "text-(--color-success)",
       label: t("strengthStrong"),
@@ -94,22 +68,22 @@ export default function ChangePasswordForm() {
       return;
     }
 
-    if (newPassword.length < 6) {
+    if (!passwordRules.minLength) {
       toast.error(t("minLengthError"));
       return;
     }
 
-    if (!/[A-Z]/.test(newPassword)) {
+    if (!passwordRules.uppercase) {
       toast.error(t("uppercase"));
       return;
     }
 
-    if (!/[a-z]/.test(newPassword)) {
+    if (!passwordRules.lowercase) {
       toast.error(t("lowercase"));
       return;
     }
 
-    if (!/[0-9]/.test(newPassword)) {
+    if (!passwordRules.number) {
       toast.error(t("number"));
       return;
     }
@@ -217,7 +191,7 @@ export default function ChangePasswordForm() {
         "new-password"
       )}
 
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-3">
         <div className="flex items-center justify-between text-sm">
           <span className="text-foreground font-medium">{t("strength")}</span>
 
@@ -234,15 +208,16 @@ export default function ChangePasswordForm() {
           role="meter"
           aria-label={t("strength")}
           aria-valuemin={0}
-          aria-valuemax={5}
+          aria-valuemax={4}
           aria-valuenow={strength}
         >
-          {Array.from({ length: 5 }, (_, index) => (
+          {Array.from({ length: 4 }, (_, index) => (
             <div
               key={index}
-              className={`h-2 flex-1 rounded-full transition-colors duration-300 ${
+              className={cn(
+                "h-2 flex-1 rounded-full transition-all duration-300 ease-in-out",
                 index < strength ? currentStrength.color : "bg-border"
-              }`}
+              )}
             />
           ))}
         </div>
