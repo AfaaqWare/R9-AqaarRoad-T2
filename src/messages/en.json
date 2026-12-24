@@ -105,6 +105,7 @@
     "changePassword": {
       "title": "Set a New Password",
       "subtitle": "Choose a strong password for better security",
+      "currentPassword": "Current Password",
       "newPassword": "New Password",
       "confirmPassword": "Confirm New Password",
       "passwordPlaceholder": "Enter your password",
@@ -115,12 +116,12 @@
       "strengthWeak": "Weak",
       "strengthMedium": "Medium",
       "strengthStrong": "Strong",
-      "minLength": "At least 8 characters",
+      "minLength": "At least 6 characters",
       "uppercase": "At least one uppercase letter",
       "lowercase": "At least one lowercase letter",
       "number": "At least one number",
       "specialCharacter": "At least one special character",
-      "required": "Please fill in both password fields",
+      "required": "Please fill in all password fields",
       "weakPassword": "Your password does not meet the requirements",
       "passwordMismatch": "Passwords do not match",
       "submit": "Save Changes",
@@ -129,7 +130,7 @@
       "serverError": "Something went wrong. Please try again later",
       "strengthFair": "Fair",
       "strengthGood": "Good",
-      "minLengthError": "Password must contain at least 8 characters",
+      "minLengthError": "Password must contain at least 6 characters",
       "backToSignIn": "Back to Sign In"
     }
   },

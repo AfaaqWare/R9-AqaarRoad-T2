@@ -66,6 +66,7 @@
     "changePassword": {
       "title": "تعيين كلمة مرور جديدة",
       "subtitle": "اختر كلمة مرور قوية لمزيد من الأمان",
+      "currentPassword": "كلمة المرور الحالية",
       "newPassword": "كلمة المرور الجديدة",
       "confirmPassword": "تأكيد كلمة المرور الجديدة",
       "passwordPlaceholder": "أدخل كلمة المرور",
@@ -76,12 +77,12 @@
       "strengthWeak": "ضعيفة",
       "strengthMedium": "متوسطة",
       "strengthStrong": "قوية",
-      "minLength": "8 أحرف على الأقل",
+      "minLength": "6 أحرف على الأقل",
       "uppercase": "حرف كبير واحد على الأقل",
       "lowercase": "حرف صغير واحد على الأقل",
       "number": "رقم واحد على الأقل",
       "specialCharacter": "رمز خاص واحد على الأقل",
-      "required": "يرجى إدخال كلمة المرور وتأكيدها",
+      "required": "يرجى إدخال جميع حقول كلمة المرور",
       "weakPassword": "كلمة المرور لا تحقق جميع الشروط",
       "passwordMismatch": "كلمتا المرور غير متطابقتين",
       "submit": "حفظ التغييرات",
@@ -90,7 +91,7 @@
       "serverError": "حدث خطأ ما، يرجى المحاولة مرة أخرى لاحقاً",
       "strengthFair": "مقبولة",
       "strengthGood": "جيدة",
-      "minLengthError": "كلمة المرور يجب أن تحتوي على 8 أحرف على الأقل",
+      "minLengthError": "كلمة المرور يجب أن تحتوي على 6 أحرف على الأقل",
       "backToSignIn": "العودة إلى تسجيل الدخول"
     }
   },
