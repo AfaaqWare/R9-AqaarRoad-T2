@@ -68,7 +68,7 @@ export default function FilterBar({ filters, cities }: { filters: Filters; citie
       </FormField>
 
       <div className="flex items-end gap-2">
-        <Button type="submit" size="lg" disabled={pending}>{pending ? t("filter.searching") : t("filter.search")}</Button>
+        <Button type="submit" disabled={pending}>{pending ? t("filter.searching") : t("filter.search")}</Button>
         <Button type="button" variant="outline" onClick={() => navigate(toHref(parseFilters({})))}>
           {t("filter.clear")}
         </Button>

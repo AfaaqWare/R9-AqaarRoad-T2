@@ -4,11 +4,11 @@ import { fieldStyles } from "./fieldStyles";
 export interface Option { value: string | number; label: string; }
 type Props = React.SelectHTMLAttributes<HTMLSelectElement> & { options: Option[]; placeholder?: string };
 
-export default function Select({ options, placeholder, className, value, defaultValue, onChange, name, disabled }: Props) {
+export default function Select({ options, placeholder, className, ...selectProps }: Props) {
   return (
     <select
-      {...{ value, defaultValue, onChange, name, disabled }}
-      className={cn(fieldStyles, "focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50", className)}
+      {...selectProps}
+      className={cn(fieldStyles, "h-8 focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50", className)}
     >
       {placeholder && <option value="">{placeholder}</option>}
       {options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}

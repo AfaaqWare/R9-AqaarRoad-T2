@@ -19,8 +19,9 @@ const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) 
 const positive = (v: string) => (v !== "" && Number(v) >= 0 && Number.isFinite(Number(v)) ? v : "");
 
 export function parseFilters(sp: SearchParams): Filters {
-  const minPrice = positive(one(sp.minPrice));
-  const maxPrice = positive(one(sp.maxPrice));
+  const currency = one(sp.currency);
+  const minPrice = currency ? positive(one(sp.minPrice)) : "";
+  const maxPrice = currency ? positive(one(sp.maxPrice)) : "";
   const sort = one(sp.sort);
 
   return {
@@ -29,7 +30,7 @@ export function parseFilters(sp: SearchParams): Filters {
     type: PROPERTY_TYPES.some((item) => item.id === one(sp.type)) ? one(sp.type) : "",
     bedrooms: positive(one(sp.bedrooms)),
     // A price range only makes sense in one currency.
-    currency: one(sp.currency),
+    currency,
     minPrice,
     maxPrice,
     sort: SORT_OPTIONS.some((o) => o.value === sort) ? sort : "newest",

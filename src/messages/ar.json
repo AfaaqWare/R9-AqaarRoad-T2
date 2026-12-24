@@ -522,7 +522,8 @@
       "sale": "للبيع",
       "available": "متاح",
       "count": "{count, plural, zero {لا توجد عقارات} one {عقار واحد} two {عقاران} few {# عقارات} many {# عقاراً} other {# عقار}}",
-      "error": "تعذّر تحميل العقارات حالياً."
+      "error": "تعذّر تحميل العقارات حالياً.",
+      "heading": "{purpose, select, available {{count, plural, zero {لا توجد عقارات متاحة} one {عقار واحد متاح} two {عقاران متاحان} few {{countDisplay} عقارات متاحة} many {{countDisplay} عقاراً متاحاً} other {{countDisplay} عقار متاح}}} rent {{count, plural, zero {لا توجد عقارات للإيجار} one {عقار واحد للإيجار} two {عقاران للإيجار} few {{countDisplay} عقارات للإيجار} many {{countDisplay} عقاراً للإيجار} other {{countDisplay} عقار للإيجار}}} sale {{count, plural, zero {لا توجد عقارات للبيع} one {عقار واحد للبيع} two {عقاران للبيع} few {{countDisplay} عقارات للبيع} many {{countDisplay} عقاراً للبيع} other {{countDisplay} عقار للبيع}}} other {{count, plural, other {{countDisplay} عقار}}}}"
     },
     "empty": "لا توجد عقارات مطابقة لبحثك. جرّب تغيير الفلاتر.",
     "sort": "ترتيب حسب",

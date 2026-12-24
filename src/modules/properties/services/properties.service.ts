@@ -1,7 +1,5 @@
 
-import { cookies } from "next/headers";
 import apiClient from "@/services/ApiClient";
-import { ENV } from "@/config/env";
 import type { PropertiesResponse, Property } from "../types/PropertyTypes";
 import { unstable_cache } from "next/cache";
 
@@ -12,7 +10,7 @@ import { unstable_cache } from "next/cache";
 export type PropertiesResult = { items: Property[]; error: null } | { items: []; error: string };
 
 const fetchAllProperties = unstable_cache(
-  async (token: string) => {
+  async () => {
   const byId = new Map<string, Property>();
 
   let page = 1;
@@ -21,12 +19,7 @@ const fetchAllProperties = unstable_cache(
   do {
     const data = await apiClient.get<PropertiesResponse>(
       "/api/Properties",
-      { page, pageSize: 50 },
-      {
-        headers: token
-          ? { Authorization: `Bearer ${token}` }
-          : undefined,
-      }
+      { page }
     );
 
     data.items.forEach((item) => {
@@ -34,7 +27,6 @@ const fetchAllProperties = unstable_cache(
     });
 
     totalPages = data.totalPages;
-    if (data.items.length < 50) break;
     page++;
   } while (page <= totalPages);
 
@@ -46,11 +38,13 @@ const fetchAllProperties = unstable_cache(
 
 export async function getProperties(): Promise<PropertiesResult> {
   try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get(ENV.ACCESS_TOKEN_KEY)?.value ?? "";
-    return { items: await fetchAllProperties(token), error: null };
+    return { items: await fetchAllProperties(), error: null };
   } catch (error) {
-    console.error("Failed to fetch properties", error);
+    const failure = error as { response?: { status?: number }; message?: string };
+    console.error("Failed to fetch properties", {
+      status: failure.response?.status,
+      message: failure.message ?? "Unknown API error",
+    });
     return { items: [], error: "propertiesPage.results.error" };
   }
 }

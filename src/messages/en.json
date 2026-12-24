@@ -522,7 +522,8 @@
       "sale": "for sale",
       "available": "Available",
       "count": "{count, plural, one {# property} other {# properties}}",
-      "error": "Property listings are temporarily unavailable."
+      "error": "Property listings are temporarily unavailable.",
+      "heading": "{purpose, select, available {{count, plural, one {{countDisplay} property available} other {{countDisplay} properties available}}} rent {{count, plural, one {{countDisplay} property for rent} other {{countDisplay} properties for rent}}} sale {{count, plural, one {{countDisplay} property for sale} other {{countDisplay} properties for sale}}} other {{count, plural, one {{countDisplay} property available} other {{countDisplay} properties available}}}}"
     },
     "empty": "No properties match your search. Try changing the filters.",
     "sort": "Sort by",

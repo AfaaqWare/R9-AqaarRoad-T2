@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { AreaIcon, BathIcon, BedIcon } from "../atoms/Icons";
 
-interface Props { bathrooms: number; bedrooms: number; areaSize: number; locale: "ar" | "en"; }
+interface Props { bathrooms: number; bedrooms: number; areaSize: number; }
 
 export default async function PropertyFeatures({ bathrooms, bedrooms, areaSize }: Props) {
   const t = await getTranslations("propertiesPage");

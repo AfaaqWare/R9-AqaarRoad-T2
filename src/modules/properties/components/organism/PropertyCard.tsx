@@ -24,8 +24,7 @@ export default async function PropertyCard({ property: p, priority, locale }: { 
       <div className="space-y-3 p-4">
         <h2 dir="auto" className="truncate text-lg font-bold text-foreground">{p.title}</h2>
         <PropertyLocation city={p.city} state={p.state} locale={locale} />
-        <PropertyFeatures bathrooms={p.bathroomsCount} bedrooms={p.bedroomsCount}
-          areaSize={p.areaSize} locale={locale} />
+        <PropertyFeatures bathrooms={p.bathroomsCount} bedrooms={p.bedroomsCount} areaSize={p.areaSize} />
       </div>
     </article>
   );

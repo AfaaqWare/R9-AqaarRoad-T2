@@ -10,7 +10,6 @@ export interface Property {
   price: number;
   currency: string;
   areaSize: number;
-  areaUnit: string;
   rentPeriod: string | null;
   bedroomsCount: number;
   bathroomsCount: number;
