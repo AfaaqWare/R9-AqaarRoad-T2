@@ -53,6 +53,7 @@ import bed from "@/assets/images/SpecialProperty/bed.png"
 import propertysize from "@/assets/images/SpecialProperty/size.png"
 import verifyProperty from "@/assets/images/SpecialProperty/verify.png"
 import mapPin from "@/assets/images/SpecialProperty/mapPin.png"
+import noResultSearch from "@/assets/images/NoResult.png"
 
 
 export {
@@ -99,4 +100,5 @@ export {
   bathroom,
   property1,
   mapPin,
+  noResultSearch
 };

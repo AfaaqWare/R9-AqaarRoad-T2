@@ -314,10 +314,22 @@
       },
       "list-Properties": {
         "title": "Featured properties for this week",
-        "price": "EGP / Year ",
         "bathroom": "Bath",
         "bedroom": "Room",
-        "measure": "m2"
+        "Periods": {
+          "Monthly": "Monthly",
+          "Yearly": "Yearly",
+          "Weekly": "Weekly"
+        }
+      },
+      "favorite-message": {
+        "add": "Successfully added to favorites",
+        "remove": "Successfully removed from favorites",
+        "error": "An error occurred, please try again",
+        "favauthorized": "Please Login First to add to favorite"
+      },
+      "empty-state": {
+        "message": "There are currently no results to display."
       }
     },
     "about": {
