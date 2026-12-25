@@ -1,4 +1,5 @@
 export type Purpose = "Sale" | "Rent";
+export type AreaUnit = "SquareMeter" | "SquareFoot";
 
 export interface Property {
   id: string;
@@ -10,13 +11,14 @@ export interface Property {
   price: number;
   currency: string;
   areaSize: number;
+  areaUnit: AreaUnit;
   rentPeriod: string | null;
-  bedroomsCount: number;
-  bathroomsCount: number;
+  bedroomsCount: number | null;
+  bathroomsCount: number | null;
   primaryImage: string | null;
   city: string;
   state: string;
-  publishedAtUtc: string;
+  publishedAtUtc: string | null;
   isFavorited: boolean | null;
 }
 

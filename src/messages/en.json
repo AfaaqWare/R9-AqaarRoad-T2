@@ -575,7 +575,11 @@
     "forSale": "For sale",
     "metadataTitle": "Properties for sale and rent",
     "metadataDescription": "Browse property listings for sale and rent on Aqar Road.",
-    "areaUnit": "m²"
+    "areaUnit": "m²",
+    "areaUnitSquareMeter": "m²",
+    "areaUnitSquareFoot": "ft²",
+    "addFavorite": "Add to favorites",
+    "removeFavorite": "Remove from favorites"
   },
   "property": {
     "price": {

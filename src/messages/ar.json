@@ -575,7 +575,11 @@
     "forSale": "للبيع",
     "metadataTitle": "عقارات للبيع والإيجار",
     "metadataDescription": "تصفّح العقارات المعروضة للبيع والإيجار على عقار رود.",
-    "areaUnit": "م²"
+    "areaUnit": "م²",
+    "areaUnitSquareMeter": "م²",
+    "areaUnitSquareFoot": "قدم²",
+    "addFavorite": "أضف إلى المفضلة",
+    "removeFavorite": "إزالة من المفضلة"
   },
   "property": {
     "price": {
