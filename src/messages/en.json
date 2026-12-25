@@ -101,6 +101,37 @@
       "signInTab": "Sign in",
       "registerTab": "Create account",
       "close": "Close and return to home"
+    },
+    "changePassword": {
+      "title": "Set a New Password",
+      "subtitle": "Choose a strong password for better security",
+      "currentPassword": "Current Password",
+      "newPassword": "New Password",
+      "confirmPassword": "Confirm New Password",
+      "passwordPlaceholder": "Enter your password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "strength": "Password strength",
+      "strengthNone": "Not entered",
+      "strengthWeak": "Weak",
+      "strengthMedium": "Medium",
+      "strengthStrong": "Strong",
+      "minLength": "At least 6 characters",
+      "uppercase": "At least one uppercase letter",
+      "lowercase": "At least one lowercase letter",
+      "number": "At least one number",
+      "specialCharacter": "At least one special character",
+      "required": "Please fill in all password fields",
+      "weakPassword": "Your password does not meet the requirements",
+      "passwordMismatch": "Passwords do not match",
+      "submit": "Save Changes",
+      "submitting": "Saving...",
+      "success": "Password changed successfully",
+      "serverError": "Something went wrong. Please try again later",
+      "strengthFair": "Fair",
+      "strengthGood": "Good",
+      "minLengthError": "Password must contain at least 6 characters",
+      "backToSignIn": "Back to Sign In"
     }
   },
   "guest": {
@@ -498,6 +529,25 @@
       "empty-properties": {
         "title": "No results found"
       }
+    }
+  },
+  "property": {
+    "price": {
+      "title": "Price",
+      "total": "Total price (EGP)",
+      "currency": "EGP",
+      "inWords": "Value in words",
+      "negotiable": "Price is slightly negotiable",
+      "includesMaintenance": "Includes maintenance deposit",
+      "paymentTitle": "Payment options (optional)",
+      "payment": {
+        "bank": "Bank",
+        "installment": "Installments",
+        "cash": "Cash"
+      },
+      "previous": "Previous",
+      "publish": "Publish listing",
+      "priceRequired": "Please enter the price"
     }
   }
 }

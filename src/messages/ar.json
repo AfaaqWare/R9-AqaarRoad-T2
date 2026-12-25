@@ -62,6 +62,37 @@
       "signInTab": "تسجيل دخول",
       "registerTab": "إنشاء حساب",
       "close": "إغلاق والعودة إلى الرئيسية"
+    },
+    "changePassword": {
+      "title": "تعيين كلمة مرور جديدة",
+      "subtitle": "اختر كلمة مرور قوية لمزيد من الأمان",
+      "currentPassword": "كلمة المرور الحالية",
+      "newPassword": "كلمة المرور الجديدة",
+      "confirmPassword": "تأكيد كلمة المرور الجديدة",
+      "passwordPlaceholder": "أدخل كلمة المرور",
+      "showPassword": "إظهار كلمة المرور",
+      "hidePassword": "إخفاء كلمة المرور",
+      "strength": "قوة كلمة المرور",
+      "strengthNone": "لم يتم الإدخال",
+      "strengthWeak": "ضعيفة",
+      "strengthMedium": "متوسطة",
+      "strengthStrong": "قوية",
+      "minLength": "6 أحرف على الأقل",
+      "uppercase": "حرف كبير واحد على الأقل",
+      "lowercase": "حرف صغير واحد على الأقل",
+      "number": "رقم واحد على الأقل",
+      "specialCharacter": "رمز خاص واحد على الأقل",
+      "required": "يرجى إدخال جميع حقول كلمة المرور",
+      "weakPassword": "كلمة المرور لا تحقق جميع الشروط",
+      "passwordMismatch": "كلمتا المرور غير متطابقتين",
+      "submit": "حفظ التغييرات",
+      "submitting": "جارٍ الحفظ...",
+      "success": "تم تغيير كلمة المرور بنجاح",
+      "serverError": "حدث خطأ ما، يرجى المحاولة مرة أخرى لاحقاً",
+      "strengthFair": "مقبولة",
+      "strengthGood": "جيدة",
+      "minLengthError": "كلمة المرور يجب أن تحتوي على 6 أحرف على الأقل",
+      "backToSignIn": "العودة إلى تسجيل الدخول"
     }
   },
   "guest": {
@@ -378,11 +409,9 @@
     "logout": "تسجيل الخروج",
     "logoutSuccess": "تم تسجيل خروجك بنجاح."
   },
-
   "socialLogin": {
     "signUpWith": "إنشاء حساب بإستخدام {provider}"
   },
-
   "footer": {
     "logoAlt": "شعار عقار رود",
     "brandName": "عقار رود",
@@ -500,6 +529,25 @@
       "empty-properties": {
         "title": "لا توجد نتائج"
       }
+    }
+  },
+  "property": {
+    "price": {
+      "title": "السعر",
+      "total": "السعر الإجمالي (ج.م)",
+      "currency": "ج.م",
+      "inWords": "القيمة كتابة",
+      "negotiable": "السعر قابل للتفاوض البسيط",
+      "includesMaintenance": "شامل وديعة الصيانة",
+      "paymentTitle": "خيارات السداد (اختياري)",
+      "payment": {
+        "bank": "بنكي",
+        "installment": "تقسيط",
+        "cash": "كاش"
+      },
+      "previous": "السابق",
+      "publish": "نشر الإعلان",
+      "priceRequired": "يرجى إدخال السعر"
     }
   }
 }
