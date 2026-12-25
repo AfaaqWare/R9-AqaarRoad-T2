@@ -28,7 +28,7 @@ export interface PropertiesResponse {
     isFavorited:    null;
 }
 
-export type AreaUnit = "SquareMeter";
+export type AreaUnit = "SquareMeter" | "SquareFoot";
 
 export type Currency = "EGP" | "SAR";
 

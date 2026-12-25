@@ -46,6 +46,7 @@ export default function SpecialPropertyCard({ property }: SpecialPropertyCardPro
   const periodKey:string = `periods.${safePeriod}`;
   
   const translatedPeriod = t.has(periodKey) ? t(periodKey) : safePeriod;
+  const areaSymbol = areaUnit === "SquareMeter" ? "m²" : "ft²";
   return (
     <>
       <div className="flex justify-center">
@@ -55,7 +56,7 @@ export default function SpecialPropertyCard({ property }: SpecialPropertyCardPro
               <Image src={verifyProperty} className="rounded-2xl" alt="verifyProperty" />
             </div>
             <p className="ds-border-blue ds-bg-card-price absolute right-2 bottom-2 z-10 rounded-[12px] border-[0.5px] px-4 py-2">
-              {formattedPrice} / {translatedPeriod}
+              {formattedPrice}{purpose === "Rent" ? ` / ${translatedPeriod}` : ""}
             </p>
             <p className="ds-border-blue ds-bg-card-price absolute bottom-2 left-2 z-10 rounded-[12px] border-[0.5px] px-4 py-2">
               {purpose}
@@ -94,7 +95,7 @@ export default function SpecialPropertyCard({ property }: SpecialPropertyCardPro
               <div className="flex items-center gap-x-1">
                 <Image src={propertysize} className="" alt="" />
                 <p className="ds-color-property-card">
-                  {areaSize} {areaUnit}
+                  {areaSize} {areaSymbol}
                 </p>
               </div>
             </div>
