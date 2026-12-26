@@ -172,7 +172,12 @@
 @utility ds-bg-primary-300 {
   background-color: var(--color-primary-300);
 }
-
+.ds-bg-heart {
+  background-color: var(--color-bg-heart);
+}
+.ds-bg-card-price {
+  background-color: var(--color-bg-price);
+}
 /* ================= Dashboard stats ================= */
 .ds-bg-stats-teal {
   background-color: var(--color-stats-teal);
@@ -294,6 +299,12 @@
 }
 .ds-color-blue-text {
   color: var(--blue-text);
+}
+.ds-color-property-card {
+  color: var(--blue-dark-hover);
+}
+.ds-color-header-section {
+  color: var(--color-text-header);
 }
 /* ================= Status ================= */
 @utility ds-bg-success {
@@ -439,6 +450,9 @@
 }
 .ds-border-gold {
   border-color: var(--color-bg-dev);
+}
+.ds-border-blue {
+  border-color: var(--blue-normal);
 }
 /* ================= Borders width ================= */
 .ds-border-width-sm {
@@ -619,7 +633,6 @@
     max-width: 1400px;
   }
 }
-
 
 @utility flexSection {
   display: flex;

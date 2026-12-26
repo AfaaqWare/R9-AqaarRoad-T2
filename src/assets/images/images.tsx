@@ -46,6 +46,15 @@ import contactMap from "./Rectangle 4212.png";
 import projectHero from "@/assets/images/Projects-Hero.jpg";
 // Terms page
 import termsHeroImage from "@/assets/images/Terms-Hero.png";
+// Spicial Properties section 
+import property1 from "@/assets/images/SpecialProperty/property1.jpg"
+import bathroom from "@/assets/images/SpecialProperty/bathroom.png"
+import bed from "@/assets/images/SpecialProperty/bed.png"
+import propertysize from "@/assets/images/SpecialProperty/size.png"
+import verifyProperty from "@/assets/images/SpecialProperty/verify.png"
+import mapPin from "@/assets/images/SpecialProperty/mapPin.png"
+import noResultSearch from "@/assets/images/NoResult.png"
+
 
 export {
   team1,
@@ -85,4 +94,11 @@ export {
   contactHero,
 	contactMap,
   termsHeroImage,
+  verifyProperty,
+  propertysize,
+  bed,
+  bathroom,
+  property1,
+  mapPin,
+  noResultSearch
 };

@@ -165,6 +165,8 @@
     --color-bg-gold-icon: #b99a55;
     --color-bg-icon: #f5edd6;
     --color-bg-dev: #ded9c9;
+    --color-bg-heart: #f5f2e859;
+    --color-bg-price: #cbbfb2;
 
     /* Status Colors */
     --color-success: #16a34a;
@@ -183,6 +185,7 @@
     --color-text-dash-secondary: #000;
     --color-text-primary-500: #5e5d5d;
     --color-error: #ef4444;
+    --color-text-header: #27282a;
 
     /* Dashboard */
     --color-stats-teal: #00b7c1;
