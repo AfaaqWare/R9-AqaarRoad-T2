@@ -525,6 +525,21 @@
     }
   },
   "property": {
+    "typeStep": {
+      "listingType": "نوع الإعلان؟",
+      "listingTypeDescription": "هل تريد بيع أو الإيجار؟",
+      "rent": "إيجار",
+      "sale": "بيع",
+      "propertyType": "نوع العقار",
+      "propertyTypeDescription": "اختر نوع العقار الذي تريد إضافته",
+      "apartment": "شقة",
+      "villa": "فيلا",
+      "office": "مكتب",
+      "commercialShop": "محل تجاري",
+      "land": "أرض",
+      "compound": "كمبوند",
+      "next": "التالي"
+    },
     "price": {
       "title": "السعر",
       "total": "السعر الإجمالي (ج.م)",
