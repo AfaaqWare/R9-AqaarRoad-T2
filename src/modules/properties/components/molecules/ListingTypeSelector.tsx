@@ -15,9 +15,8 @@ function ListingTypeSelector({ value, onChange }: ListingTypeSelectorProps) {
   const t = useTranslations("property.typeStep");
 
   const options = [
-    { value: LISTING_TYPES[2], label: t("sale") },
-    { value: LISTING_TYPES[1], label: t("rent") },
-    { value: LISTING_TYPES[0], label: t("newProjects") },
+    { value: LISTING_TYPES[1], label: t("sale") },
+    { value: LISTING_TYPES[0], label: t("rent") },
   ];
 
   return (

@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { useTranslations } from "next-intl";
 import ListingTypeSelector from "../molecules/ListingTypeSelector";
@@ -15,19 +15,23 @@ const STORAGE_KEY = "property-creation-step-1";
 export default function PropertyTypeStep() {
   const t = useTranslations("property.typeStep");
 
-  const [values, setValues] = useState<PropertyTypeStepValues>(() => {
+  const [values, setValues] = useState<PropertyTypeStepValues>(DEFAULT_PROPERTY_TYPE_VALUES);
+
+  useEffect(() => {
     const savedValues = storage.get<PropertyTypeStepValues>(STORAGE_KEY);
 
-    return savedValues ?? DEFAULT_PROPERTY_TYPE_VALUES;
-  });
+    if (savedValues) {
+      // Restore saved values after mounting to avoid hydration mismatch.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setValues(savedValues);
+    }
+  }, []);
 
   const canContinue = values.listingType !== null && values.propertyType !== null;
 
   const handleNext = () => {
     if (!canContinue) return;
-
     storage.set(STORAGE_KEY, values);
-
     console.log("Selected property type step values:", values);
   };
 
@@ -58,7 +62,7 @@ export default function PropertyTypeStep() {
           type="button"
           onClick={handleNext}
           disabled={!canContinue}
-          className="bg-blue-dark focus-ring inline-flex h-12 min-w-36 items-center justify-center gap-2 rounded-xl px-8 text-base font-bold text-white transition-colors hover:bg-[#1c2638] disabled:cursor-not-allowed disabled:opacity-40"
+          className="bg-blue-dark focus-ring hover:bg-blue-dark-hover inline-flex h-12 min-w-36 items-center justify-center gap-2 rounded-xl px-8 text-base font-bold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-40"
         >
           <span>{t("next")}</span>
           <ArrowLeft size={18} />
