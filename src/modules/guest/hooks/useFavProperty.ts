@@ -2,10 +2,11 @@
 
 import { useQueryClient } from "@tanstack/react-query";
 import { useApiMutation } from "@/shared/hooks/useApiMutation";
-import { toggleFavoriteProperty } from "../api/toggleFavoriteProperty";
-import { HeartButtonProps, HeartResponse } from "../types/specialPropertyTypes";
+import { HeartButtonProps } from "../types/specialPropertyTypes";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
+import { ApiAddFavorite, ApiRemoveFavorite } from "@/modules/favorite/api/favorite-api";
+import { AddFavoriteResponse } from "@/modules/favorite/types/favoite.types";
 
 interface UseToggleFavoriteProps {
   onMutateCallback?: () => void;
@@ -14,18 +15,24 @@ interface UseToggleFavoriteProps {
 
 export function useFavProperty({ onMutateCallback, onErrorCallback }: UseToggleFavoriteProps = {}) {
   const queryClient = useQueryClient();
-  const t = useTranslations("guest.home.favorite-message")
-  return useApiMutation<HeartButtonProps, HeartResponse>({
-    mutationFn: toggleFavoriteProperty,
+  const t = useTranslations("guest.home.favorite-message");
+  return useApiMutation<HeartButtonProps, AddFavoriteResponse | void>({
+    mutationFn: ({ propertyId, isFavorited }: HeartButtonProps) => {
+      if (isFavorited) {
+        return ApiRemoveFavorite(propertyId);
+      } else {
+        return ApiAddFavorite(propertyId);
+      }
+    },
     options: {
       onMutate: () => {
         onMutateCallback?.();
       },
-      onSuccess: (res) => {
+      onSuccess: res => {
         if (res?.propertyId) {
           toast.success(t("add"), { position: "top-center" });
         } else {
-          toast.error(t("remove"), { position: "top-center" });
+          toast.success(t("remove"), { position: "top-center" });
         }
         queryClient.invalidateQueries({ queryKey: ["favProperties"] });
         queryClient.invalidateQueries({ queryKey: ["favorites"] });

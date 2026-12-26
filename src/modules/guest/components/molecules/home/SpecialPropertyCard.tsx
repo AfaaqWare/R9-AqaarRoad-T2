@@ -28,7 +28,7 @@ export default function SpecialPropertyCard({ property }: SpecialPropertyCardPro
     primaryImage,
     title,
     id,
-    isFavorited
+    isFavorited,
   } = property;
   const formatNumber = new Intl.NumberFormat(local === "ar" ? "ar-EG" : "en-US", {
     maximumFractionDigits: 0,
@@ -43,9 +43,13 @@ export default function SpecialPropertyCard({ property }: SpecialPropertyCardPro
       : `${formatNumber} ${currency}`;
 
   const safePeriod = rentPeriod || "Monthly";
-  const periodKey:string = `periods.${safePeriod}`;
-  
+  const periodKey: string = `periods.${safePeriod}`;
   const translatedPeriod = t.has(periodKey) ? t(periodKey) : safePeriod;
+
+  const unit = areaUnit || "SquareMeter";
+  const unitKey = `areaUnit.${unit}`;
+  const displayUnit = t.has(unitKey) ? t(unitKey) : unit;
+
   return (
     <>
       <div className="flex justify-center">
@@ -55,12 +59,12 @@ export default function SpecialPropertyCard({ property }: SpecialPropertyCardPro
               <Image src={verifyProperty} className="rounded-2xl" alt="verifyProperty" />
             </div>
             <p className="ds-border-blue ds-bg-card-price absolute right-2 bottom-2 z-10 rounded-[12px] border-[0.5px] px-4 py-2">
-              {formattedPrice} / {translatedPeriod}
+              {formattedPrice} {purpose === "Rent" ? `/${translatedPeriod}` : ""}
             </p>
             <p className="ds-border-blue ds-bg-card-price absolute bottom-2 left-2 z-10 rounded-[12px] border-[0.5px] px-4 py-2">
               {purpose}
             </p>
-            <HeartButton isFavorited = {isFavorited} propertyId={id}/>
+            <HeartButton isFavorited={isFavorited} propertyId={id} />
             <div className="relative aspect-4/3 w-full overflow-hidden rounded-[14px]">
               <Image
                 src={primaryImage ? primaryImage : property1}
@@ -94,7 +98,7 @@ export default function SpecialPropertyCard({ property }: SpecialPropertyCardPro
               <div className="flex items-center gap-x-1">
                 <Image src={propertysize} className="" alt="" />
                 <p className="ds-color-property-card">
-                  {areaSize} {areaUnit}
+                  {areaSize} {displayUnit}
                 </p>
               </div>
             </div>

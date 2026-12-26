@@ -281,6 +281,9 @@
           "Monthly": "شهري",
           "Yearly": "سنوي",
           "Weekly": "أسبوعي"
+        },
+        "areaUnit": {
+          "SquareMeter": "م²"
         }
       },
       "favorite-message": {

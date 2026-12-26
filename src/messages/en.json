@@ -316,10 +316,13 @@
         "title": "Featured properties for this week",
         "bathroom": "Bath",
         "bedroom": "Room",
-        "Periods": {
+        "periods": {
           "Monthly": "Monthly",
           "Yearly": "Yearly",
           "Weekly": "Weekly"
+        },
+        "areaUnit": {
+          "SquareMeter": "m²"
         }
       },
       "favorite-message": {

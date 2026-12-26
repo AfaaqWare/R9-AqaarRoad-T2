@@ -46,7 +46,7 @@ export interface SpecialPropertyCardProps {
 }
 
 export interface HeartButtonProps {
-  propertyId: number | string;
+  propertyId: string;
   isFavorited: boolean | null; 
 }
 
