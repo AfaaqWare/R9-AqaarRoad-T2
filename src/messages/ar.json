@@ -497,7 +497,6 @@
     "typeStep": {
       "listingType": "نوع الإعلان؟",
       "listingTypeDescription": "هل تريد بيع أو الإيجار؟",
-      "newProjects": "مشاريع جديدة",
       "rent": "إيجار",
       "sale": "بيع",
       "propertyType": "نوع العقار",

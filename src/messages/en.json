@@ -497,7 +497,6 @@
     "typeStep": {
       "listingType": "Listing Type?",
       "listingTypeDescription": "Do you want to sell or rent?",
-      "newProjects": "New Projects",
       "rent": "Rent",
       "sale": "Sale",
       "propertyType": "Property Type",
