@@ -58,15 +58,7 @@ export default function PriceStep({ defaultValues = DEFAULT_PRICE_VALUES, pendin
 
       <PaymentOptions selected={values.paymentOption} onSelect={selectPayment} />
 
-      <div className="mt-6 flex items-center justify-between gap-4">
-        <StepButton variant="outline" onClick={onPrevious}>
-          <ArrowRight size={16} aria-hidden className="ltr:rotate-180" />
-          {t('previous')}
-        </StepButton>
-        <StepButton type="submit" disabled={pending}>
-          {t('publish')}
-        </StepButton>
-      </div>
+
     </form>
   );
 }

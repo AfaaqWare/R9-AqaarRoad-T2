@@ -46,6 +46,9 @@ import contactMap from "./Rectangle 4212.png";
 import projectHero from "@/assets/images/Projects-Hero.jpg";
 // Terms page
 import termsHeroImage from "@/assets/images/Terms-Hero.png";
+// Add PRopreties
+import AddProperitesHeroImage from "@/assets/images/AddProperitesHero.jpg";
+import house from "@/assets/images/house.png";
 
 export {
   team1,
@@ -85,4 +88,6 @@ export {
   contactHero,
 	contactMap,
   termsHeroImage,
+  AddProperitesHeroImage,
+  house
 };
