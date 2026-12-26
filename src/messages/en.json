@@ -21,6 +21,7 @@
       "backHome": "Back to home"
     }
   },
+
   "navbar": {
     "logoAlt": "Aqar Road",
     "home": "Home",
@@ -92,6 +93,82 @@
         "required": "OTP is required",
         "message": "OTP must contain 5 digits"
       }
+    },
+    "register": {
+      "title": "Start Your Journey With Us",
+      "description": "Create your account now and explore a wide variety of properties easily and securely",
+
+      "firstName": "First Name",
+      "firstNamePlaceholder": "Enter your first name",
+      "firstNameRequired": "First name is required",
+
+      "lastName": "Last Name",
+      "lastNamePlaceholder": "Enter your last name",
+      "lastNameRequired": "Last name is required",
+      "nameMinLength": "Name must be at least 2 characters",
+      "nameMaxLength": "Name must not exceed 30 characters",
+      "role": "Account Type",
+      "rolePlaceholder": "Select account type",
+      "buyer": "Buyer",
+      "seller": "Seller",
+      "roleRequired": "Please select an account type",
+
+      "username": "Create a new account",
+      "usernamePlaceholder": "Username",
+      "usernameRequired": "Username is required",
+      "usernameMinLength": "Username must be at least 3 characters",
+      "usernameMaxLength": "Username must not exceed 30 characters",
+      "usernameOnlySpaces": "Username cannot contain only spaces",
+
+      "nationalId": "National ID",
+      "nationalIdPlaceholder": "As shown on your ID card",
+      "nationalIdRequired": "National ID is required",
+      "nationalIdInvalid": "National ID must contain exactly 14 digits",
+
+      "email": "Email Address",
+      "emailPlaceholder": "user@example.com",
+      "emailRequired": "Email is required",
+      "emailInvalid": "Invalid email address",
+
+      "phoneNumber": "Phone Number",
+      "phonePlaceholder": "01012345678",
+      "phoneRequired": "Phone number is required",
+      "phoneInvalid": "Invalid Egyptian phone number",
+
+      "password": "Password",
+      "passwordPlaceholder": "Password",
+      "passwordRequired": "Password is required",
+      "passwordMinLength": "At least 8 characters",
+      "passwordMaxLength": "Maximum 12 characters",
+      "passwordLetters": "Must contain an uppercase and a lowercase letter",
+      "passwordNumber": "Must contain a number",
+      "passwordSymbol": "Must contain a special character",
+
+      "confirmPassword": "Confirm Password",
+      "confirmPasswordPlaceholder": "Re-enter your password",
+      "confirmPasswordRequired": "Password confirmation is required",
+      "passwordMismatch": "Passwords do not match",
+      "passwordMatch": "Passwords match",
+
+      "terms": "I agree to the Terms and Conditions",
+      "registerButton": "Create Account",
+      "registerLoading": "Creating account...",
+      "registerSuccess": "Account created successfully.",
+      "registerError": "Something went wrong while creating your account. Please try again.",
+
+      "or": "Or",
+      "googleRegister": "Sign up with Google",
+      "appleRegister": "Sign up with Apple",
+      "googleUnavailable": "Google registration is currently unavailable",
+      "appleUnavailable": "Apple registration is currently unavailable",
+
+      "alreadyHaveAccount": "Already have an account?",
+      "login": "Log In",
+      "backHome": "Back to Home",
+      "showPassword": "Show Password",
+      "hidePassword": "Hide Password",
+      "showConfirmPassword": "Show Password Confirmation",
+      "hideConfirmPassword": "Hide Password Confirmation"
     },
     "layout": {
       "signInTitle": "Welcome back",
