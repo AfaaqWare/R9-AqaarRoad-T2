@@ -22,7 +22,7 @@ export default function AuthLayoutHeader() {
   const subtitle = isRegister ? t("registerSubtitle") : t("signInSubtitle");
 
   return (
-    <header className="absolute inset-x-0 top-0 z-10 w-full pt-8 sm:pt-12">
+    <header className="z-10 w-full pt-8 sm:pt-12">
       <div className="mx-auto max-w-2xl px-4 text-center">
         <h1 className="ds-text-blue-dark text-xl font-bold sm:text-2xl">{title}</h1>
         <p className="ds-text-blue-dark mt-2 text-sm sm:text-base">{subtitle}</p>
