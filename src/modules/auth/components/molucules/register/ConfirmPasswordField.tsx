@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import type { UseFormRegister } from "react-hook-form";
 
 import FormField from "./FormField";
-import { RegisterFormValues } from "@/modules/auth/types/register-form.types";
+import type { RegisterFormValues } from "@/modules/auth/types/register-form.types";
 
 type Props = {
   register: UseFormRegister<RegisterFormValues>;
@@ -30,9 +30,10 @@ export default function ConfirmPasswordField({
 
   return (
     <FormField
-      label={t("confirmPassword")}
-      error={error}
-    >
+  id="confirmPassword"
+  label={t("confirmPassword")}
+  error={error}
+>
       <div className="relative w-full">
         <input
           type={showPassword ? "text" : "password"}
@@ -43,7 +44,7 @@ export default function ConfirmPasswordField({
           {...register("confirmPassword", {
             required: t("confirmPasswordRequired"),
             validate: (value) =>
-              value === password || t("passwordsDoNotMatch"),
+              value === password || t("passwordMismatch"),
           })}
         />
 
@@ -55,8 +56,8 @@ export default function ConfirmPasswordField({
           }`}
           aria-label={
             showPassword
-              ? t("hidePassword")
-              : t("showPassword")
+              ? t("hideConfirmPassword")
+              : t("showConfirmPassword")
           }
         >
           {showPassword ? (

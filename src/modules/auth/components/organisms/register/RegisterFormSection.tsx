@@ -57,10 +57,14 @@ export default function RegisterFormSection() {
   }, [password, confirmPassword, trigger]);
 
   const passwordsMatch =
+    password.length > 0 &&
     confirmPassword.length > 0 &&
-    password === confirmPassword;
+    password === confirmPassword &&
+    !errors.confirmPassword;
 
   const onSubmit = (data: RegisterFormValues) => {
+    if (isPending || isSuccess) return;
+
     const payload: RegisterRequest = {
       ...data,
       userName: data.userName.trim(),
@@ -88,6 +92,7 @@ export default function RegisterFormSection() {
             register={register}
             errors={errors}
             password={password}
+            confirmPassword={confirmPassword}
           />
 
           {/* Terms */}
@@ -123,7 +128,7 @@ export default function RegisterFormSection() {
           {/* Submit */}
           <button
             type="submit"
-            disabled={isPending || !passwordsMatch}
+            disabled={isPending || isSuccess || !passwordsMatch}
             className="w-full rounded-xl bg-blue p-4 text-sm font-semibold text-white transition hover:bg-blue-hover disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isPending

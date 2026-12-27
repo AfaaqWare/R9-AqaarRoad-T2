@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -5,13 +6,8 @@ import { Eye, EyeOff } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import type { UseFormRegister } from "react-hook-form";
 
-import type { RegisterRequest } from "@/modules/auth/types/register.types";
+import type { RegisterFormValues } from "@/modules/auth/types/register-form.types";
 import FormField from "./FormField";
-
-type RegisterFormValues = Pick<
-  RegisterRequest,
-  "password"
->;
 
 type Props = {
   register: UseFormRegister<RegisterFormValues>;
@@ -42,11 +38,13 @@ export default function PasswordField({
 
   return (
     <FormField
+      id="password"
       label={t("password")}
       error={error}
     >
       <div className="relative w-full">
         <input
+          id="password"
           type={showPassword ? "text" : "password"}
           placeholder={t("passwordPlaceholder")}
           className={`${inputClass} ${
