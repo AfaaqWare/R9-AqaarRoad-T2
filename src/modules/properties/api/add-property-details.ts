@@ -1,5 +1,5 @@
 import apiClient from "@/services/ApiClient";
-import { AddPropertyDetailsPayload, AddPropertyDetailsResponse } from "../types/AddPropertyDetails-types";
+import { AddPropertyDetailsPayload, AddPropertyDetailsResponse } from "../types/add-property-details.types";
 
 
 export  function AddPropertyDetails(payload:AddPropertyDetailsPayload) {

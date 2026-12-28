@@ -7,36 +7,44 @@ import { Button } from "@/shared/components/ui/button";
 import { ArrowLeft, ArrowRight } from "@/assets/icons/icons";
 import { useTranslations, useLocale } from "next-intl";
 import { useForm } from "react-hook-form";
-import { AddPropertyDetailsPayload } from "../../types/AddPropertyDetails-types";
-import { governorates } from "../../utils/PropertyGovermentas";
-import { usePropertyDetails } from "../../types/AddPropertyDetailsContext";
+import { AddPropertyDetailsPayload } from "../../types/add-property-details.types";
+import { governorates } from "../../utils/property-governorates";
 import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
-export default function Propertydetails() {
-  const t = useTranslations("user.add-property.propertyDetails");
+export default function PropertyDetails() {
+  const t = useTranslations("add-property.propertyDetails");
   const locale = useLocale();
   const isArabic = locale === "ar";
 
   const governorateOptions = governorates.map((governorate) => {
   return {
     label: t(`governorates.${governorate.key}`),
-    value: t(`governorates.${governorate.key}`),
+    value: governorate.key,
   };
 });
-const { propertyDetails, setPropertyDetails } = usePropertyDetails();
 
-  const {register,handleSubmit,control, formState: { errors }, }=useForm<AddPropertyDetailsPayload>({
+  const {register,handleSubmit,control, formState: { errors }, reset}=
+    useForm<AddPropertyDetailsPayload>({
+      defaultValues: {
+        country: "Egypt",
+        areaUnit: "SquareMeter",
+      },
+    })
 
-     defaultValues: propertyDetails ?? {
-      country: "Egypt",
-      areaUnit: "SquareMeter",
-    },
-  })
+  useEffect(() => {
+    const savedData = sessionStorage.getItem("propertyDetails");
+
+    if (savedData) {
+      reset(JSON.parse(savedData));
+    }
+  }, [reset]);
 
   const onsubmit=(data:AddPropertyDetailsPayload)=>{
-    setPropertyDetails(data);
-    router.push("#");
+   sessionStorage.setItem("propertyDetails", JSON.stringify(data));
+   router.push("#");
   }
+
  const router = useRouter();
 
   return (
@@ -115,8 +123,15 @@ const { propertyDetails, setPropertyDetails } = usePropertyDetails();
             register={register("areaSize" ,{
               required: t("validation.areaSizeRequired"),
               setValueAs: (value) => value === "" ? undefined : Number(value),
-            } )}
+              validate: (value) =>
+                (Number.isFinite(value) && value > 0 && value <= 100000) ||
+                t("validation.areaSizeInvalid"),
+              } )}
             error={errors.areaSize?.message}
+            type="number"
+            min={0}
+            max={100000}
+            step="any"
           />
 
           <PropertyDetailsInputBox
@@ -126,7 +141,16 @@ const { propertyDetails, setPropertyDetails } = usePropertyDetails();
             inputclassname="placeholder:ds-text-placeholder"
             register={register("bedroomsCount", {
               setValueAs: (value) => value === "" ? null : Number(value),
-            })}
+              validate: (value) =>
+                value == null ||
+                (Number.isInteger(value) && value >= 0 && value <= 100) ||
+                t("validation.bedroomsInvalid"),
+              })}
+            type="number"
+            min={0}
+            max={100}
+            step={1}
+            error={errors.bedroomsCount?.message}
           />
 
           <PropertyDetailsInputBox
@@ -136,7 +160,16 @@ const { propertyDetails, setPropertyDetails } = usePropertyDetails();
             inputclassname="placeholder:ds-text-placeholder"
             register={register("bathroomsCount"  , {
               setValueAs: (value) => value === "" ? null : Number(value),
+              validate: (value) =>
+                value == null ||
+                (Number.isInteger(value) && value >= 0 && value <= 100) ||
+                t("validation.bathroomsInvalid"),
             })}
+            type="number"
+            min={0}
+            max={100}
+            step={1}
+            error={errors.bathroomsCount?.message}
           />
         </div>
 
@@ -165,7 +198,7 @@ const { propertyDetails, setPropertyDetails } = usePropertyDetails();
             onClick={() => router.back()}
             type="button"
             size="lg"
-            className="ds-bg-field ds-text-primary-500 border ds-border-primary font-semibold ds-text-md px-7 py-6 hover:!bg-[#DCDCDC] transition-colors duration-200"
+            className="ds-bg-field ds-text-primary-500 border ds-border-primary font-semibold ds-text-md px-7 py-6 hover:ds-bg-disabled transition-colors duration-200"
           >
             {isArabic ? (
               <ArrowRight className="size-5" />
@@ -178,7 +211,7 @@ const { propertyDetails, setPropertyDetails } = usePropertyDetails();
           <Button
             type="submit"
             size="lg"
-            className="ds-text-blue-light ds-bg-blue-dark border ds-border-primary ds-text-medium ds-text-md px-7 py-6 flex items-center hover:!bg-[#222D40] transition-colors duration-200"
+            className="ds-text-blue-light ds-bg-blue-dark border ds-border-primary ds-text-medium ds-text-md px-7 py-6 flex items-center hover:bg-blue-dark-hover transition-colors duration-200"
           >
             {t("next")}
             {isArabic ? (

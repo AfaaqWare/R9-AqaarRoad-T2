@@ -12,16 +12,24 @@ interface props{
     register ?:  UseFormRegisterReturn,
     readOnly ?: boolean,
     error?: string;
+    type?: React.HTMLInputTypeAttribute;
+    min?: number;
+    max?: number;
+    step?: number | "any";
 }
 
-export default function PropertyDetailsInputBox({labeltxt,inputplaceholder,className,inputclassname,register ,readOnly,error} :props) {
+export default function PropertyDetailsInputBox({labeltxt,inputplaceholder,className,inputclassname,register ,readOnly,error, type = "text",min,max,step} :props) {
   return (
     <div  className={cn("flex flex-col gap-4 ",className)} >
         <Label className="ds-text-bold ds-text-md">{labeltxt}</Label>
-        <Input className={cn("p-4.5 border-none ds-bg",inputclassname, readOnly && "!bg-gray-100 text-gray-400 cursor-not-allowed focus-visible:ring-0 caret-transparent")} 
+        <Input className={cn("p-4.5 border-none ds-bg",inputclassname, readOnly && "ds-bg-disabled ds-text-placeholder cursor-not-allowed focus-visible:ring-0 caret-transparent")} 
           placeholder={inputplaceholder}  
           {...register}
           readOnly={readOnly}
+          type={type}
+          min={min}
+          max={max}
+          step={step}
         > 
         </Input>
         {error && (

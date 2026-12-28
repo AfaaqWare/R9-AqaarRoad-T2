@@ -47,9 +47,10 @@ export default function PropertyDetailsSelectBox<T extends FieldValues>({
                 <Select value={field.value ?? ""} onValueChange={field.onChange}>
                     <SelectTrigger className="ds-bg ds-text-blue-dark [&_svg]:ds-text-blue-dark w-full cursor-pointer flex-row-reverse border-none p-4.5">
                     <SelectValue
-                        placeholder={selectplaceholder}
-                        className="ds-text-blue-dark text-right"
-                    />
+                      placeholder={selectplaceholder}
+                    >
+                      {options.find((option) => option.value === field.value)?.label}
+                    </SelectValue>
                     </SelectTrigger>
 
                     <SelectContent side="bottom" align="start" alignItemWithTrigger={false}>

@@ -1,10 +1,5 @@
-import AddPropertydetails from '@/modules/user/components/organisms/AddPropertydetails';
-import React from 'react'
+import AddPropertyDetails from "@/modules/properties/components/organisms/AddPropertyDetails";
 
-export default function AddPropertyDetails() {
-  return (
-    <div>
-        <AddPropertydetails />
-    </div>
-  )
+export default function AddPropertyDetailsPage() {
+  return <AddPropertyDetails />;
 }
