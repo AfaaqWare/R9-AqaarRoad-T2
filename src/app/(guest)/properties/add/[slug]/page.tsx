@@ -20,24 +20,20 @@ export default async function AddPropertyStepPage({ params }: { params: Promise<
         {nextSlug ? (
           <Link href={`/properties/add/${nextSlug}`}>
             <StepButton>
-            {t('next')}
+              {t('next')}
               <ArrowLeft size={16} aria-hidden className="ltr:rotate-180" />
             </StepButton>
           </Link>
         ) : (
           <StepButton disabled>{t('publish')}</StepButton>
         )}
-        {previousSlug ? (
+        {previousSlug && (
           <Link href={`/properties/add/${previousSlug}`}>
             <StepButton variant="outline">
               <ArrowRight size={16} aria-hidden className="ltr:rotate-180" />
               {t('previous')}
-              </StepButton>
+            </StepButton>
           </Link>
-        ) : (
-          <div className="hidden">
-            <StepButton variant="outline" disabled>{t('previous')}<ArrowLeft size={16} aria-hidden className="ltr:rotate-180" /></StepButton>
-          </div>
         )}
       </div>
     </section>
