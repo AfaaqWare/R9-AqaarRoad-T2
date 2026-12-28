@@ -580,7 +580,8 @@
     "areaUnitSquareFoot": "ft²",
     "addFavorite": "Add to favorites",
     "removeFavorite": "Remove from favorites",
-    "addedToFavorites": "Added to favorites"
+    "addedToFavorites": "Added to favorites",
+    "favoriteAddError": "Could not add this property to your favorites. Please try again."
   },
   "property": {
     "price": {

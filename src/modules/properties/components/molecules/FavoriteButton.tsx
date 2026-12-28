@@ -40,15 +40,21 @@ export default function FavoriteButton({ propertyId }: Props) {
       if (isFavorited) {
         await removeFavorite.mutateAsync(propertyId);
       } else {
-        await addFavorite.mutateAsync(propertyId);
-        toast.success(t("addedToFavorites"), {
-          duration: 3200,
-          style: {
-            background: "var(--gold-light)",
-            border: "1px solid var(--gold-normal)",
-            color: "var(--gold-dark)",
-          },
-        });
+        const toastId = toast.loading(t("addFavorite"));
+        try {
+          await addFavorite.mutateAsync(propertyId);
+          toast.success(t("addedToFavorites"), {
+            id: toastId,
+            duration: 3200,
+            style: {
+              background: "var(--gold-light)",
+              border: "1px solid var(--gold-normal)",
+              color: "var(--gold-dark)",
+            },
+          });
+        } catch {
+          toast.error(t("favoriteAddError"), { id: toastId });
+        }
       }
     } catch {
       // Mutation state exposes the error; preserve the current favorite state.
