@@ -137,6 +137,10 @@
     --gold-darker: #413a24;
     --gold-focus: #75632d;
 
+    /* Modal review accent bar gradient */
+    --gold-gradient-start: #cf9e4d;
+    --gold-gradient-end: #a66e26;
+
     /* Brand Colors */
     --color-primary: var(--gold-normal);
     --color-primary-hover: var(--gold-normal-hover);
