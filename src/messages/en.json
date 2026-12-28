@@ -579,7 +579,8 @@
     "areaUnitSquareMeter": "m²",
     "areaUnitSquareFoot": "ft²",
     "addFavorite": "Add to favorites",
-    "removeFavorite": "Remove from favorites"
+    "removeFavorite": "Remove from favorites",
+    "addedToFavorites": "Added to favorites"
   },
   "property": {
     "price": {

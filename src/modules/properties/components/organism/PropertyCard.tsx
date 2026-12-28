@@ -31,7 +31,7 @@ export default async function PropertyCard({
         <Badge className="absolute end-3 top-3">
           {type} {p.purpose === "Rent" ? t("forRent") : t("forSale")}
         </Badge>
-        <FavoriteButton propertyId={p.id} initialIsFavorited={p.isFavorited === true} />
+        <FavoriteButton propertyId={p.id} />
         <PriceTag
           price={p.price}
           currency={p.currency}

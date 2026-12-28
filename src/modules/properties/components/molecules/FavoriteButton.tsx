@@ -1,31 +1,55 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo } from "react";
 import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
+import { useAuthStatus } from "@/modules/auth/hooks/useAuthStatus";
+import { CALLBACK_URL_PARAM } from "@/modules/auth/utils/callbackUrl";
+import { useFavorites } from "@/modules/favorite/hooks/useFavorites";
 import { useAddFavorite } from "@/modules/favorite/hooks/useAddFavorite";
 import { useRemoveFavorite } from "@/modules/favorite/hooks/useRemoveFavorite";
 
 interface Props {
   propertyId: string;
-  initialIsFavorited: boolean;
 }
 
-export default function FavoriteButton({ propertyId, initialIsFavorited }: Props) {
+export default function FavoriteButton({ propertyId }: Props) {
   const t = useTranslations("propertiesPage");
-  const [isFavorited, setIsFavorited] = useState(initialIsFavorited);
+  const router = useRouter();
+  const authStatus = useAuthStatus();
+  const { data } = useFavorites({ enabled: authStatus === "authenticated" });
+  const favoritePropertyIds = useMemo(
+    () => new Set(data?.items.map(favorite => favorite.propertyId) ?? []),
+    [data?.items]
+  );
+  const isFavorited = favoritePropertyIds.has(propertyId);
   const addFavorite = useAddFavorite();
   const removeFavorite = useRemoveFavorite();
   const isPending = addFavorite.isPending || removeFavorite.isPending;
 
   async function toggleFavorite() {
+    if (authStatus === "unauthenticated") {
+      const callbackUrl = `${window.location.pathname}${window.location.search}`;
+      router.push(`/signin?${CALLBACK_URL_PARAM}=${encodeURIComponent(callbackUrl)}`);
+      return;
+    }
+    if (authStatus !== "authenticated") return;
     if (isPending) return;
     try {
       if (isFavorited) {
         await removeFavorite.mutateAsync(propertyId);
       } else {
         await addFavorite.mutateAsync(propertyId);
+        toast.success(t("addedToFavorites"), {
+          duration: 3200,
+          style: {
+            background: "var(--gold-light)",
+            border: "1px solid var(--gold-normal)",
+            color: "var(--gold-dark)",
+          },
+        });
       }
-      setIsFavorited(!isFavorited);
     } catch {
       // Mutation state exposes the error; preserve the current favorite state.
     }
