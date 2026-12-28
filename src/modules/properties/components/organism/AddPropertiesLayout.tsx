@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
-import ProperitesHero from '@/modules/guest/components/organisms/addProperites/ProperitesHero';
-import AdvicesBanner from '@/modules/guest/components/organisms/addProperites/AdvicesBanner';
-import AddSteps from '@/modules/guest/components/organisms/addProperites/AddSteps';
+import ProperitesHero from '@/modules/properties/components/molecules/ProperitesHero';
+import AdvicesBanner from '@/modules/properties/components/molecules/AdvicesBanner';
+import AddSteps from '@/modules/properties/components/molecules/AddSteps';
 
 export default function AddPropertiesLayout({ children }: { children: ReactNode }) {
   return (

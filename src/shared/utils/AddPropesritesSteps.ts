@@ -1,2 +1,1 @@
-
-export const AddPropertiesSteps = ['نوع العقار', 'تفاصيل العقار', 'الصور و الوسائط', 'السعر و التواصل'];
+export const AddPropertiesSteps = ['type', 'details', 'media', 'price'] as const;

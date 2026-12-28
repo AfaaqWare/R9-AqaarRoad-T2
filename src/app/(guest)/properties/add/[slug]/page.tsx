@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { getTranslations } from 'next-intl/server';
 import StepButton from '@/modules/properties/components/atoms/StepButton';
-import { AddPropertiesSteps } from '@/shared/utils/AddPropesritesSteps';
 
 const stepSlugs = ['type', 'details', 'media', 'price'] as const;
 
@@ -10,27 +10,33 @@ export default async function AddPropertyStepPage({ params }: { params: Promise<
   const { slug } = await params;
   const currentIndex = stepSlugs.indexOf(slug as (typeof stepSlugs)[number]);
   if (currentIndex === -1) notFound();
-
+  const t = await getTranslations('property.add.navigation');
   const previousSlug = stepSlugs[currentIndex - 1];
   const nextSlug = stepSlugs[currentIndex + 1];
 
   return (
-    <section className="">
-      <div className="mt-6 flex items-center justify-between gap-4">
+    <section>
+      <div className="mt-6 flex flex-row-reverse items-center justify-between gap-4">
         {nextSlug ? (
           <Link href={`/properties/add/${nextSlug}`}>
-            <StepButton><ArrowRight size={16} aria-hidden className="ltr:rotate-180" />التالي</StepButton>
+            <StepButton>
+            {t('next')}
+              <ArrowLeft size={16} aria-hidden className="ltr:rotate-180" />
+            </StepButton>
           </Link>
         ) : (
-          <StepButton disabled>نشر الإعلان</StepButton>
+          <StepButton disabled>{t('publish')}</StepButton>
         )}
         {previousSlug ? (
           <Link href={`/properties/add/${previousSlug}`}>
-            <StepButton variant="outline">السابق<ArrowLeft size={16} aria-hidden className="ltr:rotate-180" /></StepButton>
+            <StepButton variant="outline">
+              <ArrowRight size={16} aria-hidden className="ltr:rotate-180" />
+              {t('previous')}
+              </StepButton>
           </Link>
         ) : (
-          <div className='hidden'>
-          <StepButton  variant="outline" disabled>??????<ArrowLeft size={16} aria-hidden className="ltr:rotate-180" /></StepButton>
+          <div className="hidden">
+            <StepButton variant="outline" disabled>{t('previous')}<ArrowLeft size={16} aria-hidden className="ltr:rotate-180" /></StepButton>
           </div>
         )}
       </div>

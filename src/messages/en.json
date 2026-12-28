@@ -494,6 +494,47 @@
     }
   },
   "property": {
+    "add": {
+      "formTitle": "Add a property",
+      "hero": {
+        "badge": "List your property for free",
+        "title": "Add your property now",
+        "description": "Join thousands of advertisers on Aqar Road and reach millions of property seekers across Egypt."
+      },
+      "steps": {
+        "type": "Property type",
+        "details": "Property details",
+        "media": "Photos and media",
+        "price": "Price and contact"
+      },
+      "navigation": {
+        "next": "Next",
+        "previous": "Previous",
+        "publish": "Publish listing"
+      },
+      "advice": {
+        "title": "Tips for a successful listing",
+        "imageAlt": "House",
+        "items": {
+          "1": {
+            "title": "Add clear, high-quality photos",
+            "description": "Show the property from multiple angles"
+          },
+          "2": {
+            "title": "Provide accurate details",
+            "description": "A fair price improves your chances of selling"
+          },
+          "3": {
+            "title": "Write a clear description",
+            "description": "Highlight details that attract attention"
+          },
+          "4": {
+            "title": "Respond to inquiries",
+            "description": "Share clear information and reply quickly"
+          }
+        }
+      }
+    },
     "price": {
       "title": "Price",
       "total": "Total price (EGP)",
