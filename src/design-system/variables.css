@@ -167,6 +167,7 @@
     --color-bg-dev: #ded9c9;
     --color-bg-heart: #f5f2e859;
     --color-bg-price: #cbbfb2;
+    --color-bg-field: rgba(235, 235, 235, 0.4);
 
     /* Status Colors */
     --color-success: #16a34a;
@@ -186,6 +187,7 @@
     --color-text-primary-500: #5e5d5d;
     --color-error: #ef4444;
     --color-text-header: #27282a;
+    --text-placeholder: #99a1af;
 
     /* Dashboard */
     --color-stats-teal: #00b7c1;
