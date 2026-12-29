@@ -109,6 +109,12 @@
   .ds-bg-dev {
     background-color: var(--color-bg-dev);
   }
+  .ds-bg-field-opacity {
+    background-color: var(--color-bg-field);
+  }
+  .ds-bg-field {
+    background-color: var(--color-field);
+  }
 }
 /* ========== Custom utilities ========== */
 /* Defined with `@utility` (not `@layer utilities`) so Tailwind IntelliSense
@@ -224,6 +230,9 @@
 .ds-bg-icon {
   background-color: var(--blue-light-hover);
 }
+.ds-bg-gold-active {
+  background-color: var(--gold-dark-active);
+}
 
 /* ================= Survey status ================= */
 .ds-bg-status-draft {
@@ -294,6 +303,12 @@
 }
 .ds-color-blue-text {
   color: var(--blue-text);
+}
+.ds-text-blue-light {
+  color: var(--blue-light-hover);
+}
+.ds-text-placeholder {
+  color: var(--text-placeholder);
 }
 /* ================= Status ================= */
 @utility ds-bg-success {
@@ -619,7 +634,6 @@
     max-width: 1400px;
   }
 }
-
 
 @utility flexSection {
   display: flex;
