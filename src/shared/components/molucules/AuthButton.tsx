@@ -4,7 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { Bell, Heart, LogOut, UserRound } from "@/assets/icons/icons";
-import { logout } from "@/shared/utils/logout";
+import { useLogout } from "@/modules/auth/hooks/useLogout";
+import { TokenService } from "@/services/tokenService";
+import { toast } from "sonner";
 
 type Props = {
   className?: string;
@@ -22,6 +24,7 @@ export default function AuthButton({
   const t = useTranslations("navbar");
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const logoutMutation = useLogout();
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -108,15 +111,20 @@ export default function AuthButton({
             role="menuitem"
             tabIndex={isMenuOpen ? 0 : -1}
             className="flex w-full cursor-pointer items-center gap-2 rounded-sm px-3 py-2 text-start text-sm text-destructive transition-colors hover:bg-primary-300 focus-visible:bg-primary-300 focus-visible:outline-none"
-            onClick={() =>
-              logout({
-                successMessage: t("logoutSuccess"),
-                onComplete: () => {
-                  setIsMenuOpen(false);
-                  onClick?.();
+            disabled={logoutMutation.isPending}
+            onClick={() => {
+              logoutMutation.mutate(
+                { refreshToken: TokenService.getRefreshToken() ?? "" },
+                {
+                  onSuccess: () => {
+                    setIsMenuOpen(false);
+                    onClick?.();
+                    toast.success(t("logoutSuccess"));
+                    window.setTimeout(() => window.location.reload(), 1200);
+                  },
                 },
-              })
-            }
+              );
+            }}
           >
             <LogOut size={16} aria-hidden="true" />
             {t("logout")}

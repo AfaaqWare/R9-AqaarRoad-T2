@@ -13,6 +13,7 @@ export function useSignIn() {
         options: {
             onSuccess: (response) => {
                 TokenService.setToken(response.accessToken)
+                if (response.refreshToken) TokenService.setRefreshToken(response.refreshToken)
                 router.push(getCallbackUrlFromLocation())
             },
         }

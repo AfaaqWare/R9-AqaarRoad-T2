@@ -13,7 +13,7 @@ import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 export default function PropertyDetails() {
-  const t = useTranslations("add-property.propertyDetails");
+  const t = useTranslations("property.propertyDetails");
   const locale = useLocale();
   const isArabic = locale === "ar";
 
