@@ -1,4 +1,4 @@
-import axios, { type AxiosInstance } from "axios";
+import axios, { type AxiosInstance, type AxiosError, type AxiosRequestConfig } from "axios";
 import { ENV } from "@/config/env";
 import { TokenService } from "@/services/tokenService";
 
@@ -22,5 +22,67 @@ axiosInstance.interceptors.request.use((config) => {
 
   return config;
 });
+
+// Response interceptor to handle token refresh on 401
+axiosInstance.interceptors.response.use(
+  (response) => response,
+  async (error: AxiosError) => {
+    const originalRequest = error.config as AxiosRequestConfig & {
+      _retry?: boolean;
+    };
+
+    // If we got a 401 and haven't retried yet
+    if (
+      error.response?.status === 401 &&
+      !originalRequest?._retry
+    ) {
+      originalRequest._retry = true;
+
+      const refreshToken = TokenService.getRefreshToken();
+      if (!refreshToken) {
+        // No refresh token, logout and reject
+        TokenService.removeToken();
+        TokenService.removeRefreshToken();
+        return Promise.reject(error);
+      }
+
+      try {
+        // Refresh the access token using the refresh token endpoint
+        const response = await axiosInstance.post<{
+          accessToken: string;
+          refreshToken?: string;
+        }>("/api/auth/refresh-token", {
+          refreshToken,
+        });
+
+        const { accessToken, refreshToken: newRefreshToken } = response.data;
+
+        // Update tokens in cookie storage
+        TokenService.setToken(accessToken);
+        if (newRefreshToken) {
+          TokenService.setRefreshToken(newRefreshToken);
+        }
+
+        // Retry the original request with new access token
+        const retryConfig = {
+          ...originalRequest,
+          headers: {
+            ...originalRequest.headers,
+            Authorization: `Bearer ${accessToken}`,
+          },
+        } as AxiosRequestConfig;
+
+        return axiosInstance(retryConfig);
+      } catch (refreshError) {
+        // Refresh failed (invalid/expired refresh token) - logout user
+        TokenService.removeToken();
+        TokenService.removeRefreshToken();
+        return Promise.reject(refreshError);
+      }
+    }
+
+    return Promise.reject(error);
+  }
+);
 
 export default axiosInstance;
