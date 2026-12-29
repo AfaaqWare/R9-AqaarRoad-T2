@@ -54,6 +54,71 @@
         "message": "يجب أن يتكون رمز التحقق من 5 أرقام"
       }
     },
+    "register": {
+      "title": "ابدأ رحلتك معنا",
+      "description": "أنشئ حسابك الآن واستكشف مجموعة متنوعة من العقارات بسهولة وأمان",
+      "firstName": "الاسم الأول",
+      "firstNamePlaceholder": "أدخل اسمك الأول",
+      "firstNameRequired": "الاسم الأول مطلوب",
+      "lastName": "اسم العائلة",
+      "lastNamePlaceholder": "أدخل اسم العائلة",
+      "lastNameRequired": "اسم العائلة مطلوب",
+      "nameMinLength": "يجب ألا يقل الاسم عن حرفين",
+      "nameMaxLength": "يجب ألا يزيد الاسم عن 30 حرفًا",
+      "role": "نوع الحساب",
+      "rolePlaceholder": "اختر نوع الحساب",
+      "buyer": "مشتري",
+      "seller": "بائع",
+      "roleRequired": "يرجى اختيار نوع الحساب",
+      "username": "انشاء حساب المستخدم",
+      "usernamePlaceholder": "اسم المستخدم",
+      "usernameRequired": "اسم المستخدم مطلوب",
+      "usernameMinLength": "يجب ألا يقل اسم المستخدم عن 3 أحرف",
+      "usernameMaxLength": "يجب ألا يزيد اسم المستخدم عن 30 حرفًا",
+      "usernameOnlySpaces": "لا يمكن أن يحتوي اسم المستخدم على مسافات فقط",
+      "nationalId": "الرقم القومي",
+      "nationalIdPlaceholder": "كما هو موضح في بطاقة الرقم القومي",
+      "nationalIdRequired": "الرقم القومي مطلوب",
+      "nationalIdInvalid": "يجب أن يتكون الرقم القومي من 14 رقمًا بالضبط",
+      "email": "البريد الإلكتروني",
+      "emailPlaceholder": "user@example.com",
+      "emailRequired": "البريد الإلكتروني مطلوب",
+      "emailInvalid": "عنوان البريد الإلكتروني غير صالح",
+      "phoneNumber": "رقم الهاتف",
+      "phonePlaceholder": "01012345678",
+      "phoneRequired": "رقم الهاتف مطلوب",
+      "phoneInvalid": "رقم الهاتف المصري غير صالح",
+      "password": "كلمة المرور",
+      "passwordPlaceholder": "كلمة المرور",
+      "passwordRequired": "كلمة المرور مطلوبة",
+      "passwordMinLength": "يجب ألا تقل كلمة المرور عن 8 أحرف",
+      "passwordMaxLength": "يجب ألا تزيد كلمة المرور عن 12 حرفًا",
+      "passwordLetters": "يجب أن تحتوي على حرف كبير وحرف صغير",
+      "passwordNumber": "يجب أن تحتوي على رقم",
+      "passwordSymbol": "يجب أن تحتوي على رمز خاص",
+      "confirmPassword": "تأكيد كلمة المرور",
+      "confirmPasswordPlaceholder": "أعد إدخال كلمة المرور",
+      "confirmPasswordRequired": "تأكيد كلمة المرور مطلوب",
+      "passwordMismatch": "كلمتا المرور غير متطابقتين",
+      "passwordMatch": "كلمتا المرور متطابقتان",
+      "terms": "أوافق على الشروط والأحكام",
+      "registerButton": "إنشاء حساب",
+      "registerLoading": "جارٍ إنشاء الحساب...",
+      "registerSuccess": "تم إنشاء الحساب بنجاح.",
+      "registerError": "حدث خطأ أثناء إنشاء الحساب. يرجى المحاولة مرة أخرى.",
+      "or": "أو",
+      "googleRegister": "التسجيل باستخدام Google",
+      "appleRegister": "التسجيل باستخدام Apple",
+      "googleUnavailable": "التسجيل باستخدام Google غير متاح حاليًا",
+      "appleUnavailable": "التسجيل باستخدام Apple غير متاح حاليًا",
+      "alreadyHaveAccount": "لديك حساب بالفعل؟",
+      "login": "تسجيل الدخول",
+      "backHome": "العودة إلى الصفحة الرئيسية",
+      "showPassword": "إظهار كلمة المرور",
+      "hidePassword": "إخفاء كلمة المرور",
+      "showConfirmPassword": "إظهار تأكيد كلمة المرور",
+      "hideConfirmPassword": "إخفاء تأكيد كلمة المرور"
+    },
     "layout": {
       "signInTitle": "مرحبا بعودتك",
       "signInSubtitle": "سجل دخول للوصول إلى حسابك و إستكمال رحلتك عن منزلك المثالي",
@@ -546,7 +611,122 @@
       }
     }
   },
+  "propertiesPage": {
+    "filter": {
+      "location": "المدينة / المنطقة",
+      "allAreas": "كل المناطق",
+      "purpose": "الغرض",
+      "anyPurpose": "بيع وإيجار",
+      "sale": "للبيع",
+      "rent": "للإيجار",
+      "type": "نوع العقار",
+      "allTypes": "كل الأنواع",
+      "bedrooms": "غرف النوم",
+      "anyBedrooms": "أي عدد",
+      "currency": "العملة",
+      "allCurrencies": "كل العملات",
+      "egp": "جنيه مصري",
+      "sar": "ريال سعودي",
+      "minPrice": "أقل سعر",
+      "maxPrice": "أعلى سعر",
+      "noLimit": "بدون حد",
+      "searching": "جاري البحث...",
+      "search": "بحث",
+      "clear": "مسح",
+      "priceCurrencyRequired": "اختر العملة قبل تحديد نطاق السعر."
+    },
+    "results": {
+      "rent": "للإيجار",
+      "sale": "للبيع",
+      "available": "متاح",
+      "count": "{count, plural, zero {لا توجد عقارات} one {عقار واحد} two {عقاران} few {# عقارات} many {# عقاراً} other {# عقار}}",
+      "error": "تعذّر تحميل العقارات حالياً.",
+      "heading": "{purpose, select, available {{count, plural, zero {لا توجد عقارات متاحة} one {عقار واحد متاح} two {عقاران متاحان} few {{countDisplay} عقارات متاحة} many {{countDisplay} عقاراً متاحاً} other {{countDisplay} عقار متاح}}} rent {{count, plural, zero {لا توجد عقارات للإيجار} one {عقار واحد للإيجار} two {عقاران للإيجار} few {{countDisplay} عقارات للإيجار} many {{countDisplay} عقاراً للإيجار} other {{countDisplay} عقار للإيجار}}} sale {{count, plural, zero {لا توجد عقارات للبيع} one {عقار واحد للبيع} two {عقاران للبيع} few {{countDisplay} عقارات للبيع} many {{countDisplay} عقاراً للبيع} other {{countDisplay} عقار للبيع}}} other {{count, plural, other {{countDisplay} عقار}}}}"
+    },
+    "empty": "لا توجد عقارات مطابقة لبحثك. جرّب تغيير الفلاتر.",
+    "sort": "ترتيب حسب",
+    "sortNewest": "الأحدث",
+    "sortPriceAsc": "السعر: من الأقل",
+    "sortPriceDesc": "السعر: من الأعلى",
+    "sortAreaDesc": "المساحة: الأكبر",
+    "previous": "الصفحة السابقة",
+    "next": "الصفحة التالية",
+    "pages": "الصفحات",
+    "bathrooms": "{count, plural, zero {لا توجد حمّامات} one {حمّام واحد} two {حمّامان} few {# حمّامات} many {# حمّاماً} other {# حمّام}}",
+    "bedroomsUnit": "{count, plural, zero {لا توجد غرف} one {غرفة واحدة} two {غرفتان} few {# غرف} many {# غرفة} other {# غرفة}}",
+    "monthly": "شهري",
+    "yearly": "سنوي",
+    "daily": "يومي",
+    "weekly": "أسبوعي",
+    "forRent": "للإيجار",
+    "forSale": "للبيع",
+    "metadataTitle": "عقارات للبيع والإيجار",
+    "metadataDescription": "تصفّح العقارات المعروضة للبيع والإيجار على عقار رود.",
+    "areaUnit": "م²",
+    "areaUnitSquareMeter": "م²",
+    "areaUnitSquareFoot": "قدم²",
+    "addFavorite": "أضف إلى المفضلة",
+    "removeFavorite": "إزالة من المفضلة",
+    "addedToFavorites": "تمت الإضافة إلى المفضلة",
+    "favoriteAddError": "تعذرت إضافة العقار إلى المفضلة. حاول مرة أخرى."
+  },
   "property": {
+    "add": {
+      "formTitle": "إضافة عقار",
+      "hero": {
+        "badge": "أضف عقارك مجاناً",
+        "title": "أضف عقارك الآن",
+        "description": "انضم لآلاف المعلنين على منصة عقار رود وصل لملايين الباحثين عن العقارات في مصر"
+      },
+      "steps": {
+        "type": "نوع العقار",
+        "details": "تفاصيل العقار",
+        "media": "الصور والوسائط",
+        "price": "السعر والتواصل"
+      },
+      "navigation": {
+        "next": "التالي",
+        "previous": "السابق",
+        "publish": "نشر الإعلان"
+      },
+      "advice": {
+        "title": "نصائح لإعلان ناجح",
+        "imageAlt": "منزل",
+        "items": {
+          "1": {
+            "title": "أضف صوراً واضحة وعالية الجودة",
+            "description": "صور واضحة من زوايا متعددة"
+          },
+          "2": {
+            "title": "حدد بيانات دقيقة",
+            "description": "سعر مناسب يزيد من فرص البيع"
+          },
+          "3": {
+            "title": "اكتب وصفاً دقيقاً",
+            "description": "وضح تفاصيل تجذب الاهتمام"
+          },
+          "4": {
+            "title": "استجب للاستفسارات",
+            "description": "معلومات محددة وسريعة للتواصل"
+          }
+        }
+      }
+    },
+    "typeStep": {
+      "listingType": "نوع الإعلان؟",
+      "listingTypeDescription": "هل تريد بيع أو الإيجار؟",
+      "rent": "إيجار",
+      "sale": "بيع",
+      "propertyType": "نوع العقار",
+      "propertyTypeDescription": "اختر نوع العقار الذي تريد إضافته",
+      "apartment": "شقة",
+      "villa": "فيلا",
+      "office": "مكتب",
+      "commercialShop": "محل تجاري",
+      "land": "أرض",
+      "compound": "كمبوند",
+      "next": "التالي"
+    },
     "price": {
       "title": "السعر",
       "total": "السعر الإجمالي (ج.م)",
