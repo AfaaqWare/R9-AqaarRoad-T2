@@ -1,10 +1,14 @@
 import { useApiQuery } from "@/shared/hooks/useApiQuery";
+import { useAuthStatus } from "@/modules/auth/hooks/useAuthStatus";
 import { FavoritePropertyResponse } from "../types/favoite.types";
-import { ApiFavoriteProperty } from "../api/favorite-api";
+import { ApiAllFavoriteProperties } from "../api/favorite-api";
 
-export function useFavorites() {
+export function useFavorites(options: { enabled?: boolean } = {}) {
+  const authStatus = useAuthStatus();
+
   return useApiQuery<FavoritePropertyResponse>({
     queryKey: ["favorites"],
-    queryFn: ApiFavoriteProperty,
+    queryFn: ApiAllFavoriteProperties,
+    options: { enabled: authStatus === "authenticated" && (options.enabled ?? true) },
   });
 }
