@@ -35,6 +35,9 @@ yarn-error.log*
 # Commit the template, keep personal env files out of git
 !.env.example
 
+AGENT.md
+
+
 # vercel
 .vercel
 

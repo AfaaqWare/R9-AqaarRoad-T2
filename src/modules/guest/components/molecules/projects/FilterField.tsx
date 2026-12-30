@@ -7,7 +7,8 @@ export function FilterField({
     value,
     placeholder,
     options,
-    registration
+    registration,
+    onValueChange,
 }: FilterFieldProps) {
     return (
         <div className="flex flex-col gap-2">
@@ -20,6 +21,7 @@ export function FilterField({
                 placeholder={placeholder}
                 options={options}
                 registration={registration}
+                onValueChange={onValueChange}
             />
         </div>
     );
