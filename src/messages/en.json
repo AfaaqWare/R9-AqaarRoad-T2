@@ -784,5 +784,22 @@
       "publish": "Publish listing",
       "priceRequired": "Please enter the price"
     }
+  },
+  "appointment": {
+    "review": {
+      "title": "Review booking details",
+      "subtitle": "Check the appointment details before confirming the booking",
+      "appointmentDetails": "Appointment details",
+      "contactInfo": "Contact information",
+      "service": "Service",
+      "date": "Date",
+      "time": "Time",
+      "name": "Name",
+      "phone": "Phone",
+      "email": "Email",
+      "confirm": "Confirm booking",
+      "confirming": "Confirming booking...",
+      "edit": "Edit details"
+    }
   }
 }
