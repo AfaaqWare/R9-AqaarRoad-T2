@@ -573,6 +573,19 @@
         }
       }
     },
+    "messages": {
+      "title": "Messages",
+      "search": "Search conversations...",
+      "empty": "No conversations yet",
+      "noMessages": "No messages in this conversation",
+      "placeholder": "Type your message here...",
+      "send": "Send",
+      "loading": "Loading conversations...",
+      "deletedMessage": "This message was deleted",
+      "mediaMessage": "Media message",
+      "messagesLoading": "Loading messages...",
+      "error": "Something went wrong. Please try again."
+    },
     "favorites": {
       "property-filters": {
         "all": "all",

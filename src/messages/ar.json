@@ -573,6 +573,19 @@
         }
       }
     },
+    "messages": {
+      "title": "الرسائل",
+      "search": "ابحث عن محادثة...",
+      "empty": "لا توجد محادثات حتى الآن",
+      "noMessages": "لا توجد رسائل في هذه المحادثة",
+      "placeholder": "اكتب رسالتك هنا...",
+      "send": "إرسال",
+      "loading": "جارٍ تحميل المحادثات...",
+      "deletedMessage": "تم حذف هذه الرسالة",
+      "mediaMessage": "رسالة وسائط",
+      "messagesLoading": "جارٍ تحميل الرسائل...",
+      "error": "حاول مرة اخري"
+    },
     "favorites": {
       "property-filters": {
         "all": "الكل",
