@@ -722,5 +722,109 @@
       "publish": "Publish listing",
       "priceRequired": "Please enter the price"
     }
+  },
+  "appointments": {
+    "hero": {
+      "title": "Book Your Appointment Now",
+      "subtitle": "Connect with our real estate experts for personalized assistance on your property journey",
+      "imageAlt": "Book an appointment with Aqar Road experts"
+    },
+    "services": {
+      "title": "What Service Do You Need?",
+      "subtitle": "Choose the appointment type that best fits your needs",
+      "items": {
+        "valuation": {
+          "title": "Property Valuation",
+          "description": "Professional assessment of your property's market value"
+        },
+        "visit": {
+          "title": "Property Visit",
+          "description": "Tour the property in person with one of our experts"
+        },
+        "consultation": {
+          "title": "Real Estate Consultation",
+          "description": "Get expert advice on your investment decision"
+        },
+        "legalReview": {
+          "title": "Legal Review",
+          "description": "Document verification and transaction safety assurance"
+        }
+      }
+    },
+    "methods": {
+      "legend": "Meeting Method",
+      "VideoCall": "Video Call",
+      "PhoneCall": "Phone Call",
+      "InPerson": "On-Site"
+    },
+    "calendar": {
+      "title": "Choose a Time",
+      "subtitle": "Available appointments throughout the month",
+      "prevMonth": "Previous month",
+      "nextMonth": "Next month",
+      "booked": "Booked",
+      "selected": "Selected",
+      "timeSlotLabel": "Select a 1-hour time slot",
+      "pickDayFirst": "Please select an available day from the calendar first to choose a time."
+    },
+    "form": {
+      "title": "Booking Details",
+      "subtitle": "Send us a message",
+      "fullName": "Full Name",
+      "fullNamePlaceholder": "Mohamed Ahmed",
+      "phone": "Phone Number",
+      "phonePlaceholder": "01*********",
+      "email": "Email Address",
+      "emailPlaceholder": "email@example.com",
+      "notes": "Additional Notes (Optional)",
+      "notesPlaceholder": "Write your notes here",
+      "submit": "Confirm Appointment",
+      "submitting": "Confirming appointment...",
+      "validation": {
+        "fullNameRequired": "Please enter your full name",
+        "fullNameMin": "Name must be at least 2 characters",
+        "phoneRequired": "Please enter your phone number",
+        "phoneInvalid": "Please enter a valid phone number",
+        "emailRequired": "Please enter your email address",
+        "emailInvalid": "Please enter a valid email address",
+        "methodRequired": "Please select a meeting method"
+      }
+    },
+    "features": {
+      "srTitle": "Appointment Booking Benefits",
+      "items": {
+        "fastBooking": {
+          "title": "Fast & Easy Booking",
+          "description": "Simple steps to book an appointment"
+        },
+        "flexibleSchedule": {
+          "title": "Flexible Scheduling",
+          "description": "Choose the time that suits you all week long"
+        },
+        "certifiedExperts": {
+          "title": "Certified Experts",
+          "description": "Our team of experts is ready to assist you with top service"
+        },
+        "followUpConfirmation": {
+          "title": "Follow-Up & Confirmation",
+          "description": "We will confirm your appointment via phone or email"
+        }
+      }
+    },
+    "errors": {
+      "dateRequired": "Please select a date and time slot from the calendar",
+      "authRequired": "Please sign in first to complete booking your appointment",
+      "inquiryRequired": "Booking requires a linked property inquiry. Please start booking from a property or inquiry page.",
+      "submitFailed": "Could not confirm the appointment. Please try again"
+    },
+    "messages": {
+      "bookingConfirmed": "Your appointment has been booked successfully"
+    },
+    "missingProperty": {
+      "title": "Please Select a Property First",
+      "description": "To book a viewing or consultation appointment, please choose a property from our listings first and then proceed to booking.",
+      "browseProperties": "Browse Properties",
+      "submitError": "Cannot complete booking without selecting a property."
+    }
   }
 }
