@@ -39,10 +39,6 @@ hover:after:w-full
       <Link href="/about" onClick={onLinkClick} className={linkStyle}>
         {t("about")}
       </Link>
-
-      <Link href="/appointments" onClick={onLinkClick} className={linkStyle}>
-        {t("appointments")}
-      </Link>
     </div>
   );
 }

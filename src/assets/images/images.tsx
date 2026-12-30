@@ -49,6 +49,8 @@ import termsHeroImage from "@/assets/images/Terms-Hero.png";
 // Add PRopreties
 import AddProperitesHeroImage from "@/assets/images/AddProperitesHero.jpg";
 import house from "@/assets/images/house.png";
+// Appointments page
+import appointmentHero from "./appointment-hero.jpg";
 
 export {
   team1,
@@ -89,5 +91,6 @@ export {
 	contactMap,
   termsHeroImage,
   AddProperitesHeroImage,
-  house
+  house,
+  appointmentHero
 };
