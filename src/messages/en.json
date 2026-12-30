@@ -422,6 +422,14 @@
         "title": "Real Estate Projects",
         "description": "Discover the latest and most important real estate investment and residential projects in Egypt. We gather the best real estate developers in one place for you to find your next destination."
       },
+      "length": {
+        "title": "Available Projects"
+      },
+      "pagination": {
+        "pages": "Project pages",
+        "previous": "Previous page",
+        "next": "Next page"
+      },
       "selectPanel": {
         "city": "City / Region",
         "allCities": "All Cities",

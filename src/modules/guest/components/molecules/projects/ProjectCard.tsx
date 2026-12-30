@@ -1,11 +1,11 @@
-import { ProjectCardProps } from "@/modules/guest/types/projects/types";
+import { Property } from "@/modules/properties/types/property-types";
 import { Card, CardContent } from "@/shared/components/ui/card";
 import { MapPin } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 import Link from "next/link";
 
-export default async function ProjectCard({ project }: { project: ProjectCardProps }) {
+export default async function ProjectCard({ project }: { project: Property }) {
     const t = await getTranslations('guest.projects.projectCard')
     return (
         <Card className="h-full gap-0 overflow-hidden rounded-2xl border border-gold bg-card py-0 shadow-none ring-0 transition-shadow duration-300 group-hover:shadow-lg">
@@ -37,7 +37,7 @@ export default async function ProjectCard({ project }: { project: ProjectCardPro
                     <div className="flex items-center gap-2">
                         <MapPin className="size-4" />
                         <span className="text-[14px] font-semibold text-field-text">
-                            {project.location}
+                            {project.city}
                         </span>
                     </div>
 

@@ -8,6 +8,7 @@ export interface FilterSelectProps {
     options: Option[];
     name: string;
     registration?: UseFormRegisterReturn;
+    onValueChange?: (value: string | null) => void;
 }
 
 export interface FilterFieldProps {
@@ -17,6 +18,7 @@ export interface FilterFieldProps {
     placeholder: string;
     options: { value: string; label: string }[]; 
     registration?: UseFormRegisterReturn;
+    onValueChange?: (value: string | null) => void;
 }
 
 
@@ -27,7 +29,14 @@ export interface FormValues {
     projectStatus: string;
 }
 
-export type ProjectCardProps = {
+export interface ProjectPagination {
+    page: number;
+    pageSize: number;
+    totalCount: number;
+    totalPages: number;
+}
+
+export interface ProjectCardProps {
     id: string
     primaryImage: string
     price: number

@@ -6,11 +6,12 @@ export function FilterSelect({
     placeholder,
     options,
     name,
-    registration
+    registration,
+    onValueChange,
 }: FilterSelectProps) {
     return (
-        <Select name={name} value={value} modal={false} >
-            <SelectTrigger className="w-full rounded-md  p-5 border-gold bg-field text-sm font-semibold data-placeholder:text-gold-dark ">
+        <Select name={name} value={value || null} onValueChange={onValueChange} modal={false} >
+            <SelectTrigger  className="w-full rounded-md  p-5 border-gold bg-field text-sm font-semibold data-placeholder:text-gold-dark ">
                 <SelectValue placeholder={placeholder} />
             </SelectTrigger>
             <SelectContent align="end" {...registration}
