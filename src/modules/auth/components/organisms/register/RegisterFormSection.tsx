@@ -6,7 +6,7 @@ import { Apple } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useForm, useWatch } from "react-hook-form";
 
-import type { RegisterRequest, SignupResponse } from "@/modules/auth/types/register.types";
+import type { RegisterRequest } from "@/modules/auth/types/register.types";
 import type { RegisterFormValues } from "@/modules/auth/types/register-form.types";
 
 import useRegister from "@/modules/auth/hooks/useRegister";

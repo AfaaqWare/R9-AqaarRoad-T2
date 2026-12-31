@@ -12,7 +12,7 @@ import { emailConfirmation, resendemailConfirmation } from "../api/email-confirm
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { TokenService } from "@/services/tokenService";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { OtpFormValues } from "../types/otptypes";
 import { AxiosError } from "axios";
 import { useLocale, useTranslations } from "next-intl";
