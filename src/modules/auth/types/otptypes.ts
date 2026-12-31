@@ -5,20 +5,13 @@ export interface OtpFormValues {
 
 // otpinfo
 export interface OtpinfoProps {
+  translationNamespace: string;
   token: string;
   onTokenChange: (value: string) => void;
 
-  onKeyDown: (
-    e: React.KeyboardEvent<HTMLInputElement>,
-    index: number
-  ) => void;
+  onKeyDown: (e: React.KeyboardEvent<HTMLInputElement>, index: number) => void;
 
-  onPaste: (
-    e: React.ClipboardEvent<HTMLInputElement>
-  ) => void;
+  onPaste: (e: React.ClipboardEvent<HTMLInputElement>) => void;
 
-  inputRefs: React.MutableRefObject<
-    (HTMLInputElement | null)[]
-  >;
+  inputRefs: React.MutableRefObject<(HTMLInputElement | null)[]>;
 }
-

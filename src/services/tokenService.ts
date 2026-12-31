@@ -42,14 +42,12 @@ export const TokenService = {
       sameSite: "strict",
     });
   },
-
   getResetEmail() {
     return Cookies.get(RESET_EMAIL_KEY);
   },
   removeResetEmail() {
     Cookies.remove(RESET_EMAIL_KEY);
   },
-
   // Reset password OTP
   setResetToken(token: string, expiresDays = 1) {
     Cookies.set(RESET_TOKEN_KEY, token, {
@@ -58,11 +56,9 @@ export const TokenService = {
       sameSite: "strict",
     });
   },
-
   getResetToken() {
     return Cookies.get(RESET_TOKEN_KEY);
   },
-
   removeResetToken() {
     Cookies.remove(RESET_TOKEN_KEY);
   },

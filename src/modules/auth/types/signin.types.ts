@@ -4,6 +4,6 @@ export interface SignInRequest {
 }
 
 export interface SignInResponse {
-  accessToken: string;
+  token: string;
   refreshToken?: string;
 }
