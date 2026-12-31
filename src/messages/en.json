@@ -156,7 +156,23 @@
       "showPassword": "Show Password",
       "hidePassword": "Hide Password",
       "showConfirmPassword": "Show Password Confirmation",
-      "hideConfirmPassword": "Hide Password Confirmation"
+      "hideConfirmPassword": "Hide Password Confirmation",
+      "otp": {
+        "title": "Email Confirmation",
+        "description": "We sent a 5-digit code to your email",
+        "resendQuestion": "Didn't receive the code?",
+        "resendCountdown": "Resend after",
+        "resend": "Resend the code",
+        "confirm": "Confirm your account",
+        "required": "Verification code required",
+        "message": "The verification code must consist of 5 numbers",
+        "changeContact": "Return to Signup Page",
+        "registerSuccess": "Registration successful. Please check your email to confirm your account.",
+        "confirmSuccess": "Email confirmed successfully.",
+        "invalidCodeError": "The confirmation code is invalid or has expired.",
+        "resendSuccess": "Verification code resent to your email.",
+        "resendError": "Failed to resend code, please try again."
+      }
     },
     "layout": {
       "signInTitle": "Welcome back",

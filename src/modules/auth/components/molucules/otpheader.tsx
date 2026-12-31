@@ -1,28 +1,37 @@
-"use client"
-import {Pentagon} from "@/assets/icons/icons"
+"use client";
+import { Pentagon } from "@/assets/icons/icons";
 import Text from "@/shared/components/atoms/Text";
 import { useTranslations } from "next-intl";
 
-export default function Otpheader() {
+interface OtpheaderProps {
+  translationNamespace?: string;
+  showStepper?: boolean;
+}
 
-    const t= useTranslations("auth.signIn.otp")
+export default function Otpheader({
+  translationNamespace = "auth.signIn.otp",
+  showStepper = true,
+}: OtpheaderProps) {
+  const t = useTranslations(translationNamespace);
   return (
-    <div className="flex flex-col gap-6 items-center">
-        <div className="ds-color-bg-icon p-5 rounded-full ">
-            <Pentagon
-                size={50}
-                fill="var(--color-bg-gold-icon)"
-                stroke="none"
-            />
-        </div>
-       <div className="flex w-full items-center gap-2">
-            <div className="ds-bg-blue w-5 h-5 sm:w-6 sm:h-6 rounded-full shrink-0" />
-            <div className="ds-bg-gold-icon w-[100px] h-0.5 rounded-2xl"></div>
-            <div className="ds-bg-blue w-5 h-5 sm:w-6 sm:h-6 rounded-full shrink-0" />
-            <div className="ds-bg-dev w-[100px] h-0.5 rounded-2xl" ></div>
-            <div className="ds-bg-dev w-5 h-5 sm:w-6 sm:h-6 rounded-full shrink-0" />
-        </div>
-        <Text color="gold" size="xs">{t("step")}</Text>
+    <div className="flex flex-col items-center gap-6">
+      <div className="ds-color-bg-icon rounded-full p-5">
+        <Pentagon size={50} fill="var(--color-bg-gold-icon)" stroke="none" />
+      </div>
+      {showStepper && (
+        <>
+          <div className="flex w-full items-center gap-2">
+            <div className="ds-bg-blue h-5 w-5 shrink-0 rounded-full sm:h-6 sm:w-6" />
+            <div className="ds-bg-gold-icon h-0.5 w-[100px] rounded-2xl"></div>
+            <div className="ds-bg-blue h-5 w-5 shrink-0 rounded-full sm:h-6 sm:w-6" />
+            <div className="ds-bg-dev h-0.5 w-[100px] rounded-2xl"></div>
+            <div className="ds-bg-dev h-5 w-5 shrink-0 rounded-full sm:h-6 sm:w-6" />
+          </div>
+          <Text color="gold" size="xs">
+            {t("step")}
+          </Text>
+        </>
+      )}
     </div>
-  )
+  );
 }

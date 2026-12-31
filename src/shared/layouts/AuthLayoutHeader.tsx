@@ -16,10 +16,13 @@ const AUTH_TABS = [
 export default function AuthLayoutHeader() {
   const pathname = usePathname();
   const t = useTranslations("auth.layout");
+  const hideHeaderSection = pathname.includes("/email-confirmation");
 
   const isRegister = pathname.startsWith("/register");
   const title = isRegister ? t("registerTitle") : t("signInTitle");
   const subtitle = isRegister ? t("registerSubtitle") : t("signInSubtitle");
+
+  if (hideHeaderSection) return null;
 
   return (
     <header className="z-10 w-full pt-8 sm:pt-12">

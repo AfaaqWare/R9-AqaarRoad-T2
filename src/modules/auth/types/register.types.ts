@@ -1,4 +1,4 @@
-export interface RegisterRequest  {
+export interface RegisterRequest {
   userName: string;
   email: string;
   password: string;
@@ -8,8 +8,15 @@ export interface RegisterRequest  {
   phoneNumber: string;
   nationalId: string;
   role: string;
-};
+}
 
-export interface RegisterResponse{
-    accessToken: string
+export interface RegisterResponse {
+  accessToken: string;
+  message: string;
+}
+
+export interface SignupResponse {
+  userId: string;
+  email: string;
+  message: string;
 }
