@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import StepButton from '@/modules/properties/components/atoms/StepButton';
-
+import AddPropertyImages from '@/modules/properties/components/organism/AddPropertyImages';
 const stepSlugs = ['type', 'details', 'media', 'price'] as const;
 
 export default async function AddPropertyStepPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -16,6 +16,7 @@ export default async function AddPropertyStepPage({ params }: { params: Promise<
 
   return (
     <section>
+        {slug === 'media' && <AddPropertyImages /> }
       <div className="mt-6 flex flex-row-reverse items-center justify-between gap-4">
         {nextSlug ? (
           <Link href={`/properties/add/${nextSlug}`}>
