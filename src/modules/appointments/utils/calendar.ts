@@ -14,6 +14,27 @@ export function toDateKey(date: Date): string {
   return `${year}-${month}-${day}`;
 }
 
+export function parseDateKey(dateKey: string): Date | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateKey);
+  if (!match) return null;
+
+  const year = Number(match[1]);
+  const month = Number(match[2]) - 1;
+  const day = Number(match[3]);
+  const parsed = new Date(year, month, day);
+
+  if (
+    Number.isNaN(parsed.getTime()) ||
+    parsed.getFullYear() !== year ||
+    parsed.getMonth() !== month ||
+    parsed.getDate() !== day
+  ) {
+    return null;
+  }
+
+  return parsed;
+}
+
 export function isoUtcToLocalDateKey(isoUtc: string): string {
   const parsed = new Date(isoUtc);
   if (Number.isNaN(parsed.getTime())) return "";
@@ -97,9 +118,20 @@ export function formatTimeSlotLabel(startHour: number, locale: string): string {
   }).format(sample);
 }
 
+export function formatTimeSlotRange(
+  startHour: number,
+  durationHours: number,
+  locale: string
+): string {
+  const startLabel = formatTimeSlotLabel(startHour, locale);
+  const endLabel = formatTimeSlotLabel(startHour + durationHours, locale);
+  return `${startLabel} – ${endLabel}`;
+}
+
 export function buildSlotUtcRange(
   selectedDate: Date,
-  startHour: number
+  startHour: number,
+  durationHours = 1
 ): { scheduledAtUtc: string; endsAtUtc: string } {
   const start = new Date(
     selectedDate.getFullYear(),
@@ -110,7 +142,7 @@ export function buildSlotUtcRange(
     0,
     0
   );
-  const end = new Date(start.getTime() + 60 * 60 * 1000);
+  const end = new Date(start.getTime() + durationHours * 60 * 60 * 1000);
 
   return {
     scheduledAtUtc: start.toISOString(),

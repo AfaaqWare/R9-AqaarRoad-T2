@@ -1,64 +1,141 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Building2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { getApiErrorMessage } from "@/shared/utils/getApiErrorMessage";
+import { LoadingState } from "@/core/ui-states";
 import { useAppointments } from "../../hooks/useAppointments";
-import { useCreatePropertyInquiry } from "../../hooks/useCreatePropertyInquiry";
 import type {
   AppointmentServiceType,
   BookingFormValues,
 } from "../../types/appointment.types";
-import { isoUtcToLocalDateKey, toDateKey } from "../../utils/calendar";
+import {
+  APPOINTMENT_REVIEW_ROUTE,
+  loadAppointmentDraft,
+  saveAppointmentDraft,
+  type AppointmentBookingDraft,
+} from "../../utils/booking-draft";
+import {
+  isPastCalendarDay,
+  parseDateKey,
+  toDateKey,
+} from "../../utils/calendar";
 import { APPOINTMENT_SERVICES } from "../../utils/data";
+import {
+  getActivePropertyAppointments,
+  getFullyBookedDateKeys,
+  hasSlotConflict,
+  isSlotAvailable,
+  isSlotInPast,
+} from "../../utils/slot-availability";
 import BookingCalendar from "../molecules/BookingCalendar";
 import BookingForm from "../molecules/BookingForm";
 import ServiceTypeCard from "../molecules/ServiceTypeCard";
+import TimeSlotSelector from "../molecules/TimeSlotSelector";
 
-export default function AppointmentBookingSection() {
+const emptySubscribe = () => () => {};
+
+interface BookingWorkspaceProps {
+  propertyId: string;
+  initialDraft: AppointmentBookingDraft | null;
+}
+
+function BookingWorkspace({ propertyId, initialDraft }: BookingWorkspaceProps) {
   const t = useTranslations("appointments");
-  const searchParams = useSearchParams();
-  const propertyId = searchParams.get("propertyId")?.trim() || "";
+  const router = useRouter();
 
-  const { data: appointmentsData } = useAppointments();
-  const createInquiryMutation = useCreatePropertyInquiry();
+  const { data: appointmentsData } = useAppointments(
+    { PropertyId: propertyId, PageSize: 100 },
+    { enabled: Boolean(propertyId) }
+  );
 
   const [selectedService, setSelectedService] =
-    useState<AppointmentServiceType>("valuation");
-  const [selectedDate, setSelectedDate] = useState<Date | null>(null);
-  const [dateError, setDateError] = useState<string | null>(null);
+    useState<AppointmentServiceType>(
+      () => initialDraft?.service ?? "valuation"
+    );
 
-  const bookedDateKeys = useMemo(() => {
-    const keys = new Set<string>();
-    const items = appointmentsData?.items ?? [];
-    for (const item of items) {
-      if (item.status === "Cancelled" || item.status === "Rejected") continue;
-      const key = isoUtcToLocalDateKey(item.scheduledAtUtc);
-      if (key) keys.add(key);
-    }
-    return keys;
-  }, [appointmentsData]);
+  const [selectedDate, setSelectedDate] = useState<Date | null>(() => {
+    if (!initialDraft) return null;
+    const parsed = parseDateKey(initialDraft.date);
+    return parsed && !isPastCalendarDay(parsed) ? parsed : null;
+  });
+
+  const [selectedHour, setSelectedHour] = useState<number | null>(() => {
+    if (!initialDraft) return null;
+    const parsed = parseDateKey(initialDraft.date);
+    if (!parsed || isPastCalendarDay(parsed)) return null;
+    return isSlotInPast(parsed, initialDraft.startHour)
+      ? null
+      : initialDraft.startHour;
+  });
+
+  const [dateError, setDateError] = useState<string | null>(null);
+  const [slotError, setSlotError] = useState<string | null>(null);
+
+  const activeAppointments = useMemo(
+    () =>
+      getActivePropertyAppointments(
+        appointmentsData?.items ?? [],
+        propertyId
+      ),
+    [appointmentsData, propertyId]
+  );
+
+  const bookedDateKeys = useMemo(
+    () => getFullyBookedDateKeys(activeAppointments, propertyId),
+    [activeAppointments, propertyId]
+  );
+
+  const initialFormValues = useMemo<Partial<BookingFormValues> | undefined>(
+    () =>
+      initialDraft
+        ? {
+            fullName: initialDraft.fullName,
+            phone: initialDraft.phone,
+            email: initialDraft.email,
+            notes: initialDraft.notes ?? "",
+            method: initialDraft.method,
+          }
+        : undefined,
+    [initialDraft]
+  );
 
   const handleSelectDate = (date: Date) => {
     setSelectedDate(date);
     setDateError(null);
+    setSlotError(null);
+
+    if (
+      selectedHour !== null &&
+      !isSlotAvailable(date, selectedHour, activeAppointments, propertyId)
+    ) {
+      setSelectedHour(null);
+    }
   };
 
-  const handleBookingSubmit = (
-    values: BookingFormValues,
-    resetForm: () => void
-  ) => {
+  const handleSelectHour = (hour: number) => {
+    setSelectedHour(hour);
+    setSlotError(null);
+  };
+
+  const handleBookingSubmit = (values: BookingFormValues) => {
     if (!propertyId) {
       toast.error(t("missingProperty.submitError"));
       return;
     }
 
     if (!selectedDate) {
-      const msg = t("errors.dateRequired");
+      const msg = t("errors.dateOnlyRequired");
+      setDateError(msg);
+      toast.error(msg);
+      return;
+    }
+
+    if (isPastCalendarDay(selectedDate)) {
+      const msg = t("errors.pastDate");
       setDateError(msg);
       toast.error(msg);
       return;
@@ -66,65 +143,54 @@ export default function AppointmentBookingSection() {
 
     setDateError(null);
 
-    const serviceLabel = t(`services.items.${selectedService}.title`);
-    const dateLabel = toDateKey(selectedDate);
-    const methodLabel = t(`methods.${values.method}`);
-    const summary = `[${serviceLabel}] ${dateLabel} - ${methodLabel}`;
+    if (selectedHour === null) {
+      const msg = t("errors.timeRequired");
+      setSlotError(msg);
+      toast.error(msg);
+      return;
+    }
+
+    if (isSlotInPast(selectedDate, selectedHour)) {
+      const msg = t("errors.pastSlot");
+      setSelectedHour(null);
+      setSlotError(msg);
+      toast.error(msg);
+      return;
+    }
+
+    if (
+      hasSlotConflict(
+        selectedDate,
+        selectedHour,
+        activeAppointments,
+        propertyId
+      )
+    ) {
+      const msg = t("errors.slotConflict");
+      setSelectedHour(null);
+      setSlotError(msg);
+      toast.error(msg);
+      return;
+    }
+
+    setSlotError(null);
+
     const trimmedNotes = values.notes.trim();
-    const message = trimmedNotes ? `${summary}\n${trimmedNotes}` : summary;
+    const draft: AppointmentBookingDraft = {
+      propertyId,
+      service: selectedService,
+      date: toDateKey(selectedDate),
+      startHour: selectedHour,
+      method: values.method,
+      fullName: values.fullName.trim(),
+      phone: values.phone.trim(),
+      email: values.email.trim(),
+      notes: trimmedNotes || null,
+    };
 
-    createInquiryMutation.mutate(
-      {
-        propertyId,
-        contactName: values.fullName.trim(),
-        contactEmail: values.email.trim(),
-        contactPhone: values.phone.trim(),
-        message,
-        source: "Website",
-      },
-      {
-        onSuccess: () => {
-          toast.success(t("messages.bookingConfirmed"));
-          resetForm();
-          setSelectedDate(null);
-        },
-        onError: (err) => {
-          toast.error(getApiErrorMessage(err, t("errors.submitFailed")));
-        },
-      }
-    );
+    saveAppointmentDraft(draft);
+    router.push(APPOINTMENT_REVIEW_ROUTE);
   };
-
-  if (!propertyId) {
-    return (
-      <section className="ds-bg w-full py-16 sm:py-20">
-        <div className="ds-container">
-          <div className="mx-auto flex max-w-xl flex-col items-center rounded-2xl border border-[var(--gold-normal)]/35 bg-[var(--gold-light)] px-6 py-12 text-center shadow-sm sm:px-10">
-            <span
-              aria-hidden="true"
-              className="flex size-14 items-center justify-center rounded-full bg-[var(--gold-normal)]/15 text-[var(--gold-dark)]"
-            >
-              <Building2 className="size-7" />
-            </span>
-
-            <h2 className="ds-text-blue-dark mt-5 text-xl font-bold sm:text-2xl">
-              {t("missingProperty.title")}
-            </h2>
-            <p className="ds-text-secondary mt-2.5 text-sm leading-relaxed sm:text-base">
-              {t("missingProperty.description")}
-            </p>
-
-            <Link
-              href="/properties"
-              className="mt-7 inline-flex h-11 items-center justify-center rounded-xl bg-[var(--gold-normal)] px-7 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[var(--gold-normal-hover)] focus-visible:ring-2 focus-visible:ring-[var(--gold-normal)] focus-visible:outline-none sm:text-base"
-            >
-              {t("missingProperty.browseProperties")}
-            </Link>
-          </div>
-        </div>
-      </section>
-    );
-  }
 
   return (
     <>
@@ -162,7 +228,7 @@ export default function AppointmentBookingSection() {
             <div className="lg:col-span-6">
               <BookingForm
                 onSubmitForm={handleBookingSubmit}
-                isSubmitting={createInquiryMutation.isPending}
+                initialValues={initialFormValues}
               />
             </div>
 
@@ -173,10 +239,75 @@ export default function AppointmentBookingSection() {
                 bookedDateKeys={bookedDateKeys}
                 dateError={dateError}
               />
+              <TimeSlotSelector
+                selectedDate={selectedDate}
+                selectedHour={selectedHour}
+                onSelectHour={handleSelectHour}
+                appointments={activeAppointments}
+                propertyId={propertyId}
+                error={slotError}
+              />
             </div>
           </div>
         </div>
       </section>
     </>
+  );
+}
+
+export default function AppointmentBookingSection() {
+  const t = useTranslations("appointments");
+  const searchParams = useSearchParams();
+  const propertyId = searchParams.get("propertyId")?.trim() || "";
+
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+
+  if (!propertyId) {
+    return (
+      <section className="ds-bg w-full py-16 sm:py-20">
+        <div className="ds-container">
+          <div className="mx-auto flex max-w-xl flex-col items-center rounded-2xl border border-[var(--gold-normal)]/35 bg-[var(--gold-light)] px-6 py-12 text-center shadow-sm sm:px-10">
+            <span
+              aria-hidden="true"
+              className="flex size-14 items-center justify-center rounded-full bg-[var(--gold-normal)]/15 text-[var(--gold-dark)]"
+            >
+              <Building2 className="size-7" />
+            </span>
+
+            <h2 className="ds-text-blue-dark mt-5 text-xl font-bold sm:text-2xl">
+              {t("missingProperty.title")}
+            </h2>
+            <p className="ds-text-secondary mt-2.5 text-sm leading-relaxed sm:text-base">
+              {t("missingProperty.description")}
+            </p>
+
+            <Link
+              href="/properties"
+              className="mt-7 inline-flex h-11 items-center justify-center rounded-xl bg-[var(--gold-normal)] px-7 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[var(--gold-normal-hover)] focus-visible:ring-2 focus-visible:ring-[var(--gold-normal)] focus-visible:outline-none sm:text-base"
+            >
+              {t("missingProperty.browseProperties")}
+            </Link>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  if (!isClient) {
+    return <LoadingState />;
+  }
+
+  const initialDraft = loadAppointmentDraft(propertyId);
+
+  return (
+    <BookingWorkspace
+      key={propertyId}
+      propertyId={propertyId}
+      initialDraft={initialDraft}
+    />
   );
 }

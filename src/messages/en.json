@@ -875,6 +875,11 @@
     },
     "errors": {
       "dateRequired": "Please select a date and time slot from the calendar",
+      "dateOnlyRequired": "Please select an appointment date from the calendar",
+      "timeRequired": "Please select a time slot for your appointment",
+      "pastDate": "You cannot select a date in the past",
+      "pastSlot": "This time slot has already passed; please choose another time",
+      "slotConflict": "This time slot is already booked for this property; please choose another slot",
       "authRequired": "Please sign in first to complete booking your appointment",
       "inquiryRequired": "Booking requires a linked property inquiry. Please start booking from a property or inquiry page.",
       "submitFailed": "Could not confirm the appointment. Please try again"

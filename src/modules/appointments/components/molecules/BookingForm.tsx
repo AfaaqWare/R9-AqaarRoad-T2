@@ -13,11 +13,9 @@ import { createBookingSchema } from "../../utils/bookingSchema";
 import MeetingMethodSelector from "./MeetingMethodSelector";
 
 interface BookingFormProps {
-  onSubmitForm: (
-    values: BookingFormValues,
-    resetForm: () => void
-  ) => void;
-  isSubmitting: boolean;
+  onSubmitForm: (values: BookingFormValues) => void;
+  initialValues?: Partial<BookingFormValues>;
+  isSubmitting?: boolean;
 }
 
 const fieldClass =
@@ -27,7 +25,8 @@ const labelClass = "block text-start text-sm font-bold ds-text-blue-dark";
 
 export default function BookingForm({
   onSubmitForm,
-  isSubmitting,
+  initialValues,
+  isSubmitting = false,
 }: BookingFormProps) {
   const t = useTranslations("appointments.form");
 
@@ -37,21 +36,20 @@ export default function BookingForm({
     register,
     control,
     handleSubmit,
-    reset,
     formState: { errors },
   } = useForm<BookingFormValues>({
     resolver: yupResolver(schema),
     defaultValues: {
-      fullName: "",
-      phone: "",
-      email: "",
-      notes: "",
-      method: "VideoCall",
+      fullName: initialValues?.fullName ?? "",
+      phone: initialValues?.phone ?? "",
+      email: initialValues?.email ?? "",
+      notes: initialValues?.notes ?? "",
+      method: initialValues?.method ?? "VideoCall",
     },
   });
 
   const handleValidSubmit = (values: BookingFormValues) => {
-    onSubmitForm(values, () => reset());
+    onSubmitForm(values);
   };
 
   return (

@@ -58,6 +58,4 @@ export const APPOINTMENT_FEATURES: readonly FeatureCardConfig[] = [
   { key: "followUpConfirmation", icon: BadgeCheck },
 ] as const;
 
-export const DEFAULT_TIME_SLOT_HOURS: readonly number[] = [
-  9, 10, 11, 12, 13, 14, 15, 16, 17,
-] as const;
+export { DEFAULT_TIME_SLOT_HOURS } from "./booking-draft";

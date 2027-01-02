@@ -1,5 +1,7 @@
 export type AppointmentMethod = "InPerson" | "PhoneCall" | "VideoCall";
 
+export type MeetingMethodRawValue = AppointmentMethod;
+
 export type AppointmentStatus =
   | "Pending"
   | "Confirmed"
@@ -13,6 +15,8 @@ export type AppointmentServiceType =
   | "visit"
   | "consultation"
   | "legalReview";
+
+export type ServiceTypeId = AppointmentServiceType;
 
 export interface AppointmentItem {
   id: string;

@@ -29,8 +29,8 @@ export default function BookingCalendar({
 
   const today = useMemo(() => new Date(), []);
   const [viewMonth, setViewMonth] = useState(() => ({
-    year: today.getFullYear(),
-    month: today.getMonth(),
+    year: selectedDate ? selectedDate.getFullYear() : today.getFullYear(),
+    month: selectedDate ? selectedDate.getMonth() : today.getMonth(),
   }));
 
   const cells = useMemo(
