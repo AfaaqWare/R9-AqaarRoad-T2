@@ -440,6 +440,44 @@
         "m2": "m²",
         "underConstruction": "Under Construction",
         "ready": "Ready for Occupancy"
+      },
+      "projectsCardSection": {
+        "title": "Available Projects ({count})",
+        "error": "An error occurred while loading properties. Please try again.",
+        "empty": "No properties are currently available.",
+        "pagination": "Projects pagination"
+      }
+    },
+    "propertyDetails": {
+      "breadcrumb": "Breadcrumb",
+      "breadcrumbProjects": "Projects",
+      "previousImage": "Previous image",
+      "nextImage": "Next image",
+      "galleryEmpty": "No images available for this property.",
+      "error": "An error occurred while loading property details.",
+      "showImage": "Show image number {number}",
+      "price": "Price",
+      "bedrooms": "Bedrooms",
+      "bathrooms": "Bathrooms",
+      "m2": "m²",
+      "area": "Area",
+      "propertyType": "Property Type",
+      "description": "Description",
+      "noDescription": "No description available.",
+      "status": {
+        "Available": "Available",
+        "Sold": "Sold",
+        "Rented": "Rented"
+      },
+      "seller": {
+        "title": "Property Developer",
+        "bookViewing": "Book a Viewing",
+        "contactUs": "Contact Us",
+        "imageAlt": "Property developer logo",
+        "description": "Palm Hills Developments is one of the largest real estate developers in\nEgypt and the Middle East. Founded in 1997, it has a portfolio of\nprojects exceeding EGP 50 billion.",
+        "since": "📅 Since 1997",
+        "projects": "🏗️ 50+ Projects",
+        "verified": "✅ Verified"
       }
     },
     "contact": {

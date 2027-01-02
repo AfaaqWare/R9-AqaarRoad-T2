@@ -1,7 +1,11 @@
 import axios, { type AxiosInstance, type AxiosError, type AxiosRequestConfig } from "axios";
 import { ENV } from "@/config/env";
 import { TokenService } from "@/services/tokenService";
-
+declare module "axios" {
+  export interface AxiosRequestConfig {
+    skipAuth?: boolean;
+  }
+}
 const axiosInstance: AxiosInstance = axios.create({
   baseURL: ENV.API_URL,
   timeout: ENV.API_TIMEOUT,
@@ -9,8 +13,10 @@ const axiosInstance: AxiosInstance = axios.create({
 });
 
 axiosInstance.interceptors.request.use((config) => {
-  const token = TokenService.getToken();
-  if (token) config.headers.Authorization = `Bearer ${token}`;
+  if (!config.skipAuth) {
+    const token = TokenService.getToken();
+    if (token) config.headers.Authorization = `Bearer ${token}`;
+  }
 
   if (typeof document !== "undefined") {
     const locale = document.cookie
@@ -34,7 +40,8 @@ axiosInstance.interceptors.response.use(
     // If we got a 401 and haven't retried yet
     if (
       error.response?.status === 401 &&
-      !originalRequest?._retry
+      !originalRequest?._retry &&
+      !originalRequest?.skipAuth
     ) {
       originalRequest._retry = true;
 
