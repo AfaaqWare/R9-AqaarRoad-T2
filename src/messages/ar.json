@@ -57,46 +57,37 @@
     "register": {
       "title": "ابدأ رحلتك معنا",
       "description": "أنشئ حسابك الآن واستكشف مجموعة متنوعة من العقارات بسهولة وأمان",
-
       "firstName": "الاسم الأول",
       "firstNamePlaceholder": "أدخل اسمك الأول",
       "firstNameRequired": "الاسم الأول مطلوب",
-
       "lastName": "اسم العائلة",
       "lastNamePlaceholder": "أدخل اسم العائلة",
       "lastNameRequired": "اسم العائلة مطلوب",
-
       "nameMinLength": "يجب ألا يقل الاسم عن حرفين",
       "nameMaxLength": "يجب ألا يزيد الاسم عن 30 حرفًا",
-
       "role": "نوع الحساب",
       "rolePlaceholder": "اختر نوع الحساب",
       "buyer": "مشتري",
       "seller": "بائع",
       "roleRequired": "يرجى اختيار نوع الحساب",
-
       "username": "انشاء حساب المستخدم",
       "usernamePlaceholder": "اسم المستخدم",
       "usernameRequired": "اسم المستخدم مطلوب",
       "usernameMinLength": "يجب ألا يقل اسم المستخدم عن 3 أحرف",
       "usernameMaxLength": "يجب ألا يزيد اسم المستخدم عن 30 حرفًا",
       "usernameOnlySpaces": "لا يمكن أن يحتوي اسم المستخدم على مسافات فقط",
-
       "nationalId": "الرقم القومي",
       "nationalIdPlaceholder": "كما هو موضح في بطاقة الرقم القومي",
       "nationalIdRequired": "الرقم القومي مطلوب",
       "nationalIdInvalid": "يجب أن يتكون الرقم القومي من 14 رقمًا بالضبط",
-
       "email": "البريد الإلكتروني",
       "emailPlaceholder": "user@example.com",
       "emailRequired": "البريد الإلكتروني مطلوب",
       "emailInvalid": "عنوان البريد الإلكتروني غير صالح",
-
       "phoneNumber": "رقم الهاتف",
       "phonePlaceholder": "01012345678",
       "phoneRequired": "رقم الهاتف مطلوب",
       "phoneInvalid": "رقم الهاتف المصري غير صالح",
-
       "password": "كلمة المرور",
       "passwordPlaceholder": "كلمة المرور",
       "passwordRequired": "كلمة المرور مطلوبة",
@@ -105,25 +96,21 @@
       "passwordLetters": "يجب أن تحتوي على حرف كبير وحرف صغير",
       "passwordNumber": "يجب أن تحتوي على رقم",
       "passwordSymbol": "يجب أن تحتوي على رمز خاص",
-
       "confirmPassword": "تأكيد كلمة المرور",
       "confirmPasswordPlaceholder": "أعد إدخال كلمة المرور",
       "confirmPasswordRequired": "تأكيد كلمة المرور مطلوب",
       "passwordMismatch": "كلمتا المرور غير متطابقتين",
       "passwordMatch": "كلمتا المرور متطابقتان",
-
       "terms": "أوافق على الشروط والأحكام",
       "registerButton": "إنشاء حساب",
       "registerLoading": "جارٍ إنشاء الحساب...",
       "registerSuccess": "تم إنشاء الحساب بنجاح.",
       "registerError": "حدث خطأ أثناء إنشاء الحساب. يرجى المحاولة مرة أخرى.",
-
       "or": "أو",
       "googleRegister": "التسجيل باستخدام Google",
       "appleRegister": "التسجيل باستخدام Apple",
       "googleUnavailable": "التسجيل باستخدام Google غير متاح حاليًا",
       "appleUnavailable": "التسجيل باستخدام Apple غير متاح حاليًا",
-
       "alreadyHaveAccount": "لديك حساب بالفعل؟",
       "login": "تسجيل الدخول",
       "backHome": "العودة إلى الصفحة الرئيسية",
@@ -414,6 +401,44 @@
         "m2": "م²",
         "underConstruction": "تحت الإنشاء",
         "ready": "جاهز للسكن"
+      },
+      "projectsCardSection": {
+        "title": "المشاريع المتاحة ({count})",
+        "error": "حدث خطأ أثناء تحميل العقارات. حاول مرة أخرى.",
+        "empty": "لا توجد عقارات متاحة حاليًا.",
+        "pagination": "التنقل بين صفحات المشاريع"
+      }
+    },
+    "propertyDetails": {
+      "breadcrumb": "مسار التنقل",
+      "breadcrumbProjects": "المشاريع",
+      "previousImage": "الصورة السابقة",
+      "nextImage": "الصورة التالية",
+      "galleryEmpty": "لا توجد صور متاحة لهذا العقار.",
+      "error": "حدث خطأ أثناء تحميل تفاصيل العقار.",
+      "showImage": "عرض الصورة رقم {number}",
+      "price": "السعر",
+      "bedrooms": "غرف النوم",
+      "bathrooms": "الحمامات",
+      "m2": "م²",
+      "area": "المساحة",
+      "propertyType": "نوع العقار",
+      "description": "وصف العقار",
+      "noDescription": "لا يوجد وصف متاح.",
+      "status": {
+        "Available": "متاح",
+        "Sold": "تم البيع",
+        "Rented": "تم التأجير"
+      },
+      "seller": {
+        "title": "المطور العقاري",
+        "bookViewing": "احجز معاينة",
+        "contactUs": "تواصل معنا",
+        "imageAlt": "شعار المطور العقاري",
+        "description": "بالم هيلز للتطوير العقاري من أكبر المطورين العقاريين في\nمصر والشرق الأوسط، تأسست عام 1997 وتمتلك محفظة\nمشاريع تتخطى قيمتها 50 مليار جنيه.",
+        "since": "📅 منذ 1997",
+        "projects": "🏗️ 50+ مشروع",
+        "verified": "✅ موثق"
       }
     },
     "contact": {
@@ -464,7 +489,6 @@
       }
     }
   },
-
   "navbar": {
     "logoAlt": "عقار رود",
     "home": "الرئيسية",
